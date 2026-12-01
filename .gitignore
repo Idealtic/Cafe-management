@@ -1,0 +1,43 @@
+# Không lưu Báo cáo & Slide LaTeX (Overleaf) lên GitHub
+report/
+slides/
+BaoCao_*.pdf
+Slide_*.pdf
+*.pptx
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+
+# Không lưu các file .md kế hoạch / quản trị nội bộ lên GitHub
+KE_HOACH_PHAN_CONG.md
+BANG_PHAN_CONG_SHEET.md
+HUONG_DAN_GITHUB_VA_DEADLINE.md
+BAO_CAO_KIEM_TRA_PHAN_CONG.md
+
+# Python & môi trường bí mật
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+
+# SQLite sinh tự động khi test local (chỉ giữ 3 script trong database/)
+*.db
+*.sqlite
+*.sqlite3
+
+# File rác hệ điều hành, IDE & Office / Draw.io
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.drawio.bkp
+~$*.docx
+~$*.pptx

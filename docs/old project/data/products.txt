@@ -1,0 +1,30 @@
+P01,Bia Heineken,20000.0,Lon,Đồ uống,24,0.05
+P02,Nước suối Aquafina,5000.0,Chai,Đồ uống,10,0.0
+P03,Bánh mì thịt,15000.0,Ổ,Đồ ăn nhanh,5,0.0
+P04,Mì gói Hảo Hảo,4000.0,Gói,Thực phẩm khô,30,0.1
+P05,Sữa tươi Vinamilk,8000.0,Hộp,Sữa,12,0.05
+P06,Xúc xích Vissan,12000.0,Cây,Đồ ăn nhanh,5,0.0
+P07,Khăn giấy ướt,25000.0,Gói,Đồ dùng,3,0.0
+P08,Kem đánh răng PS,35000.0,Hộp,Hóa mỹ phẩm,2,0.02
+P09,Bánh AFC,22000.0,Hộp,Bánh kẹo,5,0.05
+P10,Nước tương Chinsu,18000.0,Chai,Gia vị,2,0.0
+P11,Dầu ăn Tường An,45000.0,Chai,Gia vị,2,0.0
+P12,Gạo ST25,180000.0,Bao,Lương thực,1,0.0
+P13,Nước mắm Nam Ngư,30000.0,Chai,Gia vị,3,0.05
+P14,Trứng gà Ba Huân,35000.0,Vỉ,Thực phẩm tươi,5,0.0
+P15,Sữa chua Vinamilk,24000.0,Vỉ,Sữa,10,0.05
+P16,Mì Omachi,8000.0,Gói,Thực phẩm khô,30,0.1
+P17,Kẹo Oishi,15000.0,Gói,Bánh kẹo,10,0.0
+P18,Sữa đặc Ông Thọ,22000.0,Lon,Sữa,5,0.02
+P19,Trà Ô Long,10000.0,Chai,Đồ uống,6,0.0
+P20,Bò húc Redbull,12000.0,Lon,Đồ uống,24,0.05
+P21,Khăn giấy Pulppy,20000.0,Hộp,Đồ dùng,5,0.0
+P22,Băng vệ sinh Diana,18000.0,Gói,Đồ dùng,3,0.0
+P23,Sữa tắm Lifebuoy,85000.0,Chai,Hóa mỹ phẩm,2,0.1
+P24,Dầu gội Clear,120000.0,Chai,Hóa mỹ phẩm,2,0.1
+P25,Đường tinh luyện,22000.0,Kg,Gia vị,5,0.0
+P26,Muối i-ốt,5000.0,Gói,Gia vị,10,0.0
+P27,Bột ngọt Ajinomoto,30000.0,Gói,Gia vị,3,0.0
+P28,Tương ớt Chinsu,15000.0,Chai,Gia vị,5,0.0
+P29,Phở gói Đệ Nhất,7000.0,Gói,Thực phẩm khô,30,0.1
+P30,Bánh gạo OneOne,25000.0,Gói,Bánh kẹo,5,0.05
