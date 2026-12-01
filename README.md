@@ -1,6 +1,6 @@
-# Cafe POS & Operations Management (`cafe-pos-ops`)
+# Cafe Management
 
-Bài tập lớn môn **Phân tích Thiết kế Hệ thống** — Hệ thống Quản lý Bán hàng & Vận hành Quán Cafe tích hợp Trợ lý AI Hỏi đáp dữ liệu (Read-only).
+Bài tập lớn môn **Phân tích Thiết kế Hệ thống** - Hệ thống Quản lý Bán hàng & Vận hành Quán Cafe tích hợp Trợ lý AI Hỏi đáp dữ liệu (Read-only).
 
 ## Cấu trúc Repository
 - `docs/`: Tài liệu gốc môn học (`slide md/`) và mã nguồn dự án cũ (`old project/`) — **chỉ đọc**.
