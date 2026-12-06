@@ -1,0 +1,204 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
+  <diagram id="bce-uc06-payment" name="bce_uc06_payment">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="880" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Khung nhóm ngoài & Tiêu đề -->
+        <mxCell id="frame_bce" value="&lt;b&gt;Analysis Classes (BCE) — UC-06: Thanh toán đơn hàng (Tiền mặt / VietQR)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;swimlaneFillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="860" as="geometry" />
+        </mxCell>
+
+        <!-- Cột 1: Actors (parent=frame_bce, x=20) -->
+        <mxCell id="actor_cashier" value="&lt;b&gt;Cashier&lt;/b&gt;&lt;br&gt;(Thu ngân)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="30" y="210" width="50" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_gateway" value="&amp;lt;&amp;lt;actor&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;PaymentGateway&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="30" y="540" width="50" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Cột 2: <<boundary>> (x=140, w=220) -->
+        <mxCell id="b_payment_page" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;PaymentPage&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;swimlaneFillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="140" y="170" width="220" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="b_payment_page_ops" value="+ displayOrderSummary()&lt;br&gt;+ applyVoucherOrPoints()&lt;br&gt;+ selectPaymentMethod()&lt;br&gt;+ confirmPayment()&lt;br&gt;+ showReceiptOrError()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="b_payment_page">
+          <mxGeometry y="50" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_gateway_boundary" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;PaymentGatewayBoundary&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;swimlaneFillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="140" y="510" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="b_gateway_boundary_ops" value="+ requestVietQR(orderId, amount)&lt;br&gt;+ verifyCallback(ref, sig)&lt;br&gt;+ handleTimeout()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="b_gateway_boundary">
+          <mxGeometry y="50" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Cột 3: <<control>> (x=420, w=230) -->
+        <mxCell id="c_payment" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;PaymentController&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#EFF6FF;swimlaneFillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="420" y="290" width="230" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c_payment_ops" value="+ validateShiftAndOrder()&lt;br&gt;+ calculateFinalAmount()&lt;br&gt;+ executePayment(method)&lt;br&gt;+ deductBOMInACID()&lt;br&gt;+ updateLoyaltyPoints()&lt;br&gt;+ publishPostCommitEvents()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="c_payment">
+          <mxGeometry y="50" width="230" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Cột 4: <<entity>> lõi thanh toán (x=710, w=200) -->
+        <mxCell id="e_shift" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Shift&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="710" y="60" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_shift_body" value="- status, expectedCash&lt;br&gt;+ isOpen(), addExpectedCash()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_shift">
+          <mxGeometry y="50" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_order" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Order&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="710" y="210" width="200" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e_order_body" value="- paymentStatus, status&lt;br&gt;- finalAmount, pointsEarned&lt;br&gt;- pointsRedeemed&lt;br&gt;+ markPaidPending()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_order">
+          <mxGeometry y="50" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_payment" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Payment&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="710" y="380" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_payment_body" value="- method, amount, status&lt;br&gt;+ recordSuccess(), markFailed()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_payment">
+          <mxGeometry y="50" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_promotion" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Promotion&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="710" y="550" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_promotion_body" value="- voucherCode, discountValue&lt;br&gt;+ isValid(), computeDiscount()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_promotion">
+          <mxGeometry y="50" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_customer" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Customer&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="710" y="710" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_body" value="- customerCode, loyaltyPoints&lt;br&gt;+ redeemPoints(), earnPoints()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_customer">
+          <mxGeometry y="50" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Cột 5: <<entity>> chi tiết đơn & kho BOM (x=970, w=200 -> cạnh phải 970+200+10 = 1180 <= 1200) -->
+        <mxCell id="e_order_item" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;OrderItem&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="970" y="210" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e_order_item_body" value="- quantity, sizeCode&lt;br&gt;- unitPriceAtOrder&lt;br&gt;+ getSubtotal()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_order_item">
+          <mxGeometry y="50" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_recipe_item" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;RecipeItem&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="970" y="380" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_recipe_item_body" value="- sizeCode, quantityRequired&lt;br&gt;+ getRequiredQty(qty)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_recipe_item">
+          <mxGeometry y="50" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ingredient" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Ingredient&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="970" y="550" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ingredient_body" value="- code, stockQty, minThreshold&lt;br&gt;+ deductStock(reqQty)&lt;br&gt;+ isBelowThreshold()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_ingredient">
+          <mxGeometry y="50" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_inv_tx" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;InventoryTransaction&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#E2E8F0;swimlaneFillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="frame_bce">
+          <mxGeometry x="970" y="710" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inv_tx_body" value="- txType, qtyChange, createdAt&lt;br&gt;+ logDeduction()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;" vertex="1" parent="e_inv_tx">
+          <mxGeometry y="50" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Associations chuẩn BCE (Actor <-> Boundary <-> Control <-> Entity; Entity <-> Entity) -->
+        <mxCell id="l_c_bp" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="frame_bce" source="actor_cashier" target="b_payment_page">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_g_bg" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="frame_bce" source="actor_gateway" target="b_gateway_boundary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_bp_ctrl" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="b_payment_page" target="c_payment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="255" />
+              <mxPoint x="390" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_bg_ctrl" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="b_gateway_boundary" target="c_payment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="580" />
+              <mxPoint x="390" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Control -> Entities (Cột 4 & Cột 5 qua hành lang trống) -->
+        <mxCell id="l_ctrl_shift" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="c_payment" target="e_shift">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="350" />
+              <mxPoint x="680" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_ctrl_order" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="c_payment" target="e_order">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="380" />
+              <mxPoint x="690" y="275" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_ctrl_payment" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="c_payment" target="e_payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_ctrl_promo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="c_payment" target="e_promotion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="460" />
+              <mxPoint x="690" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_ctrl_cust" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="c_payment" target="e_customer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="490" />
+              <mxPoint x="680" y="755" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_ctrl_ing" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="c_payment" target="e_ingredient">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="520" />
+              <mxPoint x="940" y="520" />
+              <mxPoint x="940" y="586" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_ctrl_invtx" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="frame_bce" source="c_payment" target="e_inv_tx">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="685" />
+              <mxPoint x="940" y="685" />
+              <mxPoint x="940" y="743" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Entity <-> Entity Links với bản số -->
+        <mxCell id="l_order_item" value="1 .. 1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="frame_bce" source="e_order" target="e_order_item">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_item_recipe" value="* .. 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="frame_bce" source="e_order_item" target="e_recipe_item">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_recipe_ing" value="* .. 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="frame_bce" source="e_recipe_item" target="e_ingredient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_ing_tx" value="1 .. 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;endArrow=none;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="frame_bce" source="e_ingredient" target="e_inv_tx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
