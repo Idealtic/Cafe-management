@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="uc11-activity-03" name="Activity UC-11">
+    <mxGraphModel dx="1864" dy="903" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=22;fontStyle=1;fontColor=#1F2937;" value="ACTIVITY DIAGRAM #3 — UC-11: ĐÓNG CA VÀ ĐỐI SOÁT QUỸ TIỀN MẶT" vertex="1">
+          <mxGeometry height="42" width="1110" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;fontColor=#52606D;" value="Tiền điều kiện: Cashier đã đăng nhập và ca làm việc hiện tại đang ở trạng thái OPEN" vertex="1">
+          <mxGeometry height="28" width="1110" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_cashier" parent="1" style="swimlane;html=1;horizontal=1;startSize=42;rounded=0;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;strokeColor=#7B9DB8;fontColor=#17324D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" value="THU NGÂN (CASHIER)" vertex="1">
+          <mxGeometry height="1415" width="330" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="lane_cashier" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#222222;strokeColor=#222222;" value="" vertex="1">
+          <mxGeometry height="60" width="60" x="135" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c_request" parent="lane_cashier" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#D9EAF7;strokeColor=#6C8EBF;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Yêu cầu đóng ca&#xa;làm việc hiện tại" vertex="1">
+          <mxGeometry height="62" width="260" x="35" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="c_count" parent="lane_cashier" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#D9EAF7;strokeColor=#6C8EBF;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Kiểm đếm tiền mặt tại quầy&#xa;và nhập actual_cash" vertex="1">
+          <mxGeometry height="72" width="260" x="35" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_system" parent="1" style="swimlane;html=1;horizontal=1;startSize=42;rounded=0;fillColor=#E8F5E9;swimlaneFillColor=#FFFFFF;strokeColor=#7EA88A;fontColor=#20452A;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" value="HỆ THỐNG (SYSTEM)" vertex="1">
+          <mxGeometry height="1415" width="450" x="370" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="s_check_shift" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DFF0D8;strokeColor=#82B366;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Xác thực yêu cầu và&#xa;kiểm tra ca làm việc hiện tại" vertex="1">
+          <mxGeometry height="62" width="360" x="45" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="d_open" parent="lane_system" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#4A3B16;fontSize=12;align=center;verticalAlign=middle;spacing=4;" value="Có ca đang&#xa;OPEN?" vertex="1">
+          <mxGeometry height="95" width="130" x="160" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="s_no_shift" parent="lane_system" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#404040;fontSize=11;align=left;verticalAlign=middle;spacing=7;" value="Thông báo không tồn tại&#xa;ca đang hoạt động để đóng" vertex="1">
+          <mxGeometry height="72" width="200" x="10" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="e_no_shift" parent="lane_system" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=3;" value="Kết thúc" vertex="1">
+          <mxGeometry height="38" width="38" x="408" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="s_expected" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DFF0D8;strokeColor=#82B366;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Tổng hợp giao dịch tiền mặt&#xa;trong ca và tính expected_cash" vertex="1">
+          <mxGeometry height="78" width="205" x="230" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="s_validate" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DFF0D8;strokeColor=#82B366;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Kiểm tra tính hợp lệ của&#xa;actual_cash được nhập" vertex="1">
+          <mxGeometry height="62" width="360" x="45" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="d_valid" parent="lane_system" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#4A3B16;fontSize=12;align=center;verticalAlign=middle;spacing=4;" value="actual_cash&#xa;hợp lệ?" vertex="1">
+          <mxGeometry height="95" width="130" x="160" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="s_invalid" parent="lane_system" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#404040;fontSize=11;align=left;verticalAlign=middle;spacing=7;" value="Thông báo dữ liệu không hợp lệ;&#xa;yêu cầu Cashier nhập lại" vertex="1">
+          <mxGeometry height="72" width="200" x="10" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="s_variance" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DFF0D8;strokeColor=#82B366;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Tính chênh lệch quỹ:&#xa;variance = actual_cash - expected_cash" vertex="1">
+          <mxGeometry height="78" width="205" x="230" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="d_zero" parent="lane_system" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#4A3B16;fontSize=12;align=center;verticalAlign=middle;spacing=4;" value="variance = 0?" vertex="1">
+          <mxGeometry height="95" width="130" x="160" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="s_prepare" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DFF0D8;strokeColor=#82B366;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Ghi nhận kết quả đối soát&#xa;đã được xác nhận" vertex="1">
+          <mxGeometry height="62" width="360" x="45" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="s_save" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DFF0D8;strokeColor=#82B366;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Cập nhật bản ghi shifts:&#xa;closed_by, closed_at, expected_cash,&#xa;actual_cash, variance" vertex="1">
+          <mxGeometry height="78" width="360" x="45" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="d_commit" parent="lane_system" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#4A3B16;fontSize=12;align=center;verticalAlign=middle;spacing=4;" value="Cập nhật CSDL&#xa;thành công?" vertex="1">
+          <mxGeometry height="95" width="130" x="160" y="1115" as="geometry" />
+        </mxCell>
+        <mxCell id="s_success" parent="lane_system" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#DFF0D8;strokeColor=#82B366;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Chuyển status = CLOSED; kích hoạt&#xa;Trigger khóa UPDATE/DELETE đơn hàng&#xa;thuộc ca đã đóng; thông báo kết quả" vertex="1">
+          <mxGeometry height="88" width="205" x="20" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="s_failure" parent="lane_system" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#F5F5F5;strokeColor=#999999;fontColor=#404040;fontSize=11;align=left;verticalAlign=middle;spacing=7;" value="Rollback / không xác nhận đóng ca;&#xa;giữ ca ở trạng thái OPEN và&#xa;thông báo lỗi" vertex="1">
+          <mxGeometry height="88" width="195" x="235" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="e_success" parent="lane_system" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=3;" value="Kết thúc" vertex="1">
+          <mxGeometry height="48" width="48" x="95" y="1370" as="geometry" />
+        </mxCell>
+        <mxCell id="e_failure" parent="lane_system" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=3;" value="Kết thúc" vertex="1">
+          <mxGeometry height="48" width="48" x="310" y="1370" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_manager" parent="1" style="swimlane;html=1;horizontal=1;startSize=42;rounded=0;fillColor=#FFF3E0;swimlaneFillColor=#FFFFFF;strokeColor=#C49A5A;fontColor=#684A1F;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" value="QUẢN LÝ (MANAGER)" vertex="1">
+          <mxGeometry height="1415" width="330" x="820" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="m_review" parent="lane_manager" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FCE5CD;strokeColor=#D79B4A;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Kiểm tra expected_cash,&#xa;actual_cash và variance" vertex="1">
+          <mxGeometry height="75" width="260" x="35" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="d_confirm" parent="lane_manager" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#4A3B16;fontSize=12;align=center;verticalAlign=middle;spacing=4;" value="Kết quả kiểm đếm&#xa;được xác nhận?" vertex="1">
+          <mxGeometry height="105" width="170" x="80" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="m_recount" parent="lane_manager" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FCE5CD;strokeColor=#D79B4A;fontColor=#1F2937;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Yêu cầu Cashier&#xa;kiểm đếm lại" vertex="1">
+          <mxGeometry height="65" width="260" x="35" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="e01" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52606D;strokeWidth=1.5;fontSize=11;fontColor=#374151;labelBackgroundColor=#FFFFFF;" target="c_request" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e02" edge="1" parent="1" source="c_request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52606D;strokeWidth=1.5;fontSize=11;fontColor=#374151;labelBackgroundColor=#FFFFFF;" target="s_check_shift" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
