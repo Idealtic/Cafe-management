@@ -1,5 +1,4 @@
-<mxfile compressed="false"
-host="app.diagrams.net" agent="Draw.io">
+<mxfile compressed="false" host="app.diagrams.net" agent="Draw.io">
   <diagram id="erd-extended" name="ERD_Extended_CafePOS">
     <mxGraphModel dx="1922" dy="931" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" background="#ffffff" math="0" shadow="0">
       <root>
@@ -87,7 +86,7 @@ host="app.diagrams.net" agent="Draw.io">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_emp_ord" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Lập đơn" vertex="1">
-          <mxGeometry height="50" width="95" x="340" y="345" as="geometry" />
+          <mxGeometry height="50" width="95" x="425" y="290" as="geometry" />
         </mxCell>
         <mxCell id="l_eo1" edge="1" parent="1" source="ent_employee" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="rel_emp_ord" value="(1,1)">
           <mxGeometry relative="1" as="geometry" />
