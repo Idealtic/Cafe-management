@@ -1,108 +1,203 @@
-<mxfile compressed="false"
-host="app.diagrams.net" agent="Draw.io">
+<mxfile compressed="false" host="app.diagrams.net" agent="Draw.io">
   <diagram id="erd-restricted" name="ERD_Restricted_13Entities">
-    <mxGraphModel dx="1060" dy="514" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1528" dy="745" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title_res" parent="1" style="text;html=1;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="MÔ HÌNH THỰC THỂ - LIÊN KẾT HẠN CHẾ" vertex="1">
-          <mxGeometry height="30" width="900" x="250" y="15" as="geometry" />
+        <mxCell id="title_res" parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;fontFamily=Arial;fontColor=#1A1A1A;" value="MÔ HÌNH THỰC THỂ - LIÊN KẾT HẠN CHẾ (13 THỰC THỂ)" vertex="1">
+          <mxGeometry height="32" width="900" x="450" y="15" as="geometry" />
         </mxCell>
-        <mxCell id="r_emp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Employee&lt;/b&gt;&lt;hr&gt;&lt;u&gt;employee_id (PK)&lt;/u&gt;&lt;br&gt;username (UQ), password_hash,&lt;br&gt;full_name, role, is_active" vertex="1">
-          <mxGeometry height="85" width="185" x="60" y="75" as="geometry" />
+        <mxCell id="r_emp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;" value="&lt;b&gt;Employee&lt;/b&gt;&lt;hr&gt;&lt;u&gt;employee_id&lt;/u&gt;&lt;br&gt;username (UQ), password_hash,&lt;br&gt;full_name, role, is_active" vertex="1">
+          <mxGeometry height="90" width="200" x="60" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="r_shift" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Shift&lt;/b&gt;&lt;hr&gt;&lt;u&gt;shift_id (PK)&lt;/u&gt;&lt;br&gt;opened_by (FK), closed_by (FK),&lt;br&gt;opened_at, closed_at, opening_cash,&lt;br&gt;expected_cash, actual_cash, variance, status" vertex="1">
-          <mxGeometry height="120" width="220" x="360" y="70" as="geometry" />
+        <mxCell id="r_shift" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;" value="&lt;b&gt;Shift&lt;/b&gt;&lt;hr&gt;&lt;u&gt;shift_id&lt;/u&gt;&lt;br&gt;opened_by, closed_by,&lt;br&gt;opened_at, closed_at, opening_cash,&lt;br&gt;expected_cash, actual_cash, variance, status" vertex="1">
+          <mxGeometry height="125" width="240" x="450" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="r_cust" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Customer&lt;/b&gt;&lt;hr&gt;&lt;u&gt;customer_id (PK)&lt;/u&gt;&lt;br&gt;customer_code (UQ, C00),&lt;br&gt;full_name, phone (UQ),&lt;br&gt;loyalty_points, customer_type" vertex="1">
-          <mxGeometry height="105" width="195" x="720" y="75" as="geometry" />
+        <mxCell id="r_cust" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Arial;" value="&lt;b&gt;Customer&lt;/b&gt;&lt;hr&gt;&lt;u&gt;customer_id&lt;/u&gt;&lt;br&gt;customer_code (UQ, C00),&lt;br&gt;full_name, phone (UQ),&lt;br&gt;loyalty_points, customer_type" vertex="1">
+          <mxGeometry height="110" width="215" x="920" y="75" as="geometry" />
         </mxCell>
-        <mxCell id="r_table" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;CafeTable&lt;/b&gt;&lt;hr&gt;&lt;u&gt;table_id (PK)&lt;/u&gt;&lt;br&gt;table_code (UQ), area_name,&lt;br&gt;capacity, status" vertex="1">
-          <mxGeometry height="85" width="185" x="1060" y="75" as="geometry" />
+        <mxCell id="r_table" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;" value="&lt;b&gt;CafeTable&lt;/b&gt;&lt;hr&gt;&lt;u&gt;table_id&lt;/u&gt;&lt;br&gt;table_code (UQ), area_name,&lt;br&gt;capacity, status" vertex="1">
+          <mxGeometry height="90" width="200" x="1420" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="re_1" edge="1" parent="1" source="r_emp" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_shift" value="1 — 0..N">
+        <mxCell id="r_invtx" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Arial;" value="&lt;b&gt;InventoryTransaction&lt;/b&gt;&lt;hr&gt;&lt;u&gt;tx_id&lt;/u&gt;&lt;br&gt;ingredient_id, order_id,&lt;br&gt;employee_id, tx_type,&lt;br&gt;qty_change, note, created_at" vertex="1">
+          <mxGeometry height="105" width="225" x="60" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="r_order" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;" value="&lt;b&gt;Order&lt;/b&gt;&lt;hr&gt;&lt;u&gt;order_id&lt;/u&gt;&lt;br&gt;shift_id, employee_id, customer_id,&lt;br&gt;table_id, promotion_id, order_code (UQ),&lt;br&gt;order_type, payment_status, status,&lt;br&gt;subtotal_amount, discount_amount,&lt;br&gt;points_earned, points_redeemed,&lt;br&gt;vat_rate, final_amount, void_reason, created_at" vertex="1">
+          <mxGeometry height="165" width="290" x="640" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="r_payment" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;" value="&lt;b&gt;Payment&lt;/b&gt;&lt;hr&gt;&lt;u&gt;payment_id&lt;/u&gt;&lt;br&gt;order_id, method, amount,&lt;br&gt;status, gateway_ref, paid_at" vertex="1">
+          <mxGeometry height="90" width="215" x="1410" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="r_promo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;" value="&lt;b&gt;Promotion&lt;/b&gt;&lt;hr&gt;&lt;u&gt;promotion_id&lt;/u&gt;&lt;br&gt;voucher_code (UQ), name,&lt;br&gt;discount_type, discount_value,&lt;br&gt;min_order_amount, valid_from, valid_to, is_active" vertex="1">
+          <mxGeometry height="110" width="235" x="1410" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="r_orderitem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;" value="&lt;b&gt;OrderItem&lt;/b&gt;&lt;hr&gt;&lt;u&gt;order_item_id&lt;/u&gt;&lt;br&gt;order_id, product_id, parent_order_item_id,&lt;br&gt;quantity, size_code, sugar_level, ice_level,&lt;br&gt;unit_price_at_order, discount_rate_at_order,&lt;br&gt;item_status, note" vertex="1">
+          <mxGeometry height="140" width="270" x="650" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="r_ingredient" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Arial;" value="&lt;b&gt;Ingredient&lt;/b&gt;&lt;hr&gt;&lt;u&gt;ingredient_id&lt;/u&gt;&lt;br&gt;code (UQ), name, unit,&lt;br&gt;stock_qty, min_threshold, updated_at" vertex="1">
+          <mxGeometry height="95" width="210" x="60" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="r_recipe" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Arial;" value="&lt;b&gt;RecipeItem&lt;/b&gt;&lt;hr&gt;&lt;u&gt;product_id&lt;/u&gt;, &lt;u&gt;ingredient_id&lt;/u&gt;, &lt;u&gt;size_code&lt;/u&gt;&lt;br&gt;quantity_required" vertex="1">
+          <mxGeometry height="80" width="215" x="430" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="r_product" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;" value="&lt;b&gt;Product&lt;/b&gt;&lt;hr&gt;&lt;u&gt;product_id&lt;/u&gt;&lt;br&gt;category_id, sku (UQ),&lt;br&gt;name, base_price, is_topping,&lt;br&gt;is_available, is_active" vertex="1">
+          <mxGeometry height="100" width="210" x="850" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="r_category" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;" value="&lt;b&gt;Category&lt;/b&gt;&lt;hr&gt;&lt;u&gt;category_id&lt;/u&gt;&lt;br&gt;name (UQ), display_order,&lt;br&gt;is_active" vertex="1">
+          <mxGeometry height="85" width="195" x="1420" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_emp_shift" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Mở/Đóng ca" vertex="1">
+          <mxGeometry height="46" width="90" x="330" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_es1" edge="1" parent="1" source="r_emp" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_emp_shift" value="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="r_invtx" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;InventoryTransaction&lt;/b&gt;&lt;hr&gt;&lt;u&gt;tx_id (PK)&lt;/u&gt;&lt;br&gt;ingredient_id (FK), order_id (FK),&lt;br&gt;employee_id (FK), tx_type,&lt;br&gt;qty_change, note, created_at" vertex="1">
-          <mxGeometry height="95" width="205" x="50" y="340" as="geometry" />
+        <mxCell id="e_es2" edge="1" parent="1" source="rel_emp_shift" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_shift" value="0..N">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="r_order" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Order&lt;/b&gt;&lt;hr&gt;&lt;u&gt;order_id (PK)&lt;/u&gt;&lt;br&gt;shift_id (FK), employee_id (FK),&lt;br&gt;customer_id (FK), table_id (FK), promotion_id (FK),&lt;br&gt;order_code (UQ), order_type, payment_status,&lt;br&gt;status, subtotal_amount, discount_amount,&lt;br&gt;points_earned, points_redeemed, vat_rate,&lt;br&gt;final_amount, void_reason, created_at" vertex="1">
-          <mxGeometry height="145" width="260" x="530" y="310" as="geometry" />
+        <mxCell id="rel_shift_order" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Thuộc ca" vertex="1">
+          <mxGeometry height="46" width="84" x="620" y="255" as="geometry" />
         </mxCell>
-        <mxCell id="r_payment" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Payment&lt;/b&gt;&lt;hr&gt;&lt;u&gt;payment_id (PK)&lt;/u&gt;&lt;br&gt;order_id (FK), method, amount,&lt;br&gt;status, gateway_ref, paid_at" vertex="1">
-          <mxGeometry height="80" width="195" x="1060" y="280" as="geometry" />
+        <mxCell id="e_so1" edge="1" parent="1" source="r_shift" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_shift_order" value="1">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="r_promo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Promotion&lt;/b&gt;&lt;hr&gt;&lt;u&gt;promotion_id (PK)&lt;/u&gt;&lt;br&gt;voucher_code (UQ), name,&lt;br&gt;discount_type, discount_value,&lt;br&gt;min_order_amount, valid_from, valid_to, is_active" vertex="1">
-          <mxGeometry height="105" width="215" x="1060" y="405" as="geometry" />
+        <mxCell id="e_so2" edge="1" parent="1" source="rel_shift_order" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_order" value="0..N">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_2" edge="1" parent="1" source="r_emp" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_order" value="1 — 0..N">
+        <mxCell id="rel_cust_order" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Đặt đơn" vertex="1">
+          <mxGeometry height="46" width="84" x="920" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="e_co1" edge="1" parent="1" source="r_cust" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_cust_order" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_co2" edge="1" parent="1" source="rel_cust_order" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_order" value="0..N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_tbl_order" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Phục vụ bàn" vertex="1">
+          <mxGeometry height="46" width="90" x="1210" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="e_to1" edge="1" parent="1" source="r_table" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_tbl_order" value="0..1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_to2" edge="1" parent="1" source="rel_tbl_order" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_order" value="0..N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_emp_order" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Lập đơn" vertex="1">
+          <mxGeometry height="46" width="84" x="390" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="e_eo1" edge="1" parent="1" source="r_emp" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_emp_order" value="1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="290" y="135" />
-              <mxPoint x="290" y="355" />
+              <mxPoint x="320" y="140" />
+              <mxPoint x="320" y="363" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="re_3" edge="1" parent="1" source="r_shift" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_order" value="1 — 0..N">
+        <mxCell id="e_eo2" edge="1" parent="1" source="rel_emp_order" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_order" value="0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_4" edge="1" parent="1" source="r_cust" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_order" value="1 — 0..N">
+        <mxCell id="rel_ord_pay" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Thanh toán" vertex="1">
+          <mxGeometry height="46" width="90" x="1150" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="e_op1" edge="1" parent="1" source="r_order" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_ord_pay" value="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_5" edge="1" parent="1" source="r_table" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_order" value="0..1 — 0..N">
+        <mxCell id="e_op2" edge="1" parent="1" source="rel_ord_pay" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_payment" value="0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_6" edge="1" parent="1" source="r_order" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_payment" value="1 — 0..N">
+        <mxCell id="rel_promo_ord" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Áp dụng KM" vertex="1">
+          <mxGeometry height="46" width="94" x="1150" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="e_po1" edge="1" parent="1" source="r_order" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_promo_ord" value="0..1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_7" edge="1" parent="1" source="r_promo" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_order" value="0..1 — 0..N">
+        <mxCell id="e_po2" edge="1" parent="1" source="rel_promo_ord" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_promo" value="0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_8" edge="1" parent="1" source="r_emp" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_invtx" value="1 — 0..N">
+        <mxCell id="rel_ord_oi" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Gồm dòng" vertex="1">
+          <mxGeometry height="46" width="84" x="743" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="e_oo1" edge="1" parent="1" source="r_order" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_ord_oi" value="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_9" edge="1" parent="1" source="r_order" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_invtx" value="0..1 — 0..N">
+        <mxCell id="e_oo2" edge="1" parent="1" source="rel_ord_oi" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_orderitem" value="1..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="r_orderitem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;OrderItem&lt;/b&gt;&lt;hr&gt;&lt;u&gt;order_item_id (PK)&lt;/u&gt;&lt;br&gt;order_id (FK), product_id (FK),&lt;br&gt;parent_order_item_id (FK đệ quy),&lt;br&gt;quantity, size_code, sugar_level, ice_level,&lt;br&gt;unit_price_at_order, discount_rate_at_order,&lt;br&gt;item_status, note" vertex="1">
-          <mxGeometry height="135" width="240" x="540" y="545" as="geometry" />
+        <mxCell id="rel_oi_self" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Topping của" vertex="1">
+          <mxGeometry height="46" width="90" x="980" y="727" as="geometry" />
         </mxCell>
-        <mxCell id="re_10" edge="1" parent="1" source="r_order" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_orderitem" value="1 — 1..N">
+        <mxCell id="e_ois1" edge="1" parent="1" source="r_orderitem" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_oi_self" value="0..1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_rec" edge="1" parent="1" source="r_orderitem" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_orderitem" value="0..1 — 0..N (Topping)">
+        <mxCell id="e_ois2" edge="1" parent="1" source="rel_oi_self" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_orderitem" value="0..N">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="830" y="580" />
-              <mxPoint x="830" y="635" />
+              <mxPoint x="1025" y="835" />
+              <mxPoint x="785" y="835" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="r_ingredient" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Ingredient&lt;/b&gt;&lt;hr&gt;&lt;u&gt;ingredient_id (PK)&lt;/u&gt;&lt;br&gt;code (UQ), name, unit,&lt;br&gt;stock_qty, min_threshold, updated_at" vertex="1">
-          <mxGeometry height="85" width="195" x="60" y="750" as="geometry" />
+        <mxCell id="rel_emp_inv" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Ghi nhận kho" vertex="1">
+          <mxGeometry height="46" width="92" x="126" y="290" as="geometry" />
         </mxCell>
-        <mxCell id="r_recipe" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;RecipeItem&lt;/b&gt;&lt;hr&gt;&lt;u&gt;product_id (PK, FK)&lt;/u&gt;&lt;br&gt;&lt;u&gt;ingredient_id (PK, FK)&lt;/u&gt;&lt;br&gt;&lt;u&gt;size_code (PK)&lt;/u&gt;&lt;br&gt;quantity_required" vertex="1">
-          <mxGeometry height="85" width="175" x="330" y="750" as="geometry" />
-        </mxCell>
-        <mxCell id="r_product" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Product&lt;/b&gt;&lt;hr&gt;&lt;u&gt;product_id (PK)&lt;/u&gt;&lt;br&gt;category_id (FK), sku (UQ),&lt;br&gt;name, base_price, is_topping,&lt;br&gt;is_available, is_active" vertex="1">
-          <mxGeometry height="90" width="190" x="565" y="750" as="geometry" />
-        </mxCell>
-        <mxCell id="r_category" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="&lt;b&gt;Category&lt;/b&gt;&lt;hr&gt;&lt;u&gt;category_id (PK)&lt;/u&gt;&lt;br&gt;name (UQ), display_order,&lt;br&gt;is_active" vertex="1">
-          <mxGeometry height="80" width="180" x="860" y="755" as="geometry" />
-        </mxCell>
-        <mxCell id="re_11" edge="1" parent="1" source="r_ingredient" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_invtx" value="1 — 0..N">
+        <mxCell id="e_ei1" edge="1" parent="1" source="r_emp" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_emp_inv" value="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_12" edge="1" parent="1" source="r_ingredient" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_recipe" value="1 — 0..N">
+        <mxCell id="e_ei2" edge="1" parent="1" source="rel_emp_inv" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_invtx" value="0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_13" edge="1" parent="1" source="r_product" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_recipe" value="1 — 1..N">
+        <mxCell id="rel_ord_inv" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Tham chiếu đơn" vertex="1">
+          <mxGeometry height="46" width="100" x="400" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="e_oi_tx1" edge="1" parent="1" source="r_order" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_ord_inv" value="0..1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_14" edge="1" parent="1" source="r_product" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_orderitem" value="1 — 0..N">
+        <mxCell id="e_oi_tx2" edge="1" parent="1" source="rel_ord_inv" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_invtx" value="0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="re_15" edge="1" parent="1" source="r_category" style="endArrow=open;endFill=0;html=1;fontSize=12;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r_product" value="1 — 0..N">
+        <mxCell id="rel_ing_inv" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Biến động tồn" vertex="1">
+          <mxGeometry height="46" width="96" x="117" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ii1" edge="1" parent="1" source="r_ingredient" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_ing_inv" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ii2" edge="1" parent="1" source="rel_ing_inv" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_invtx" value="0..N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_ing_rec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Nguyên liệu BOM" vertex="1">
+          <mxGeometry height="46" width="100" x="310" y="982" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ir1" edge="1" parent="1" source="r_ingredient" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_ing_rec" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ir2" edge="1" parent="1" source="rel_ing_rec" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_recipe" value="0..N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_prod_rec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Định lượng món" vertex="1">
+          <mxGeometry height="46" width="100" x="695" y="982" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pr1" edge="1" parent="1" source="r_product" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_prod_rec" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pr2" edge="1" parent="1" source="rel_prod_rec" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_recipe" value="1..N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_prod_oi" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Món trong đơn" vertex="1">
+          <mxGeometry height="46" width="96" x="875" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="e_po_i1" edge="1" parent="1" source="r_product" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_prod_oi" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_po_i2" edge="1" parent="1" source="rel_prod_oi" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_orderitem" value="0..N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_cat_prod" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontFamily=Arial;fontSize=10;" value="Thuộc danh mục" vertex="1">
+          <mxGeometry height="46" width="104" x="1180" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cp1" edge="1" parent="1" source="r_category" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="rel_cat_prod" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cp2" edge="1" parent="1" source="rel_cat_prod" style="endArrow=none;html=1;fontFamily=Arial;fontSize=10;" target="r_product" value="0..N">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
