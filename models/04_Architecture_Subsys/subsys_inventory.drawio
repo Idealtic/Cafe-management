@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
+  <diagram id="subsys_inventory" name="subsys_inventory">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PKG_CLIENT_BG" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="220" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="PKG_CLIENT_HDR" value="Caller / Tầng trên" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CLI_ROUTER" value="&amp;lt;&amp;lt;controller&amp;gt;&amp;gt;&lt;br&gt;InventoryRouter&lt;br&gt;(SCR-05: UC-09, UC-10)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="CLI_CHK" value="&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;br&gt;OrderCheckoutService&lt;br&gt;(UC-02, UC-06, UC-08)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_INV" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="560" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_INV_h" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;IInventoryService" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="560" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_INV_o" value="+ checkAvailability(items: List[OrderItemDTO]) : AvailabilityResult&lt;br&gt;+ deductByOrder(orderId: int, employeeId: int) : List[InventoryTransaction]&lt;br&gt;+ restockIngredient(ingredientId: int, qty: Decimal, employeeId: int, note: str) : InventoryTransaction&lt;br&gt;+ refundByVoidOrder(orderId: int, employeeId: int) : List[InventoryTransaction]&lt;br&gt;+ getLowStockAlerts() : List[LowStockAlertDTO]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="60" width="560" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="SUB_BG" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="180" width="880" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="SUB_HDR" value="&amp;lt;&amp;lt;subsystem&amp;gt;&amp;gt;  InventorySubsystem  (Phân hệ M4 — Chủ quản: Phú)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="300" y="180" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_PROXY" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="340" y="240" width="370" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_PROXY_h" value="&amp;lt;&amp;lt;subsystem proxy&amp;gt;&amp;gt;&lt;br&gt;InventorySubsystemProxy" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="340" y="240" width="370" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_PROXY_a" value="- repo: IInventoryRepository&lt;br&gt;- calculator: RecipeCalculator" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="280" width="370" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_PROXY_o" value="+ checkAvailability(items) : AvailabilityResult&lt;br&gt;+ deductByOrder(orderId, empId) : List[InventoryTransaction]&lt;br&gt;+ restockIngredient(id, qty, empId, note) : InventoryTransaction&lt;br&gt;+ refundByVoidOrder(orderId, empId) : List[InventoryTransaction]&lt;br&gt;+ getLowStockAlerts() : List[LowStockAlertDTO]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="320" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_CALC" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="780" y="240" width="370" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_CALC_h" value="RecipeCalculator" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="780" y="240" width="370" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_CALC_a" value="- defaultSize: str = 'STD'" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="270" width="370" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_CALC_o" value="+ computeRequiredIngredients(items, recipes) : Dict[int, Decimal]&lt;br&gt;+ aggregateWithToppings(orderItems) : List[OrderItemDTO]&lt;br&gt;+ resolveSizeCode(product, size) : str" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="300" width="370" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_DTO" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="780" y="420" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_DTO_h" value="&amp;lt;&amp;lt;DTO&amp;gt;&amp;gt;  Inventory DTOs" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="780" y="420" width="370" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_DTO_a" value="OrderItemDTO (productId, sizeCode, qty, toppings)&lt;br&gt;AvailabilityResult (isAvailable, missingItems)&lt;br&gt;LowStockAlertDTO (ingredientId, name, stockQty, minThreshold)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="450" width="370" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_REPO" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="340" y="460" width="320" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_REPO_h" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;IInventoryRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="340" y="460" width="320" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_REPO_o" value="+ findRecipes(productIds) : List[RecipeItem]&lt;br&gt;+ atomicDeduct(id: int, reqQty: Decimal) : int&lt;br&gt;+ addStock(id: int, delta: Decimal) : void&lt;br&gt;+ insertTransaction(tx) : InventoryTransaction&lt;br&gt;+ findBelowThreshold() : List[Ingredient]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="500" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_REPO" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="300" y="640" width="320" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_REPO_h" value="&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;br&gt;InventoryRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="640" width="320" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_REPO_a" value="- conn: sqlite3.Connection  {shared via DI}" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="680" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CLS_REPO_o" value="+ findRecipes(productIds) : List[RecipeItem]&lt;br&gt;+ atomicDeduct(id, reqQty) : int&lt;br&gt;+ insertTransaction(tx) : InventoryTransaction" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="710" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="PKG_DOMAIN" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="670" y="640" width="310" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="PKG_DOMAIN_h" value="&amp;lt;&amp;lt;package&amp;gt;&amp;gt;  Domain Entities" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="670" y="640" width="310" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="PKG_DOMAIN_a" value="• Ingredient (stock_qty &amp;gt;= 0, min_threshold)&lt;br&gt;• RecipeItem (PK: product_id, ingredient_id, size_code)&lt;br&gt;• InventoryTransaction (RESTOCK/DEDUCT/ADJUST/REFUND)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="670" y="670" width="310" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="PKG_DB" value="&amp;lt;&amp;lt;database&amp;gt;&amp;gt;&lt;br&gt;SQLite RDBMS&lt;br&gt;&lt;font style='font-size:11px;font-weight:normal;'&gt;PRAGMA foreign_keys=ON&lt;br&gt;BEGIN IMMEDIATE&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="640" width="160" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="NOTE_DAG" value="&lt;b&gt;Nguyên tắc phụ thuộc (DAG):&lt;/b&gt;&lt;br&gt;• &lt;b&gt;0 phụ thuộc vòng&lt;/b&gt;: không gọi ngược &lt;i&gt;Payment&lt;/i&gt;, &lt;i&gt;Notification&lt;/i&gt; hay &lt;i&gt;AI&lt;/i&gt;.&lt;br&gt;• Client chỉ gọi qua &lt;i&gt;IInventoryService&lt;/i&gt;.&lt;br&gt;• ACID: cùng request chia sẻ 1 &lt;i&gt;sqlite3.Connection&lt;/i&gt; qua &lt;i&gt;Depends(get_db)&lt;/i&gt;." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="CLI_ROUTER" target="IF_INV">
+          <mxGeometry relative="1" as="geometry" x="-0.2">
+            <mxPoint as="offset" x="0" y="-10" />
+            <Array as="points">
+              <mxPoint x="290" y="120" />
+              <mxPoint x="290" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.72;entryDx=0;entryDy=0;" edge="1" parent="1" source="CLI_CHK" target="IF_INV">
+          <mxGeometry relative="1" as="geometry" x="-0.45">
+            <mxPoint as="offset" x="0" y="12" />
+            <Array as="points">
+              <mxPoint x="310" y="240" />
+              <mxPoint x="310" y="110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="&amp;lt;&amp;lt;realize&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.33;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CLS_PROXY" target="IF_INV">
+          <mxGeometry relative="1" as="geometry" x="0.55">
+            <mxPoint as="offset" x="44" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="uses" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="CLS_PROXY" target="CLS_CALC">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="delegates" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.43;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CLS_PROXY" target="IF_REPO">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="38" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="CLS_PROXY" target="CLS_DTO">
+          <mxGeometry relative="1" as="geometry" x="0.1">
+            <mxPoint as="offset" x="24" y="0" />
+            <Array as="points">
+              <mxPoint x="740" y="380" />
+              <mxPoint x="740" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="&amp;lt;&amp;lt;realize&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.38;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CLS_REPO" target="IF_REPO">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="42" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.59;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="SUB_BG" target="PKG_DOMAIN">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="30" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="SQL (ACID)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CLS_REPO" target="PKG_DB">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="0" y="-10" />
+            <Array as="points">
+              <mxPoint x="460" y="790" />
+              <mxPoint x="1100" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
