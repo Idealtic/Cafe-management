@@ -1,0 +1,382 @@
+<mxfile host="app.diagrams.net" agent="Draw.io" compressed="false">
+  <diagram id="relational-schema-3nf" name="Relational Schema 3NF (13 Tables)">
+    <mxGraphModel dx="1060" dy="514" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1280" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=16;fontStyle=1;fontColor=#1A1A1A;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="LƯỢC ĐỒ QUAN HỆ CHUẨN 3NF (13 BẢNG) — HỆ THỐNG CAFE POS &amp;amp; OPERATIONS MANAGEMENT" vertex="1">
+          <mxGeometry height="32" width="1100" x="350" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#CCCCCC;fontFamily=Arial;fontSize=11;fontColor=#333333;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Chú thích:  [PK] Khóa chính   |   [FK] Khóa ngoại   |   [UQ] Duy nhất   |   Màu nhóm kho dữ liệu:  D1 Danh mục &amp;amp; Bàn (Xanh dương)  |  D2 Đơn hàng (Xanh lá)  |  D3 Thanh toán &amp;amp; KM (Vàng)  |  D4 Công thức BOM &amp;amp; Kho (Cam)  |  D5 Khách hàng (Tím)  |  D6 Ca &amp;amp; Nhân sự (Xám)" vertex="1">
+          <mxGeometry height="30" width="1640" x="80" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_categories" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="categories (D1)" vertex="1">
+          <mxGeometry height="106" width="250" x="80" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="tbl_categories" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  category_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="250" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="tbl_categories" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="UQ  name : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="250" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="tbl_categories" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      is_active : INTEGER (0/1)" vertex="1">
+          <mxGeometry height="26" width="250" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tables" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="cafe_tables (D1)" vertex="1">
+          <mxGeometry height="132" width="260" x="390" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" parent="tbl_tables" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  table_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="260" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" parent="tbl_tables" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="UQ  table_code : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="260" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" parent="tbl_tables" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      status : TEXT (AVAILABLE/OCCUPIED)" vertex="1">
+          <mxGeometry height="26" width="260" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" parent="tbl_tables" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      capacity : INTEGER (&gt; 0)" vertex="1">
+          <mxGeometry height="26" width="260" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_customers" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#E1D5E7;strokeColor=#9673A6;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="customers (D5)" vertex="1">
+          <mxGeometry height="132" width="280" x="710" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="cu1" parent="tbl_customers" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  customer_id : TEXT (Mặc định C00)" vertex="1">
+          <mxGeometry height="26" width="280" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cu2" parent="tbl_customers" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="UQ  phone : TEXT (NULL cho C00)" vertex="1">
+          <mxGeometry height="26" width="280" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cu3" parent="tbl_customers" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      full_name : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="280" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cu4" parent="tbl_customers" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      loyalty_points : INTEGER (&gt;= 0)" vertex="1">
+          <mxGeometry height="26" width="280" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_employees" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#F5F5F5;strokeColor=#666666;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="employees (D6)" vertex="1">
+          <mxGeometry height="158" width="300" x="1060" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="tbl_employees" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  employee_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="300" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="tbl_employees" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="UQ  username : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="300" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="tbl_employees" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      password_hash : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="tbl_employees" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      full_name : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="300" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="tbl_employees" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      role : TEXT (CASHIER/BARISTA/MANAGER)" vertex="1">
+          <mxGeometry height="26" width="300" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_shifts" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#F5F5F5;strokeColor=#666666;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="shifts (D6)" vertex="1">
+          <mxGeometry height="210" width="300" x="1420" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="tbl_shifts" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  shift_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="300" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="tbl_shifts" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  opened_by : TEXT -&gt; employees" vertex="1">
+          <mxGeometry height="26" width="300" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="tbl_shifts" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  closed_by : TEXT -&gt; employees (NULL)" vertex="1">
+          <mxGeometry height="26" width="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="tbl_shifts" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      status : TEXT (OPEN / CLOSED)" vertex="1">
+          <mxGeometry height="26" width="300" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="tbl_shifts" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      opening_cash : REAL (&gt;= 0)" vertex="1">
+          <mxGeometry height="26" width="300" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="tbl_shifts" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      closing_cash_actual, cash_variance : REAL" vertex="1">
+          <mxGeometry height="26" width="300" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="tbl_shifts" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      opened_at, closed_at : TEXT (ISO-8601)" vertex="1">
+          <mxGeometry height="26" width="300" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_products" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="products (D1)" vertex="1">
+          <mxGeometry height="158" width="270" x="80" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="tbl_products" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  product_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="270" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="tbl_products" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  category_id : TEXT -&gt; categories" vertex="1">
+          <mxGeometry height="26" width="270" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="tbl_products" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      name : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="270" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="tbl_products" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      base_price : REAL (&gt;= 0)" vertex="1">
+          <mxGeometry height="26" width="270" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="tbl_products" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      is_available, is_active : INTEGER (0/1)" vertex="1">
+          <mxGeometry height="26" width="270" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_orders" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#D5E8D4;strokeColor=#82B366;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="orders (D2)" vertex="1">
+          <mxGeometry height="288" width="360" x="660" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="o1" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  order_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="360" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  shift_id : TEXT -&gt; shifts (NOT NULL)" vertex="1">
+          <mxGeometry height="26" width="360" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  table_id : TEXT -&gt; cafe_tables (NULL)" vertex="1">
+          <mxGeometry height="26" width="360" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="o4" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  customer_id : TEXT -&gt; customers (DEFAULT &#39;C00&#39;)" vertex="1">
+          <mxGeometry height="26" width="360" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="o5" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  employee_id : TEXT -&gt; employees (NOT NULL)" vertex="1">
+          <mxGeometry height="26" width="360" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="o6" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  promotion_id : TEXT -&gt; promotions (NULL)" vertex="1">
+          <mxGeometry height="26" width="360" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="o7" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      order_type : TEXT (DINE_IN / TAKEAWAY)" vertex="1">
+          <mxGeometry height="26" width="360" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="o8" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      status : TEXT (NEW/PENDING/PREPARING/READY/SERVED/VOIDED)" vertex="1">
+          <mxGeometry height="26" width="360" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="o9" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      payment_status : TEXT (UNPAID / PAID / REFUNDED)" vertex="1">
+          <mxGeometry height="26" width="360" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="o10" parent="tbl_orders" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      total_amount : REAL (&gt;= 0), void_reason, created_at" vertex="1">
+          <mxGeometry height="26" width="360" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_promotions" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFF2CC;strokeColor=#D6B656;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="promotions (D3)" vertex="1">
+          <mxGeometry height="158" width="300" x="1420" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="pr1" parent="tbl_promotions" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  promotion_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="300" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pr2" parent="tbl_promotions" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="UQ  code : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="300" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="pr3" parent="tbl_promotions" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      discount_type : TEXT (PERCENT / FIXED)" vertex="1">
+          <mxGeometry height="26" width="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pr4" parent="tbl_promotions" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      discount_value, min_order_amount : REAL" vertex="1">
+          <mxGeometry height="26" width="300" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="pr5" parent="tbl_promotions" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      valid_from, valid_to, is_active" vertex="1">
+          <mxGeometry height="26" width="300" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_recipe" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFE6CC;strokeColor=#D79B00;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="recipe_items (D4 - BOM)" vertex="1">
+          <mxGeometry height="158" width="290" x="80" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="tbl_recipe" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  recipe_item_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="tbl_recipe" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  product_id : TEXT -&gt; products" vertex="1">
+          <mxGeometry height="26" width="290" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" parent="tbl_recipe" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  ingredient_id : TEXT -&gt; ingredients" vertex="1">
+          <mxGeometry height="26" width="290" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" parent="tbl_recipe" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      size : TEXT (S / M / L / STD)" vertex="1">
+          <mxGeometry height="26" width="290" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" parent="tbl_recipe" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      quantity_required : REAL (&gt; 0)" vertex="1">
+          <mxGeometry height="26" width="290" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_order_items" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#D5E8D4;strokeColor=#82B366;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="order_items (D2)" vertex="1">
+          <mxGeometry height="210" width="360" x="660" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="oi1" parent="tbl_order_items" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  order_item_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="360" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="oi2" parent="tbl_order_items" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  order_id : TEXT -&gt; orders (ON DELETE CASCADE)" vertex="1">
+          <mxGeometry height="26" width="360" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="oi3" parent="tbl_order_items" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  product_id : TEXT -&gt; products" vertex="1">
+          <mxGeometry height="26" width="360" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="oi4" parent="tbl_order_items" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  parent_item_id : TEXT -&gt; order_items (NULL - Topping)" vertex="1">
+          <mxGeometry height="26" width="360" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="oi5" parent="tbl_order_items" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      size : TEXT (S/M/L/STD), sugar_level, ice_level" vertex="1">
+          <mxGeometry height="26" width="360" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="oi6" parent="tbl_order_items" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      quantity : INTEGER (&gt; 0)" vertex="1">
+          <mxGeometry height="26" width="360" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="oi7" parent="tbl_order_items" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      unit_price_at_order, discount_rate_at_order : REAL" vertex="1">
+          <mxGeometry height="26" width="360" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_payments" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFF2CC;strokeColor=#D6B656;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="payments (D3)" vertex="1">
+          <mxGeometry height="184" width="300" x="1420" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="py1" parent="tbl_payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  payment_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="300" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="py2" parent="tbl_payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  order_id : TEXT -&gt; orders (NOT NULL)" vertex="1">
+          <mxGeometry height="26" width="300" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="py3" parent="tbl_payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      method : TEXT (CASH / VIETQR)" vertex="1">
+          <mxGeometry height="26" width="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="py4" parent="tbl_payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      amount : REAL (&gt;= 0)" vertex="1">
+          <mxGeometry height="26" width="300" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="py5" parent="tbl_payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      status : TEXT (SUCCESS / REFUNDED)" vertex="1">
+          <mxGeometry height="26" width="300" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="py6" parent="tbl_payments" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      transaction_ref, paid_at : TEXT" vertex="1">
+          <mxGeometry height="26" width="300" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_ingredients" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFE6CC;strokeColor=#D79B00;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="ingredients (D4)" vertex="1">
+          <mxGeometry height="158" width="290" x="80" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="i1" parent="tbl_ingredients" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  ingredient_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" parent="tbl_ingredients" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      name : TEXT NOT NULL" vertex="1">
+          <mxGeometry height="26" width="290" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="i3" parent="tbl_ingredients" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      unit : TEXT NOT NULL (g, ml, pcs)" vertex="1">
+          <mxGeometry height="26" width="290" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="i4" parent="tbl_ingredients" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      stock_qty : REAL CHECK (stock_qty &gt;= 0)" vertex="1">
+          <mxGeometry height="26" width="290" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="i5" parent="tbl_ingredients" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      min_stock_qty : REAL (&gt;= 0)" vertex="1">
+          <mxGeometry height="26" width="290" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_inv_tx" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFE6CC;strokeColor=#D79B00;fontFamily=Arial;fontSize=12;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="inventory_transactions (D4)" vertex="1">
+          <mxGeometry height="210" width="340" x="1060" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="it1" parent="tbl_inv_tx" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=1;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="PK  tx_id : TEXT" vertex="1">
+          <mxGeometry height="26" width="340" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="it2" parent="tbl_inv_tx" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  ingredient_id : TEXT -&gt; ingredients" vertex="1">
+          <mxGeometry height="26" width="340" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="it3" parent="tbl_inv_tx" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  reference_order_id : TEXT -&gt; orders (NULL)" vertex="1">
+          <mxGeometry height="26" width="340" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="it4" parent="tbl_inv_tx" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontStyle=2;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="FK  created_by : TEXT -&gt; employees" vertex="1">
+          <mxGeometry height="26" width="340" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="it5" parent="tbl_inv_tx" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      tx_type : TEXT (IMPORT/DEDUCT/VOID_RESTORE/ADJUST)" vertex="1">
+          <mxGeometry height="26" width="340" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="it6" parent="tbl_inv_tx" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      quantity_delta : REAL NOT NULL" vertex="1">
+          <mxGeometry height="26" width="340" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="it7" parent="tbl_inv_tx" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="      note, created_at : TEXT" vertex="1">
+          <mxGeometry height="26" width="340" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="fk_cat_prod" edge="1" parent="1" source="c1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="p2" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk_prod_rec" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r2" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk_ing_rec" edge="1" parent="1" source="i1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="r3" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk_ing_inv" edge="1" parent="1" source="i1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="it2" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk_prod_oi" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="oi3" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="381" />
+              <mxPoint x="460" y="823" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_ord_oi" edge="1" parent="1" source="o1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="oi2" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="411" />
+              <mxPoint x="620" y="797" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_oi_self" edge="1" parent="1" source="oi1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.2;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERzeroToOne;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="oi4" value="0..1 : N (Topping)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1055" y="771" />
+              <mxPoint x="1055" y="849" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_tbl_ord" edge="1" parent="1" source="t1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERzeroToOne;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="o3" value="0..1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="463" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_cust_ord" edge="1" parent="1" source="cu1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="o4" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="310" />
+              <mxPoint x="600" y="310" />
+              <mxPoint x="600" y="489" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_emp_shf" edge="1" parent="1" source="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="s2" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk_shf_ord" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="o2" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1390" y="156" />
+              <mxPoint x="1390" y="340" />
+              <mxPoint x="1045" y="340" />
+              <mxPoint x="1045" y="437" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_emp_ord" edge="1" parent="1" source="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="o5" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_prom_ord" edge="1" parent="1" source="pr1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERzeroToOne;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="o6" value="0..1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="426" />
+              <mxPoint x="1250" y="541" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_ord_pay" edge="1" parent="1" source="o1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="py2" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="411" />
+              <mxPoint x="1150" y="682" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_ord_inv" edge="1" parent="1" source="o1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERzeroToOne;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="it3" value="0..1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="411" />
+              <mxPoint x="1110" y="925" />
+              <mxPoint x="1035" y="925" />
+              <mxPoint x="1035" y="1053" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk_emp_inv" edge="1" parent="1" source="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.3;strokeColor=#4D4D4D;endArrow=ERmany;startArrow=ERone;fontFamily=Arial;fontSize=10;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="it4" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1375" y="156" />
+              <mxPoint x="1375" y="935" />
+              <mxPoint x="1020" y="935" />
+              <mxPoint x="1020" y="1079" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
