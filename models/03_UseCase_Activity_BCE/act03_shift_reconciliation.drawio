@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" agent="Draw.io">
+<mxfile compressed="false" host="app.diagrams.net" agent="Draw.io">
   <diagram id="act03-shift" name="Activity_UC11_ShiftReconciliation">
     <mxGraphModel dx="2196" dy="1064" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1150" background="#ffffff" math="0" shadow="0">
       <root>
@@ -32,10 +32,13 @@
           <mxGeometry height="40" width="40" x="110" y="110" as="geometry" />
         </mxCell>
         <mxCell id="act_err_open" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Báo lỗi: Đã có ca đang OPEN&#xa;(Chặn mở trùng ca)" vertex="1">
-          <mxGeometry height="50" width="130" x="270" y="105" as="geometry" />
+          <mxGeometry height="50" width="130" x="260" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="end_err" parent="lane_sys" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="310" y="190" as="geometry" />
         </mxCell>
         <mxCell id="act_create_shift" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#9673a6;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Tạo bản ghi Shift (status = &#39;OPEN&#39;)&#xa;&amp;amp; ghi nhận opened_at, opened_by" vertex="1">
-          <mxGeometry height="50" width="220" x="90" y="190" as="geometry" />
+          <mxGeometry height="50" width="220" x="45" y="190" as="geometry" />
         </mxCell>
         <mxCell id="act_calc_cash" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffffff;strokeColor=#9673a6;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Tính quỹ lý thuyết (expected_cash)&#xa;= opening_cash + Σ(CASH PAID) - Σ(CASH REFUND)&#xa;&amp;amp; tính variance = actual_cash - expected_cash" vertex="1">
           <mxGeometry height="60" width="270" x="65" y="445" as="geometry" />
@@ -72,7 +75,10 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e4" edge="1" parent="pool" source="dec_open_exist" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;endArrow=open;endFill=0;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;entryX=0.184;entryY=-0.03;entryDx=0;entryDy=0;entryPerimeter=0;" target="act_create_shift" value="[Chưa có ca OPEN]">
+        <mxCell id="e_err_end" edge="1" parent="pool" source="act_err_open" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;fontSize=12;" target="end_err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="pool" source="dec_open_exist" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;endArrow=open;endFill=0;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;entryX=0.386;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="act_create_shift" value="[Chưa có ca OPEN]">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e5" edge="1" parent="pool" source="act_create_shift" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;fontSize=12;" target="act_operate">

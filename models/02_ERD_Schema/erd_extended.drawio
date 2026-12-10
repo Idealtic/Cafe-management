@@ -1,6 +1,6 @@
 <mxfile compressed="false" host="app.diagrams.net" agent="Draw.io">
   <diagram id="erd-extended" name="ERD_Extended_CafePOS">
-    <mxGraphModel dx="1922" dy="931" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1909" dy="931" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -86,16 +86,22 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_emp_ord" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Lập đơn" vertex="1">
-          <mxGeometry height="50" width="95" x="425" y="290" as="geometry" />
+          <mxGeometry height="50" width="95" x="455" y="290" as="geometry" />
         </mxCell>
-        <mxCell id="l_eo1" edge="1" parent="1" source="ent_employee" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="rel_emp_ord" value="(1,1)">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="l_eo1" edge="1" parent="1" source="ent_employee" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;labelBackgroundColor=#ffffff;" target="rel_emp_ord" value="(1,1)">
+          <mxGeometry relative="1" x="-0.15" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="200" />
+              <mxPoint x="420" y="200" />
+              <mxPoint x="420" y="315" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="l_eo2" edge="1" parent="1" source="rel_emp_ord" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="ent_order" value="(0,N)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_shift_ord" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Thuộc ca" vertex="1">
-          <mxGeometry height="50" width="95" x="575" y="290" as="geometry" />
+          <mxGeometry height="50" width="95" x="595" y="290" as="geometry" />
         </mxCell>
         <mxCell id="l_so1" edge="1" parent="1" source="ent_shift" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="rel_shift_ord" value="(1,1)">
           <mxGeometry relative="1" as="geometry" />
@@ -175,8 +181,8 @@
         <mxCell id="l_oprod2" edge="1" parent="1" source="rel_ord_prod" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="ent_product" value="(0,N)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="rel_topping_rec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Đính kèm Topping&#xa;(Liên kết đệ quy)" vertex="1">
-          <mxGeometry height="65" width="145" x="945" y="610" as="geometry" />
+        <mxCell id="rel_topping_rec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Đính kèm Topping" vertex="1">
+          <mxGeometry height="65" width="145" x="970" y="612.5" as="geometry" />
         </mxCell>
         <mxCell id="l_rec1" edge="1" parent="1" source="rel_ord_prod" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="rel_topping_rec" value="món chính (0,N)">
           <mxGeometry relative="1" as="geometry" />
