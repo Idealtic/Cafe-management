@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="pattern_adapter_factory" name="pattern_adapter_factory">
-    <mxGraphModel dx="1200" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="960" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="890" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="890" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="FRAME" value="class Design Patterns: Adapter &amp;amp; Factory — PaymentSubsystem &amp;amp; AIAssistant (A4, Lesson15a–c)" style="shape=umlFrame;whiteSpace=wrap;html=1;width=690;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="940" as="geometry" />
+        <mxCell id="FRAME" value="class Design Patterns: Adapter &amp;amp; Factory — PaymentSubsystem &amp;amp; AIAssistant" style="shape=umlFrame;whiteSpace=wrap;html=1;width=590;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="860" as="geometry" />
         </mxCell>
         <mxCell id="PKG_L" value="«package» 1. PaymentSubsystem: Simple Factory + Object Adapter + Discount Factory" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;dashed=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
           <mxGeometry x="30" y="50" width="620" height="800" as="geometry" />
@@ -243,9 +243,6 @@
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" x="36" y="0" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="NOTE_PAT" value="&lt;b&gt;Ánh xạ GoF Pattern + Nguyên lý DIP (Lesson15a–c &amp;amp; A4) → NFR-06:&lt;/b&gt; Tất cả Factory chỉ trả về &lt;code&gt;«interface»&lt;/code&gt; (&lt;code&gt;IPaymentProcessor&lt;/code&gt;, &lt;code&gt;IDiscountRule&lt;/code&gt;, &lt;code&gt;ILLMProvider&lt;/code&gt;), không để lộ lớp cụ thể cho Proxy/Service. Khi thêm cổng thanh toán mới (VD: MoMo) hoặc LLM mới (VD: OpenAI), chỉ thêm &lt;b&gt;1 lớp Adapter&lt;/b&gt; thực thi &lt;code&gt;..▷&lt;/code&gt; và đăng ký tại Factory — &lt;b&gt;0 dòng sửa đổi&lt;/b&gt; tại Domain &amp;amp; Presentation." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="30" y="870" width="1140" height="60" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

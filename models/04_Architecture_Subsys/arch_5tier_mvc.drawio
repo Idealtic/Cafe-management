@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="arch_5tier_mvc" name="arch_5tier_mvc">
-    <mxGraphModel dx="1200" dy="1030" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1030" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="940" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="FRAME" value="Kiến trúc Layered 5 Tầng + Web Client–Server + MVC (Lesson5-AM, Lesson8, Lesson10)" style="shape=umlFrame;whiteSpace=wrap;html=1;width=650;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="1010" as="geometry" />
+        <mxCell id="FRAME" value="Kiến trúc Layered 5 Tầng + Web Client–Server + MVC" style="shape=umlFrame;whiteSpace=wrap;html=1;width=460;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="910" as="geometry" />
         </mxCell>
         <mxCell id="L1_tab" value="«layer» 1. Presentation (Web MVC — FastAPI + Jinja2)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
           <mxGeometry x="30" y="60" width="420" height="30" as="geometry" />
@@ -117,7 +117,7 @@
         <mxCell id="XC_DI" value="&lt;b&gt;IoC / DI Container&lt;/b&gt;&lt;br&gt;&lt;i&gt;FastAPI Depends()&lt;/i&gt;&lt;br&gt;&lt;br&gt;• Register / Resolve / Dispose&lt;br&gt;• Request-scoped get_db()&lt;br&gt;• Tiêm Interface I...&lt;br&gt;• Dễ Mock kiểm thử (NFR-06)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="970" y="510" width="180" height="160" as="geometry" />
         </mxCell>
-        <mxCell id="XC_RULES" value="&lt;b&gt;Quy tắc phụ thuộc&lt;br&gt;(Lesson8 &amp;amp; Lesson10):&lt;/b&gt;&lt;br&gt;&lt;br&gt;✓ 1 chiều: L1 → L2 → L3 → L4 → L5&lt;br&gt;✗ Cấm phụ thuộc ngược tầng&lt;br&gt;✗ Cấm vượt tầng (L1 → L4)&lt;br&gt;✗ Cấm phụ thuộc vòng (DAG)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="XC_RULES" value="&lt;b&gt;Quy tắc phụ thuộc tầng:&lt;/b&gt;&lt;br&gt;&lt;br&gt;✓ 1 chiều: L1 → L2 → L3 → L4 → L5&lt;br&gt;✗ Không phụ thuộc ngược tầng&lt;br&gt;✗ Không vượt tầng (L1 → L4)&lt;br&gt;✗ Không phụ thuộc vòng (DAG)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="970" y="700" width="180" height="170" as="geometry" />
         </mxCell>
         <mxCell id="e4" value="«use» (Gọi qua Service / Interface I...)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.75;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1" target="L2">
@@ -154,9 +154,6 @@
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" x="0" y="-10" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="NOTE_ARCH" value="&lt;b&gt;Ghi chú chuẩn hóa kiến trúc (Lesson5-AM, Lesson8, Lesson10):&lt;/b&gt; Mỗi tầng là một gói &lt;code&gt;«layer»&lt;/code&gt; độc lập; Presentation tổ chức theo Web MVC (Browser → FastAPI Router/Controller → Service → Jinja2 View). Mọi truy cập CSDL đi qua tầng Data Access dùng chung kết nối SQLite theo request (ACID); riêng AI dùng &lt;code&gt;ReadOnlyAnalyticsRepository&lt;/code&gt; chỉ đọc." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="30" y="930" width="1140" height="70" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

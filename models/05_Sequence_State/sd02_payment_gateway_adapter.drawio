@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="sd02_payment_gateway_adapter" name="sd02_payment_gateway_adapter">
-    <mxGraphModel dx="1200" dy="990" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="990" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="920" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="FRAME" value="sd SD#2: Thanh toán VietQR qua Adapter, Callback &amp;amp; Offline Fallback (UC-06, NFR-03)" style="shape=umlFrame;whiteSpace=wrap;html=1;width=650;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="970" as="geometry" />
+          <mxGeometry x="10" y="10" width="1180" height="890" as="geometry" />
         </mxCell>
         <mxCell id="LF1" value="«actor»&lt;br&gt;&lt;u&gt;:Cashier&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="30" y="60" width="90" height="60" as="geometry" />
@@ -260,9 +260,6 @@
             <mxPoint x="550" y="865" as="sourcePoint" />
             <mxPoint x="230" y="865" as="targetPoint" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="NOTE_SD2" value="&lt;b&gt;Ghi chú chuẩn UML (A2 &amp;amp; Lesson11 Slide 8):&lt;/b&gt; Tương tác đi qua &lt;code&gt;«subsystem proxy» :PaymentSubsystemProxy&lt;/code&gt; và &lt;code&gt;:VietQRPaymentAdapter&lt;/code&gt; (không dùng lifeline &lt;code&gt;:IPaymentService&lt;/code&gt; phát message ra ngoài). Chỉ trừ kho ACID sau khi callback chữ ký hợp lệ; nếu timeout &amp;gt; 5s trả fallback tiền mặt không trừ kho." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="30" y="900" width="1140" height="60" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

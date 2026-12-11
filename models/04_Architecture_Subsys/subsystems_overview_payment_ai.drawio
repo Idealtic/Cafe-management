@@ -1,20 +1,20 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="subsystems_overview_payment_ai" name="subsystems_overview_payment_ai">
-    <mxGraphModel dx="1200" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="980" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="890" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="890" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="FRAME" value="Tổng quan 4 Subsystems (DAG) &amp;amp; Chi tiết PaymentSubsystem / AIAssistantSubsystem (Hoàng)" style="shape=umlFrame;whiteSpace=wrap;html=1;width=680;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="960" as="geometry" />
+        <mxCell id="FRAME" value="Tổng quan 4 Subsystems &amp;amp; Chi tiết PaymentSubsystem / AIAssistantSubsystem" style="shape=umlFrame;whiteSpace=wrap;html=1;width=590;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="860" as="geometry" />
         </mxCell>
         <mxCell id="CALL_CHK" value="&lt;b&gt;«service» OrderCheckoutService&lt;/b&gt;&lt;br&gt;(Điều phối UC-06 Thanh toán &amp;amp; UC-08 Void)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="30" y="50" width="320" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="CALL_INV_REF" value="&lt;b&gt;«interface» IInventoryService&lt;/b&gt;&lt;br&gt;&lt;i&gt;→ subsys_inventory (Phú)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="CALL_INV_REF" value="&lt;b&gt;«interface» IInventoryService&lt;/b&gt;&lt;br&gt;&lt;i&gt;→ InventorySubsystem (M4)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="390" y="50" width="210" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="CALL_NOT_REF" value="&lt;b&gt;«interface» INotificationService&lt;/b&gt;&lt;br&gt;&lt;i&gt;→ subsys_notification (Chi)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="CALL_NOT_REF" value="&lt;b&gt;«interface» INotificationService&lt;/b&gt;&lt;br&gt;&lt;i&gt;→ NotificationSubsystem (M2)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="640" y="50" width="220" height="60" as="geometry" />
         </mxCell>
         <mxCell id="CALL_AI_RTR" value="&lt;b&gt;«controller» AIRouter&lt;/b&gt;&lt;br&gt;(SCR-06: UC-14 Hỏi đáp AI)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
@@ -63,7 +63,7 @@
             <mxPoint as="offset" x="26" y="0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="SUB_PAY_tab" value="«subsystem» PaymentSubsystem (Phân hệ M3 — Hoàng)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+        <mxCell id="SUB_PAY_tab" value="«subsystem» PaymentSubsystem (Phân hệ M3)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
           <mxGeometry x="30" y="310" width="380" height="30" as="geometry" />
         </mxCell>
         <mxCell id="SUB_PAY" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
@@ -122,7 +122,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="SUB_AI_tab" value="«subsystem» AIAssistantSubsystem (M7 Read-only — Hoàng)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+        <mxCell id="SUB_AI_tab" value="«subsystem» AIAssistantSubsystem (Phân hệ M7 — Read-only)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
           <mxGeometry x="620" y="310" width="420" height="30" as="geometry" />
         </mxCell>
         <mxCell id="SUB_AI" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
@@ -217,9 +217,6 @@
               <mxPoint x="1140" y="760" />
             </Array>
           </mxGeometry>
-        </mxCell>
-        <mxCell id="NOTE_SUB" value="&lt;b&gt;Nguyên tắc Thiết kế Subsystem (Lesson11 Slide 8 &amp;amp; Lesson12 Slide 14):&lt;/b&gt; (1) Giao diện &lt;code&gt;IPaymentService&lt;/code&gt; / &lt;code&gt;IAIAssistantService&lt;/code&gt; chỉ NHẬN lời gọi, không phát message ra ngoài — mọi điều phối đi qua &lt;code&gt;«subsystem proxy»&lt;/code&gt;. (2) 4 Subsystems độc lập thành đồ thị DAG (0 phụ thuộc vòng): &lt;code&gt;PaymentSubsystem&lt;/code&gt; và &lt;code&gt;AIAssistantSubsystem&lt;/code&gt; không gọi lẫn nhau và không gọi ngược &lt;code&gt;Inventory&lt;/code&gt;/&lt;code&gt;Notification&lt;/code&gt;." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="30" y="880" width="1140" height="70" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
