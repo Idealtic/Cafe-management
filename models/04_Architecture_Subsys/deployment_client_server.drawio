@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
+  <diagram id="deployment_client_server" name="deployment_client_server">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ZONE_LAN" value="Mạng cục bộ Quán Cafe (Local LAN / Wi-Fi — Vận hành 100% Offline, NFR-03 ≥ 99,5%)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;dashed=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="790" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="ZONE_EXT" value="Mạng Internet (Hệ thống ngoài)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;dashed=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="940" y="10" width="250" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="N_POS" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="240" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="N_POS_t" value="«device»&lt;br&gt;POS Terminal (Thu ngân)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="A_POS" value="&lt;b&gt;«execution environment»&lt;/b&gt;&lt;br&gt;Web Browser (Chrome / Edge)&lt;br&gt;&lt;br&gt;• «artifact» SCR-01 (Login / Ca)&lt;br&gt;• «artifact» SCR-02 (POS &amp;amp; Bàn)&lt;br&gt;• «artifact» SCR-04 (Thanh toán)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="210" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="N_KDS" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="290" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="N_KDS_t" value="«device»&lt;br&gt;Barista Tablet / Display" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="A_KDS" value="&lt;b&gt;«execution environment»&lt;/b&gt;&lt;br&gt;Web Browser (Kiosk Mode)&lt;br&gt;&lt;br&gt;• «artifact» SCR-03 (Barista KDS)&lt;br&gt;• HTTP Polling 3–5s (/api/kds/queue)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="N_MGR" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="510" width="240" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="N_MGR_t" value="«device»&lt;br&gt;Manager PC / Laptop" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="A_MGR" value="&lt;b&gt;«execution environment»&lt;/b&gt;&lt;br&gt;Web Browser (Chrome / Edge)&lt;br&gt;&lt;br&gt;• «artifact» SCR-05 (Menu/BOM/Kho)&lt;br&gt;• «artifact» SCR-06 (Báo cáo &amp;amp; AI)&lt;br&gt;• «artifact» SCR-04 (Duyệt Void)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="580" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="N_SRV" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="390" y="60" width="390" height="660" as="geometry" />
+        </mxCell>
+        <mxCell id="N_SRV_t" value="«device» Store Application Server&lt;br&gt;(PC Quầy / Localhost :8000)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="80" width="360" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="EE_PY" value="&lt;b&gt;«execution environment» Python 3.11+ / Uvicorn (FastAPI)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="400" y="130" width="360" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PRES" value="&lt;b&gt;1. Presentation (MVC):&lt;/b&gt; 8 FastAPI Routers + Jinja2/Tailwind Views (base.html) + RBAC Middleware" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="160" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_APP" value="&lt;b&gt;2. Application &amp;amp; 4 Subsystems (DI Depends):&lt;/b&gt;&lt;br&gt;• OrderCheckoutService &amp;nbsp;|&amp;nbsp; PaymentSubsystem (Adapter/Factory)&lt;br&gt;• InventorySubsystem (BOM/ACID) &amp;nbsp;|&amp;nbsp; Notification (Observer)&lt;br&gt;• AIAssistantSubsystem (Read-only SELECT + Offline Fallback)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="210" width="340" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C_FALLBACK" value="&lt;b&gt;Offline Fallback (NFR-03):&lt;/b&gt; Timeout &amp;gt; 5s / mất mạng&lt;br&gt;→ Tiền mặt (CASH) &amp;amp; OfflineRuleEngineAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="310" width="340" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="C_DOM" value="&lt;b&gt;3. Domain / Business:&lt;/b&gt; 13 Entities, State Machine Order, RecipeCalculator, DiscountRules" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="380" width="340" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="C_REPO" value="&lt;b&gt;4. Data Access (Repositories):&lt;/b&gt; 6 SQLite Repositories (shared conn) + ReadOnlyAnalyticsRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="450" width="340" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="N_DB" value="&lt;b&gt;«database»  SQLite RDBMS  (cafe_pos.db)&lt;/b&gt;&lt;br&gt;13 bảng chuẩn 3NF &amp;nbsp;|&amp;nbsp; 4 Index &amp;nbsp;|&amp;nbsp; Trigger khóa ca CLOSED&lt;br&gt;PRAGMA foreign_keys = ON &amp;nbsp;|&amp;nbsp; BEGIN IMMEDIATE (ACID)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="410" y="600" width="340" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="N_PAYGW" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="960" y="140" width="210" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="N_PAYGW_t" value="«external system»&lt;br&gt;PaymentGateway" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="970" y="160" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="A_PAYGW" value="&lt;b&gt;VietQR Payment API&lt;/b&gt;&lt;br&gt;(Mock Callback Demo)&lt;br&gt;&lt;br&gt;• Tạo mã QR động&lt;br&gt;• Xác nhận chữ ký&lt;br&gt;• Timeout cấu hình ≤ 5s" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="970" y="210" width="180" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="N_LLM" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="960" y="420" width="210" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="N_LLM_t" value="«external system»&lt;br&gt;LLMProviderAPI" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="970" y="440" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="A_LLM" value="&lt;b&gt;Google Gemini API&lt;/b&gt;&lt;br&gt;(Chỉ đọc Read-only)&lt;br&gt;&lt;br&gt;• Nhận ngữ cảnh JSON&lt;br&gt;• Sinh trả lời tiếng Việt&lt;br&gt;• Timeout ≤ 5s → Fallback" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="970" y="490" width="180" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTP / REST JSON&lt;br&gt;+ HTML (LAN)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;startArrow=open;startFill=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.1439;entryDx=0;entryDy=0;" edge="1" parent="1" source="N_POS" target="N_SRV">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="0" y="-18" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="HTTP Polling 3–5s&lt;br&gt;GET /api/kds/queue" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;startArrow=open;startFill=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.4848;entryDx=0;entryDy=0;" edge="1" parent="1" source="N_KDS" target="N_SRV">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="0" y="-18" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="HTTP / REST JSON&lt;br&gt;(RBAC Manager)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;startArrow=open;startFill=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8409;entryDx=0;entryDy=0;" edge="1" parent="1" source="N_MGR" target="N_SRV">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="0" y="-18" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Local File I/O (SQLite3 ACID &amp;amp; SELECT-only)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_REPO" target="N_DB">
+          <mxGeometry relative="1" as="geometry" x="0.1">
+            <mxPoint as="offset" x="0" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="HTTPS / REST&lt;br&gt;(VietQR Adapter)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;startArrow=open;startFill=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.3333;exitDx=0;exitDy=0;entryX=0;entryY=0.5556;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_APP" target="N_PAYGW">
+          <mxGeometry relative="1" as="geometry" x="0.14">
+            <mxPoint as="offset" x="0" y="-20" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="HTTPS / REST&lt;br&gt;(Read-only JSON)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;startArrow=open;startFill=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.7778;exitDx=0;exitDy=0;entryX=0;entryY=0.2632;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_APP" target="N_LLM">
+          <mxGeometry relative="1" as="geometry" x="0.12">
+            <mxPoint as="offset" x="0" y="0" />
+            <Array as="points">
+              <mxPoint x="900" y="280" />
+              <mxPoint x="900" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="Timeout &amp;gt; 5s&lt;br&gt;/ Offline" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.5;labelBackgroundColor=#FEF2F2;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0;exitY=0.7368;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="N_LLM" target="C_FALLBACK">
+          <mxGeometry relative="1" as="geometry" x="-0.58">
+            <mxPoint as="offset" x="6" y="-20" />
+            <Array as="points">
+              <mxPoint x="830" y="560" />
+              <mxPoint x="830" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

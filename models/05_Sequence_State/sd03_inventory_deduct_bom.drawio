@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="sd03_inventory_deduct_bom" name="sd03_inventory_deduct_bom">
-    <mxGraphModel dx="1200" dy="1110" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1110" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1040" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="FRAME" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="1070" as="geometry" />
+          <mxGeometry x="10" y="10" width="1180" height="1010" as="geometry" />
         </mxCell>
         <mxCell id="FRAME_TAB" value="sd  SD#3: Kiểm tra &amp; trừ tồn kho theo định lượng BOM (Pay-first ACID)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;spacingLeft=10;" vertex="1" parent="1">
           <mxGeometry x="10" y="10" width="560" height="30" as="geometry" />
@@ -391,9 +391,6 @@
             <mxPoint x="1090" y="960" as="targetPoint" />
             <mxPoint as="offset" x="0" y="-10" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="NOTE_L11" value="&lt;b&gt;Ghi chú chuẩn UML (Lesson11 Slide 8):&lt;/b&gt; Giao diện &lt;i&gt;INotificationService&lt;/i&gt; chỉ nhận message, &lt;b&gt;không tự phát message ra ngoài&lt;/b&gt;. Mọi tương tác bên trong &lt;i&gt;InventorySubsystem&lt;/i&gt; (hiện thực &lt;i&gt;IInventoryService&lt;/i&gt;) được điều phối qua &lt;b&gt;&amp;lt;&amp;lt;subsystem proxy&amp;gt;&amp;gt; InventorySubsystemProxy&lt;/b&gt;." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
-          <mxGeometry x="30" y="1020" width="1140" height="40" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
