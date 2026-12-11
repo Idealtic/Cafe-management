@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}SCR-01 · Đăng nhập &amp; Ca làm việc{% endblock %}
+{% block content %}
+<style>
+  .login-wrap { max-width: 440px; margin: 28px auto; }
+  .shift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .kpi { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px; }
+  .kpi small { color: #475569; display: block; }
+  .kpi b { font-size: 16px; }
+  .msg-ok { color: #15803D; font-weight: 700; margin: 6px 0; }
+  .msg-err { color: #B91C1C; font-weight: 700; margin: 6px 0; }
+</style>
+
+{% if not user %}
+<div class="card-box login-wrap">
+  <h2 style="margin-top:0">Đăng nhập Hệ thống Cafe POS (RBAC)</h2>
+  <p style="font-size:13px;color:#475569">Mật khẩu mặc định của tài khoản demo: <code>123456</code></p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+    <button type="button" class="btn q-acc" data-u="manager01">Manager (manager01)</button>
+    <button type="button" class="btn q-acc" data-u="cashier01">Cashier (cashier01)</button>
+    <button type="button" class="btn q-acc" data-u="barista01">Barista (barista01)</button>
+  </div>
+  <form id="loginForm" style="display:flex;flex-direction:column;gap:8px">
+    <input id="lUser" class="input-std" placeholder="Tên đăng nhập" required />
+    <input id="lPass" type="password" class="input-std" placeholder="Mật khẩu" value="123456" required />
+    <button type="submit" class="btn btn-primary">Đăng nhập</button>
+    <div id="loginMsg"></div>
+  </form>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll('.q-acc').forEach(b => b.onclick = () => { $('lUser').value = b.dataset.u; $('lPass').value = '123456'; });
+  $('loginForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const r = await fetch('/api/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: $('lUser').value.trim(), password: $('lPass').value })
+    });
+    const d = await r.json();
+    if (!r.ok) { $('loginMsg').className = 'msg-err'; $('loginMsg').textContent = d.detail || d.error || 'Lỗi đăng nhập'; return; }
+    window.location.href = '/shifts';
+  };
+})();
+</script>
+{% else %}
+<div class="shift-grid">
+  <div class="card-box">
+    <h3 style="margin-top:0">Trạng thái Ca làm việc hiện tại (UC-11)</h3>
+    <div id="curShiftInfo">Đang tải...</div>
+    <div class="kpi-row" id="shiftKpis" style="display:none">
+      <div class="kpi"><small>Quỹ đầu ca</small><b id="kOpen">0đ</b></div>
+      <div class="kpi"><small>Doanh thu Tiền mặt</small><b id="kCash">0đ</b></div>
+      <div class="kpi"><small>Quỹ lý thuyết</small><b id="kExp">0đ</b></div>
+    </div>
+  </div>
+  <div class="card-box">
+    <h3 style="margin-top:0" id="actionTitle">Mở ca / Đóng ca đối soát quỹ</h3>
+    {% if user.role in ('CASHIER', 'MANAGER') %}
+    <div id="openBox" style="display:none">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <input id="openCash" type="number" min="0" step="10000" value="1000000" class="input-std" placeholder="Tiền quỹ đầu ca (đ)" />
+        <input id="openNote" class="input-std" placeholder="Ghi chú mở ca (VD: Ca chiều)" />
+        <button class="btn btn-primary" id="btnOpenShift" type="button">Mở ca mới</button>
+      </div>
+    </div>
+    <div id="closeBox" style="display:none">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <input id="actualCash" type="number" min="0" step="1000" class="input-std" placeholder="Tiền mặt thực tế kiểm đếm (đ)" />
+        <div id="varPreview" style="font-size:13px;color:#475569"></div>
+        <input id="closeNote" class="input-std" placeholder="Ghi chú / giải trình (bắt buộc nếu lệch quỹ)" />
+        <button class="btn btn-danger-solid" id="btnCloseShift" type="button">Đóng ca &amp; Khóa đơn ca này (Trigger)</button>
+      </div>
+    </div>
+    <div id="shiftMsg"></div>
+    {% else %}
+    <p style="color:#475569;font-size:13px">Vai trò <b>BARISTA</b> chỉ xem ca hiện tại — hãy chuyển sang màn hình <a href="/kds">Quầy Pha chế KDS (SCR-03)</a>.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card-box">
+  <h3 style="margin-top:0">Lịch sử Ca làm việc &amp; Đối soát quỹ</h3>
+  <table class="tbl-std">
+    <thead>
+      <tr><th>Ca #</th><th>Trạng thái</th><th>Người mở</th><th>Mở lúc</th><th>Đóng lúc</th><th>Quỹ đầu</th><th>Lý thuyết</th><th>Thực tế</th><th>Lệch quỹ</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody id="shiftHistBody"></tbody>
+  </table>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => n === null || n === undefined ? '-' : Math.round(Number(n)).toLocaleString('vi-VN') + 'đ';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let curShift = null;
+
+  async function loadShifts() {
+    const r = await fetch('/api/shifts/current');
+    if (!r.ok) return;
+    const d = await r.json();
+    curShift = d.current_shift;
+    if (curShift) {
+      $('curShiftInfo').innerHTML = `<span class="badge badge-ok">OPEN</span> Ca <b>#${curShift.shift_id}</b> · Mở bởi <b>${esc(curShift.opened_by_name)}</b> lúc ${esc(curShift.opened_at)} · Đơn PAID: <b>${curShift.paid_orders}</b> (VietQR: ${fmt(curShift.vietqr_sales)})`;
+      $('shiftKpis').style.display = 'grid';
+      $('kOpen').textContent = fmt(curShift.opening_cash);
+      $('kCash').textContent = fmt(curShift.cash_sales);
+      $('kExp').textContent = fmt(curShift.expected_cash);
+      if ($('openBox')) $('openBox').style.display = 'none';
+      if ($('closeBox')) {
+        $('closeBox').style.display = 'block';
+        $('actualCash').value = Math.round(curShift.expected_cash);
+        updateVarPreview();
+      }
+    } else {
+      $('curShiftInfo').innerHTML = `<span class="badge badge-warn">CHƯA MỞ CA</span> Cần mở ca trước khi lập đơn trên POS.`;
+      $('shiftKpis').style.display = 'none';
+      if ($('openBox')) $('openBox').style.display = 'block';
+      if ($('closeBox')) $('closeBox').style.display = 'none';
+    }
+    const tb = $('shiftHistBody'); tb.innerHTML = '';
+    (d.recent_shifts || []).forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>#${s.shift_id}</td><td><span class="badge ${s.status === 'OPEN' ? 'badge-ok' : 'badge-info'}">${esc(s.status)}</span></td>
+        <td>${esc(s.opened_by_name)}</td><td><small>${esc(s.opened_at)}</small></td><td><small>${esc(s.closed_at || '-')}</small></td>
+        <td>${fmt(s.opening_cash)}</td><td>${fmt(s.expected_cash)}</td><td>${fmt(s.actual_cash)}</td>
+        <td style="font-weight:700;color:${s.variance && s.variance !== 0 ? '#B91C1C' : '#15803D'}">${fmt(s.variance)}</td>
+        <td><small>${esc(s.note || '')}</small></td>`;
+      tb.appendChild(tr);
+    });
+  }
+
+  function updateVarPreview() {
+    if (!curShift || !$('varPreview')) return;
+    const act = Number($('actualCash').value || 0);
+    const v = Math.round(act - curShift.expected_cash);
+    $('varPreview').innerHTML = `Chênh lệch dự kiến: <b style="color:${v === 0 ? '#15803D' : '#B91C1C'}">${v >= 0 ? '+' : ''}${v.toLocaleString('vi-VN')}đ</b>`;
+  }
+  if ($('actualCash')) $('actualCash').oninput = updateVarPreview;
+
+  if ($('btnOpenShift')) {
+    $('btnOpenShift').onclick = async () => {
+      const r = await fetch('/api/shifts/open', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ opening_cash: Number($('openCash').value || 0), note: $('openNote').value })
+      });
+      const d = await r.json();
+      $('shiftMsg').className = r.ok ? 'msg-ok' : 'msg-err';
+      $('shiftMsg').textContent = r.ok ? `Đã mở ca #${d.shift_id}.` : `Lỗi: ${d.error || d.detail}`;
+      if (r.ok) loadShifts();
+    };
+  }
+
+  if ($('btnCloseShift')) {
+    $('btnCloseShift').onclick = async () => {
+      const r = await fetch('/api/shifts/close', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ actual_cash: Number($('actualCash').value || 0), note: $('closeNote').value })
+      });
+      const d = await r.json();
+      $('shiftMsg').className = r.ok ? 'msg-ok' : 'msg-err';
+      $('shiftMsg').textContent = r.ok
+        ? `Đã đóng ca #${d.shift_id} (Lệch quỹ: ${Math.round(d.variance).toLocaleString('vi-VN')}đ). Trigger khóa sửa đơn đã kích hoạt.`
+        : `Lỗi: ${d.detail || d.error}`;
+      if (r.ok) loadShifts();
+    };
+  }
+
+  loadShifts();
+})();
+</script>
+{% endif %}
+{% endblock %}

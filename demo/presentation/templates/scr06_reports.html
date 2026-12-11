@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}SCR-06 · Báo cáo &amp; Trợ lý AI{% endblock %}
+{% block content %}
+<style>
+  .rep-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; align-items: start; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px; }
+  .kpi-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px; }
+  .kpi-card small { color: #475569; display: block; font-size: 12px; }
+  .kpi-card b { font-size: 16px; }
+  .tabs-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+  .tabs-bar button.active { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
+</style>
+
+<div class="rep-layout">
+  <div>
+    <div class="card-box" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div class="tabs-bar" style="margin:0">
+          <button class="btn active" id="tabRepBtn" type="button">Báo cáo vận hành (UC-12)</button>
+          <button class="btn" id="tabAdmBtn" type="button">Quản trị Khuyến mãi &amp; Nhân sự</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="repFrom" type="date" class="input-std" value="{{ default_from }}" />
+          <span>→</span>
+          <input id="repTo" type="date" class="input-std" value="{{ default_to }}" />
+          <button class="btn btn-primary" id="btnLoadRep" type="button">Lọc</button>
+        </div>
+      </div>
+
+      <div id="paneRep">
+        <div class="kpi-grid">
+          <div class="kpi-card"><small>Tổng doanh thu (PAID)</small><b id="kRev">0đ</b></div>
+          <div class="kpi-card"><small>Số hóa đơn PAID</small><b id="kCnt">0</b></div>
+          <div class="kpi-card"><small>TB / đơn</small><b id="kAvg">0đ</b></div>
+          <div class="kpi-card"><small>Đơn Void / Giảm giá</small><b id="kVoid">0</b></div>
+        </div>
+
+        <h4 style="margin:8px 0">Top món bán chạy</h4>
+        <table class="tbl-std" style="margin-bottom:14px">
+          <thead><tr><th>SKU</th><th>Tên món</th><th>Số lượng</th><th>Doanh số</th></tr></thead>
+          <tbody id="topBody"></tbody>
+        </table>
+
+        <h4 style="margin:8px 0">Tiêu hao kho nguyên liệu theo BOM</h4>
+        <table class="tbl-std">
+          <thead><tr><th>Mã</th><th>Nguyên liệu</th><th>Đã trừ (DEDUCT)</th><th>Đã nhập</th><th>Tồn hiện tại</th></tr></thead>
+          <tbody id="usageBody"></tbody>
+        </table>
+      </div>
+
+      <div id="paneAdm" style="display:none;margin-top:12px">
+        <h4 style="margin:6px 0">Khuyến mãi / Voucher</h4>
+        <table class="tbl-std" style="margin-bottom:14px">
+          <thead><tr><th>Mã</th><th>Tên</th><th>Loại</th><th>Giá trị</th><th>Đã dùng</th><th>Trạng thái</th><th></th></tr></thead>
+          <tbody id="promoBody"></tbody>
+        </table>
+        <h4 style="margin:6px 0">Danh sách Nhân sự (RBAC)</h4>
+        <table class="tbl-std">
+          <thead><tr><th>Username</th><th>Họ tên</th><th>Vai trò</th><th>Trạng thái</th></tr></thead>
+          <tbody id="empBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    {% include "partials/ai_widget.html" %}
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.round(Number(n || 0)).toLocaleString('vi-VN');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  $('tabRepBtn').onclick = () => {
+    $('paneRep').style.display = 'block'; $('paneAdm').style.display = 'none';
+    $('tabRepBtn').classList.add('active'); $('tabAdmBtn').classList.remove('active');
+  };
+  $('tabAdmBtn').onclick = () => {
+    $('paneRep').style.display = 'none'; $('paneAdm').style.display = 'block';
+    $('tabAdmBtn').classList.add('active'); $('tabRepBtn').classList.remove('active');
+    loadAdmin();
+  };
+
+  async function loadReport() {
+    const r = await fetch(`/api/reports/overview?from=${encodeURIComponent($('repFrom').value)}&to=${encodeURIComponent($('repTo').value)}`);
+    if (!r.ok) return;
+    const d = await r.json();
+    const s = d.summary || {};
+    $('kRev').textContent = fmt(s.total_revenue) + 'đ';
+    $('kCnt').textContent = s.paid_orders || 0;
+    $('kAvg').textContent = fmt(s.avg_order_value) + 'đ';
+    $('kVoid').textContent = `${s.voided_orders || 0} Void · ${fmt(s.total_discount)}đ`;
+
+    $('topBody').innerHTML = (d.top_products || []).map(p =>
+      `<tr><td><code>${esc(p.sku)}</code></td><td><b>${esc(p.name)}</b></td><td>${p.total_qty}</td><td>${fmt(p.gross_sales)}đ</td></tr>`
+    ).join('') || '<tr><td colspan="4">Chưa có dữ liệu.</td></tr>';
+
+    $('usageBody').innerHTML = (d.ingredient_usage || []).map(u =>
+      `<tr><td><code>${esc(u.code)}</code></td><td>${esc(u.name)}</td><td><b>${u.total_deducted}</b> ${esc(u.unit)}</td><td>+${u.total_restocked} ${esc(u.unit)}</td><td>${u.stock_qty} ${esc(u.unit)}</td></tr>`
+    ).join('');
+  }
+
+  async function loadAdmin() {
+    const [pR, eR] = await Promise.all([fetch('/api/admin/promotions'), fetch('/api/admin/employees')]);
+    if (pR.ok) {
+      const promos = await pR.json();
+      const tb = $('promoBody'); tb.innerHTML = '';
+      promos.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><code>${esc(p.voucher_code)}</code></td><td>${esc(p.name)}</td><td>${esc(p.discount_type)}</td>
+          <td>${p.discount_type === 'PERCENT' ? p.discount_value + '%' : fmt(p.discount_value) + 'đ'}</td>
+          <td>${p.used_count}</td>
+          <td><span class="badge ${p.is_active ? 'badge-ok' : 'badge-err'}">${p.is_active ? 'Đang bật' : 'Đã tắt'}</span></td>
+          <td><button class="btn" type="button">${p.is_active ? 'Tắt' : 'Bật'}</button></td>`;
+        tr.querySelector('button').onclick = async () => {
+          await fetch(`/api/admin/promotions/${p.promotion_id}`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ is_active: !p.is_active })
+          });
+          loadAdmin();
+        };
+        tb.appendChild(tr);
+      });
+    }
+    if (eR.ok) {
+      const emps = await eR.json();
+      $('empBody').innerHTML = emps.map(e =>
+        `<tr><td><code>${esc(e.username)}</code></td><td>${esc(e.full_name)}</td><td><span class="badge badge-info">${esc(e.role)}</span></td><td>${e.is_active ? 'Hoạt động' : 'Khóa'}</td></tr>`
+      ).join('');
+    }
+  }
+
+  $('btnLoadRep').onclick = loadReport;
+  loadReport();
+})();
+</script>
+{% endblock %}
