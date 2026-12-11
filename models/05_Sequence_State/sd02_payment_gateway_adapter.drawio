@@ -1,0 +1,270 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
+  <diagram id="sd02_payment_gateway_adapter" name="sd02_payment_gateway_adapter">
+    <mxGraphModel dx="1200" dy="990" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="990" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FRAME" value="sd SD#2: Thanh toán VietQR qua Adapter, Callback &amp;amp; Offline Fallback (UC-06, NFR-03)" style="shape=umlFrame;whiteSpace=wrap;html=1;width=650;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="970" as="geometry" />
+        </mxCell>
+        <mxCell id="LF1" value="«actor»&lt;br&gt;&lt;u&gt;:Cashier&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="90" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pe1" value="" style="edgeStyle=none;endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#64748B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="75" y="120" as="sourcePoint" />
+            <mxPoint x="75" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF2" value="«boundary»&lt;br&gt;&lt;u&gt;:PaymentScreen&lt;/u&gt;&lt;br&gt;(SCR-04)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="160" y="60" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pe2" value="" style="edgeStyle=none;endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#64748B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="225" y="120" as="sourcePoint" />
+            <mxPoint x="225" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF3" value="«controller»&lt;br&gt;&lt;u&gt;:PaymentRouter&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="320" y="60" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pe3" value="" style="edgeStyle=none;endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#64748B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="385" y="120" as="sourcePoint" />
+            <mxPoint x="385" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF4" value="«service»&lt;br&gt;&lt;u&gt;:OrderCheckout&lt;/u&gt;&lt;br&gt;&lt;u&gt;Service&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="480" y="60" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pe4" value="" style="edgeStyle=none;endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#64748B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="555" y="120" as="sourcePoint" />
+            <mxPoint x="555" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF5" value="«subsystem proxy»&lt;br&gt;&lt;u&gt;:PaymentSubsystem&lt;/u&gt;&lt;br&gt;&lt;u&gt;Proxy&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="660" y="60" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pe5" value="" style="edgeStyle=none;endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#64748B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="735" y="120" as="sourcePoint" />
+            <mxPoint x="735" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF6" value="«adapter»&lt;br&gt;&lt;u&gt;:VietQRPayment&lt;/u&gt;&lt;br&gt;&lt;u&gt;Adapter&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="840" y="60" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pe6" value="" style="edgeStyle=none;endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#64748B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="915" y="120" as="sourcePoint" />
+            <mxPoint x="915" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LF7" value="«external»&lt;br&gt;&lt;u&gt;:PaymentGateway&lt;/u&gt;&lt;br&gt;(VietQR API)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="60" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pe7" value="" style="edgeStyle=none;endArrow=none;dashed=1;html=1;strokeWidth=1.2;strokeColor=#64748B;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1095" y="120" as="sourcePoint" />
+            <mxPoint x="1095" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ACT1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="10" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="220" y="150" width="10" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="180" width="10" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="550" y="210" width="10" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="730" y="240" width="10" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="910" y="290" width="10" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="350" width="10" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT3_B" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="580" width="10" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT4_B" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="550" y="600" width="10" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT5_B" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="730" y="620" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ACT6_B" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.2;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="910" y="630" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pe8" value="1: chọn VietQR &amp;amp; xác nhận" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" y="160" as="sourcePoint" />
+            <mxPoint x="220" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe9" value="2: POST /api/payments/checkout" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="190" as="sourcePoint" />
+            <mxPoint x="380" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe10" value="3: checkoutOrder(id, VIETQR)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="220" as="sourcePoint" />
+            <mxPoint x="550" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe11" value="4: createPayment(id, VIETQR, amt)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="250" as="sourcePoint" />
+            <mxPoint x="730" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe12" value="4.1: Factory.create(VIETQR)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;align=left;spacingLeft=6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="740" y="265" as="sourcePoint" />
+            <mxPoint x="740" y="290" as="targetPoint" />
+            <mxPoint as="offset" x="8" y="0" />
+            <Array as="points">
+              <mxPoint x="790" y="265" />
+              <mxPoint x="790" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe13" value="4.2: process(orderId, amt)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="310" as="sourcePoint" />
+            <mxPoint x="910" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe14" value="4.2.1: signQRPayload()" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;align=left;spacingLeft=6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint x="920" y="325" as="sourcePoint" />
+            <mxPoint x="920" y="350" as="targetPoint" />
+            <mxPoint as="offset" x="8" y="0" />
+            <Array as="points">
+              <mxPoint x="970" y="325" />
+              <mxPoint x="970" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe15" value="4.2.2: POST /qr/create (timeout ≤ 5s)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="370" as="sourcePoint" />
+            <mxPoint x="1090" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ALT_BOX" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=24;boundedLbl=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=none;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="390" width="1140" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="ALT_G1" value="&lt;b&gt;[Gateway phản hồi 200 OK trong ≤ 5s — Tạo QR động thành công]&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontFamily=Arial;fontSize=11;fontColor=#0F172A;align=left;" vertex="1" parent="1">
+          <mxGeometry x="90" y="390" width="460" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pe16" value="200 OK {gatewayRef, qrPayload}" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1090" y="430" as="sourcePoint" />
+            <mxPoint x="920" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe17" value="PaymentResult(PENDING, qrPayload)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="460" as="sourcePoint" />
+            <mxPoint x="740" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe18" value="PaymentResult(PENDING, ref, qr)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="730" y="490" as="sourcePoint" />
+            <mxPoint x="560" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe19" value="200 {payment_status: PENDING, qr_payload} (Hiển thị QR — chưa trừ kho)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="520" as="sourcePoint" />
+            <mxPoint x="230" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe20" value="5: POST /api/payments/vietqr/callback (transactionRef, signature)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1090" y="580" as="sourcePoint" />
+            <mxPoint x="390" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe21" value="5.1: handleVietQRCallback(ref, sig)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="610" as="sourcePoint" />
+            <mxPoint x="550" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe22" value="5.2: verifyCallback(ref, sig)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="630" as="sourcePoint" />
+            <mxPoint x="730" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe23" value="5.3: verifySignature(ref, sig)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=block;endFill=1;endSize=8;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="645" as="sourcePoint" />
+            <mxPoint x="910" y="645" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe24" value="true (chữ ký hợp lệ)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="665" as="sourcePoint" />
+            <mxPoint x="560" y="665" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="REF_SD04" value="ref" style="shape=umlFrame;whiteSpace=wrap;html=1;width=46;height=20;boundedLbl=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="410" y="680" width="630" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="REF_TXT" value="&lt;b&gt;sd04_payment_acid_tx&lt;/b&gt; — BEGIN IMMEDIATE → deductByOrder (BOM) → UPDATE orders (PAID, PENDING) → COMMIT → notifyBaristaNewOrder()" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=11;fontColor=#0F172A;align=left;" vertex="1" parent="1">
+          <mxGeometry x="460" y="690" width="570" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pe25" value="200 {payment_status: PAID}" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="750" as="sourcePoint" />
+            <mxPoint x="230" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe26" value="" style="edgeStyle=none;endArrow=none;dashed=1;html=1;strokeColor=#B91C1C;strokeWidth=1.5;fontFamily=Arial;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="30" y="770" as="sourcePoint" />
+            <mxPoint x="1170" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ALT_G2" value="&lt;b&gt;[Timeout &amp;gt; 5s / Mất Internet — Offline Fallback (NFR-03)]&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FEF2F2;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="780" width="440" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pe27" value="TimeoutException (&amp;gt; 5s)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.5;labelBackgroundColor=#FEF2F2;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1090" y="815" as="sourcePoint" />
+            <mxPoint x="920" y="815" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe28" value="PaymentResult(FAILED, GATEWAY_TIMEOUT)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.5;labelBackgroundColor=#FEF2F2;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="840" as="sourcePoint" />
+            <mxPoint x="560" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pe29" value="503 GATEWAY_TIMEOUT (Gợi ý chuyển Tiền mặt CASH — không trừ kho)" style="edgeStyle=none;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.5;labelBackgroundColor=#FEF2F2;dashed=1;endArrow=open;endFill=0;endSize=9;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="865" as="sourcePoint" />
+            <mxPoint x="230" y="865" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NOTE_SD2" value="&lt;b&gt;Ghi chú chuẩn UML (A2 &amp;amp; Lesson11 Slide 8):&lt;/b&gt; Tương tác đi qua &lt;code&gt;«subsystem proxy» :PaymentSubsystemProxy&lt;/code&gt; và &lt;code&gt;:VietQRPaymentAdapter&lt;/code&gt; (không dùng lifeline &lt;code&gt;:IPaymentService&lt;/code&gt; phát message ra ngoài). Chỉ trừ kho ACID sau khi callback chữ ký hợp lệ; nếu timeout &amp;gt; 5s trả fallback tiền mặt không trừ kho." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="900" width="1140" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

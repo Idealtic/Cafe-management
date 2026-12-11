@@ -1,0 +1,253 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
+  <diagram id="pattern_adapter_factory" name="pattern_adapter_factory">
+    <mxGraphModel dx="1200" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="960" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FRAME" value="class Design Patterns: Adapter &amp;amp; Factory — PaymentSubsystem &amp;amp; AIAssistant (A4, Lesson15a–c)" style="shape=umlFrame;whiteSpace=wrap;html=1;width=690;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="940" as="geometry" />
+        </mxCell>
+        <mxCell id="PKG_L" value="«package» 1. PaymentSubsystem: Simple Factory + Object Adapter + Discount Factory" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;dashed=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="50" width="620" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PAY_PROXY" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="290" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PAY_PROXY_h" value="«client / proxy»&lt;br&gt;PaymentSubsystemProxy" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PAY_PROXY_a" value="- procFactory: PaymentProcessorFactory&lt;br&gt;- discFactory: DiscountRuleFactory" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="130" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PAY_PROXY_o" value="+ createPayment(orderId, method, amt) : PaymentResult&lt;br&gt;+ calculateDiscount(type, sub, val) : Decimal" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="170" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PFAC" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="380" y="90" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PFAC_h" value="«factory»&lt;br&gt;PaymentProcessorFactory" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="380" y="90" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PFAC_o" value="+ &lt;u&gt;create(method: PaymentMethod)&lt;/u&gt;&lt;br&gt;  : IPaymentProcessor" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="380" y="130" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="I_PPROC" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="380" y="220" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="I_PPROC_h" value="«interface»&lt;br&gt;IPaymentProcessor" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="380" y="220" width="250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="I_PPROC_o" value="+ process(orderId, amt) : PaymentResult&lt;br&gt;+ verifyCallback(ref, sig) : bool&lt;br&gt;+ refund(payId, reason) : RefundResult" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="380" y="260" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="C_CASH" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="380" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C_CASH_h" value="CashPaymentProcessor" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="380" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C_CASH_o" value="+ process(orderId, amt) : PaymentResult&lt;br&gt;+ verifyCallback(ref, sig) : bool&lt;br&gt;+ refund(payId, reason) : RefundResult" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="410" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="C_VQR" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="340" y="380" width="290" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="C_VQR_h" value="«adapter»&lt;br&gt;VietQRPaymentAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="340" y="380" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_VQR_a" value="- gatewayApi: VietQRGatewayAPI&lt;br&gt;- timeoutSec: int = 5" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="340" y="420" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_VQR_o" value="+ process(orderId, amt) : PaymentResult&lt;br&gt;+ verifyCallback(ref, sig) : bool&lt;br&gt;+ refund(payId, reason) : RefundResult" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="340" y="460" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="C_VQR_API" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#B91C1C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="340" y="560" width="290" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C_VQR_API_h" value="«adaptee / external»&lt;br&gt;VietQRGatewayAPI" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="340" y="560" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_VQR_API_a" value="- endpointUrl: str" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="340" y="600" width="290" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C_VQR_API_o" value="+ createDynamicQR(payload, hmac) : dict&lt;br&gt;+ checkHmacSignature(ref, sig) : bool" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="340" y="630" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="C_DFAC" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="530" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="C_DFAC_h" value="«factory» DiscountRuleFactory" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="530" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C_DFAC_o" value="+ &lt;u&gt;create(type: str) : IDiscountRule&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="560" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="I_DISC" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="640" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="I_DISC_h" value="«interface» IDiscountRule" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="640" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="I_DISC_o" value="+ apply(subtotal, value) : Decimal" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="670" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C_DRULES" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="750" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C_DRULES_h" value="Concrete Discount Rules (3)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="750" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C_DRULES_o" value="• PercentageDiscountRule&lt;br&gt;• FixedAmountDiscountRule&lt;br&gt;• LoyaltyPointDiscountRule" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="780" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="uses" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_PAY_PROXY" target="C_PFAC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-12" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="uses" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.06;exitY=1.0;exitDx=0;exitDy=0;entryX=0.08;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_PAY_PROXY" target="C_DFAC">
+          <mxGeometry relative="1" as="geometry" x="-0.2">
+            <mxPoint as="offset" x="20" y="0" />
+            <Array as="points">
+              <mxPoint x="40" y="230" />
+              <mxPoint x="40" y="510" />
+              <mxPoint x="70" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="«create» / returns" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_PFAC" target="I_PPROC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="54" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="«realize»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.25;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_CASH" target="I_PPROC">
+          <mxGeometry relative="1" as="geometry" x="-0.25">
+            <mxPoint as="offset" x="0" y="-10" />
+            <Array as="points">
+              <mxPoint x="170" y="350" />
+              <mxPoint x="440" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="«realize»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.56;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_VQR" target="I_PPROC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="34" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="adapts (1)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_VQR" target="C_VQR_API">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="38" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="«create»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_DFAC" target="I_DISC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="34" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="«realize»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_DRULES" target="I_DISC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="34" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PKG_R" value="«package» 2. AIAssistantSubsystem (Read-only): Factory + Adapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;dashed=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="680" y="50" width="490" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="C_AI_PROXY" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="700" y="90" width="450" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C_AI_PROXY_h" value="«client / proxy»&lt;br&gt;AIAssistantProxy" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="700" y="90" width="450" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_AI_PROXY_a" value="- llmFactory: LLMProviderFactory&lt;br&gt;- analyticsRepo: ReadOnlyAnalyticsRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="130" width="450" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_AI_PROXY_o" value="+ askAnalyticsQuestion(q, range) : AIAnswerDTO&lt;br&gt;+ buildReadOnlyContext(range) : AnalyticsContextDTO" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="170" width="450" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_LFAC" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="700" y="240" width="450" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="C_LFAC_h" value="«factory» LLMProviderFactory" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="700" y="240" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C_LFAC_o" value="+ &lt;u&gt;create(hasApiKey: bool, isOnline: bool) : ILLMProvider&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="270" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="I_LLM" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="700" y="350" width="450" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="I_LLM_h" value="«interface»&lt;br&gt;ILLMProvider" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="700" y="350" width="450" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="I_LLM_o" value="+ generateAnswer(question: str, ctx: AnalyticsContextDTO) : AIAnswerDTO" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="390" width="450" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_GEM" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="700" y="510" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C_GEM_h" value="«adapter»&lt;br&gt;GeminiLLMAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="700" y="510" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_GEM_a" value="- client: GeminiHTTPClient&lt;br&gt;- timeoutSec: int = 5" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="550" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_GEM_o" value="+ generateAnswer(q, ctx)&lt;br&gt;  : AIAnswerDTO" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="590" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_OFF" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#B91C1C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="940" y="510" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C_OFF_h" value="«adapter / fallback»&lt;br&gt;OfflineRuleEngineAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="940" y="510" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_OFF_a" value="- rules: Dict[str, Callable]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="940" y="550" width="210" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C_OFF_o" value="+ generateAnswer(q, ctx)&lt;br&gt;  : AIAnswerDTO&lt;br&gt;&lt;i&gt;(100% Offline NFR-03)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="940" y="580" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="C_GEM_API" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#B91C1C;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="700" y="700" width="450" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="C_GEM_API_h" value="«adaptee / external»&lt;br&gt;GeminiHTTPClient (Google API)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="700" y="700" width="450" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C_GEM_API_a" value="- apiKey: str  |  - model: str" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="740" width="450" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C_GEM_API_o" value="+ generateContent(prompt: str, timeout: int) : str" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="770" width="450" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="uses" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_AI_PROXY" target="C_LFAC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="22" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="«create» / returns" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_LFAC" target="I_LLM">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="54" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="«realize»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.24;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_GEM" target="I_LLM">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="34" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="«realize»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.76;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_OFF" target="I_LLM">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="34" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="adapts (1)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.24;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_GEM" target="C_GEM_API">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="36" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NOTE_PAT" value="&lt;b&gt;Ánh xạ GoF Pattern + Nguyên lý DIP (Lesson15a–c &amp;amp; A4) → NFR-06:&lt;/b&gt; Tất cả Factory chỉ trả về &lt;code&gt;«interface»&lt;/code&gt; (&lt;code&gt;IPaymentProcessor&lt;/code&gt;, &lt;code&gt;IDiscountRule&lt;/code&gt;, &lt;code&gt;ILLMProvider&lt;/code&gt;), không để lộ lớp cụ thể cho Proxy/Service. Khi thêm cổng thanh toán mới (VD: MoMo) hoặc LLM mới (VD: OpenAI), chỉ thêm &lt;b&gt;1 lớp Adapter&lt;/b&gt; thực thi &lt;code&gt;..▷&lt;/code&gt; và đăng ký tại Factory — &lt;b&gt;0 dòng sửa đổi&lt;/b&gt; tại Domain &amp;amp; Presentation." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="870" width="1140" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
