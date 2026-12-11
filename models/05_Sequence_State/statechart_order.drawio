@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Claude" version="24.7.17" compressed="false">
+  <diagram id="statechart_order" name="statechart_order">
+    <mxGraphModel dx="1200" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="880" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FRAME" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=0;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="860" as="geometry" />
+        </mxCell>
+        <mxCell id="FRAME_TAB" value="stm&amp;nbsp; Vòng đời đơn hàng Order (status / payment_status)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="560" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="COMP" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="100" width="480" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="COMP_h" value="payment_status = PAID&amp;nbsp; (đơn đã thanh toán — chạy KDS)" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=none;strokeColor=none;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="530" y="104" width="460" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="NEW" value="&lt;span style=&quot;font-size:12px;font-weight:bold;&quot;&gt;NEW&lt;/span&gt;&lt;br&gt;payment_status = UNPAID&lt;br&gt;updateItems / cập nhật order_items&lt;br&gt;(UC-01, UC-02)" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="70" y="140" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="PEND" value="&lt;span style=&quot;font-size:12px;font-weight:bold;&quot;&gt;PENDING&lt;/span&gt;&lt;br&gt;chờ Barista nhận phiếu" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="540" y="170" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="PREP" value="&lt;span style=&quot;font-size:12px;font-weight:bold;&quot;&gt;PREPARING&lt;/span&gt;&lt;br&gt;Barista đang pha chế" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="540" y="280" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="READY" value="&lt;span style=&quot;font-size:12px;font-weight:bold;&quot;&gt;READY&lt;/span&gt;&lt;br&gt;chờ phục vụ ra bàn" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="540" y="390" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="SERV" value="&lt;span style=&quot;font-size:12px;font-weight:bold;&quot;&gt;SERVED&lt;/span&gt;&lt;br&gt;đã giao khách" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="540" y="500" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="CANC" value="&lt;span style=&quot;font-size:12px;font-weight:bold;&quot;&gt;CANCELLED&lt;/span&gt;&lt;br&gt;status = CANCELLED&lt;br&gt;void_reason bắt buộc" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="70" y="360" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="VOID" value="&lt;span style=&quot;font-size:12px;font-weight:bold;&quot;&gt;VOIDED&lt;/span&gt;&lt;br&gt;status = VOIDED&lt;br&gt;payment_status = REFUNDED" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="640" y="680" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="I0" value="" style="ellipse;html=1;fontFamily=Arial;fontSize=11;fillColor=#1E293B;strokeColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="180" y="75" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="F1" value="" style="ellipse;html=1;shape=endState;fontFamily=Arial;fontSize=11;fillColor=#1E293B;strokeColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="510" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="F2" value="" style="ellipse;html=1;shape=endState;fontFamily=Arial;fontSize=11;fillColor=#1E293B;strokeColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="175" y="515" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="F3" value="" style="ellipse;html=1;shape=endState;fontFamily=Arial;fontSize=11;fillColor=#1E293B;strokeColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="745" y="805" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t0" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" target="NEW">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190" y="95" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L16" value="createOrder [is_available] / INSERT orders (UNPAID)" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="204.91" y="109" width="268" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="NEW" target="PEND">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t1l" value="payOrder&lt;br&gt;[ACID COMMIT thành công] /&lt;br&gt;payment_status = PAID;&lt;br&gt;notifyBaristaNewOrder()" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="339" y="134.5" width="152" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PEND" target="PREP">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L20" value="startPreparing / Barista bấm 'Bắt đầu pha'" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="639.77" y="242" width="212" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PREP" target="READY">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L22" value="finishPreparing / notifyOrderReady()" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="639.54" y="352" width="185" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="READY" target="SERV">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L24" value="serve / Barista xác nhận đã phục vụ" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="639.94" y="462" width="183" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="SERV" target="F1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t5l" value="closeShift [shifts.status = CLOSED] /&lt;br&gt;Trigger khóa sửa/xóa đơn của ca" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="766.5" y="482" width="187" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="NEW" target="CANC">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L28" value="cancelOrder [payment_status = UNPAID,&lt;br&gt;có lý do] / ghi void_reason (UC-03)" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="204.51" y="281" width="209" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CANC" target="F2">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t8" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="COMP" target="VOID">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L31" value="voidOrder [role = MANAGER, ca chưa CLOSED] /&lt;br&gt;payment_status = REFUNDED; refundByVoidOrder();&lt;br&gt;hoàn điểm (UC-08)" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="774.68" y="618" width="270" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t9" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="VOID" target="F3">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NOTE" value="&lt;span style=&quot;font-size:11px;font-weight:bold;&quot;&gt;Quy ước nhãn chuyển trạng thái:&amp;nbsp; event [guard] / action&lt;/span&gt;&lt;br&gt;• Đơn nháp chỉ ở NEW/UNPAID; khi hủy phải ghi lý do (UC-03).&lt;br&gt;• Thanh toán ACID thành công chuyển NEW → PENDING (PAID); phiếu chỉ sang KDS SAU khi COMMIT.&lt;br&gt;• Barista đi tuần tự PENDING → PREPARING → READY → SERVED (UC-04).&lt;br&gt;• Manager Void đơn đã thanh toán từ bất kỳ trạng thái con của PAID (UC-08), hoàn kho &amp;amp; điểm.&lt;br&gt;• Trigger trg_block_order_update_closed_shift chặn sửa đơn khi ca CLOSED." style="shape=note;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="440" height="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
