@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Claude" version="24.7.17" compressed="false">
+  <diagram id="subsys_notification" name="subsys_notification">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FRAME" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=0;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="FRAME_TAB" value="Subsystem&amp;nbsp; NotificationSubsystem — INotificationService, Proxy &amp;amp; Observer" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CALLG" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="70" width="260" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="CALLG_h" value="Caller / Tầng trên" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="70" width="260" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="C1" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;service&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;OrderCheckoutService&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;(UC-06, gọi SAU khi COMMIT)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="120" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;controller&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;KDSRouter&lt;br&gt;&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;(SCR-03: UC-04, UC-05)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="240" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="C3" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;controller&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;InventoryRouter (SCR-05)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="350" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="IF" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="60" width="520" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_h" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;INotificationService" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="60" width="520" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_a" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="400" y="100" width="520" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="IF_o" value="+ notifyBaristaNewOrder(orderId: int, tableCode: str, items: List[OrderItemDTO]) : void&lt;br&gt;+ notifyOrderReady(orderId: int, tableCode: str) : void&lt;br&gt;+ alertLowStock(alerts: List[LowStockAlertDTO]) : void" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="400" y="110" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SUB" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="330" y="230" width="840" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="SUB_h" value="&amp;lt;&amp;lt;subsystem&amp;gt;&amp;gt; NotificationSubsystem (Phân hệ M2 — Chủ quản: Chi)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="330" y="230" width="840" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="PX" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="290" width="340" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="PX_h" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;subsystem proxy&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;NotificationSubsystemProxy" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="290" width="340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PX_a" value="- subject: OrderEventSubject" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="360" y="330" width="340" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="PX_o" value="+ notifyBaristaNewOrder(orderId, tableCode, items)&lt;br&gt;+ notifyOrderReady(orderId, tableCode)&lt;br&gt;+ alertLowStock(alerts)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="360" y="360" width="340" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SJ" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="780" y="290" width="360" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="SJ_h" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;subject&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;OrderEventSubject" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="780" y="290" width="360" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="SJ_a" value="- observers: List[IOrderObserver]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="780" y="330" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SJ_o" value="+ attach(o: IOrderObserver) : void&lt;br&gt;+ detach(o: IOrderObserver) : void&lt;br&gt;+ notify(event: OrderEvent) : void" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="780" y="360" width="360" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="IO" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="620" y="480" width="380" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="IO_h" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;IOrderObserver" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="620" y="480" width="380" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="IO_a" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="620" y="520" width="380" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="IO_o" value="+ update(event: OrderEvent) : void" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="620" y="530" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="O1" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="350" y="610" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="O1_h" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;observer&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;BaristaKDSObserver" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="350" y="610" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="O1_a" value="- tickets: Deque[OrderEvent]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="350" y="650" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="O1_o" value="+ update(event: OrderEvent)&lt;br&gt;+ pendingTickets()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="350" y="680" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="O2" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="630" y="610" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="O2_h" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;observer&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;CashierReadyObserver" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="630" y="610" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="O2_a" value="- readyOrders: Deque[OrderEvent]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="630" y="650" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="O2_o" value="+ update(event: OrderEvent)&lt;br&gt;+ popReadyOrders()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="630" y="680" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="O3" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="910" y="610" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="O3_h" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;observer&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;ManagerStockObserver" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="910" y="610" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="O3_a" value="- stockAlerts: List[LowStockAlertDTO]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="910" y="650" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="O3_o" value="+ update(event: OrderEvent)&lt;br&gt;+ currentAlerts()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="910" y="680" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="U1" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;actor&amp;gt;&amp;gt; Barista&lt;/span&gt;&lt;br&gt;KDS — SCR-03 (UC-04)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="350" y="800" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="U2" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;actor&amp;gt;&amp;gt; Cashier&lt;/span&gt;&lt;br&gt;POS — SCR-02 (đơn READY)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="630" y="800" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="U3" value="&lt;span style=&quot;font-size:11px;font-weight:normal;&quot;&gt;&amp;lt;&amp;lt;actor&amp;gt;&amp;gt; Manager&lt;/span&gt;&lt;br&gt;Kho — SCR-05 (UC-10)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="910" y="800" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.9545;entryDx=0;entryDy=0;" edge="1" parent="1" source="C1" target="IF">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u2" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.2727;entryDx=0;entryDy=0;" edge="1" parent="1" source="C2" target="IF">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="285" />
+              <mxPoint x="310" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u3" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;entryX=0.0;entryY=0.6364;entryDx=0;entryDy=0;" edge="1" parent="1" target="IF">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="375" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="300" y="375" />
+              <mxPoint x="300" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u1l" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="309" y="145" width="52" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="rz" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.25;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PX" target="IF">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rzl" value="&amp;lt;&amp;lt;realize&amp;gt;&amp;gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="541.5" y="202" width="67" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="dl" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=1.0;exitY=0.4615;exitDx=0;exitDy=0;entryX=0.0;entryY=0.4615;entryDx=0;entryDy=0;" edge="1" parent="1" source="PX" target="SJ">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dll" value="delegates" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="712" y="330" width="56" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ag" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=none;endFill=0;startArrow=diamond;startFill=0;startSize=12;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.8947;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="SJ" target="IO">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aga" value="1" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="967.5" y="427" width="15" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="agb" value="0..*" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="972.5" y="460" width="25" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.0789;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="O1" target="IO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="585" />
+              <mxPoint x="650" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r2" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.3421;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="O2" target="IO">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r3" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.9474;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="O3" target="IO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="585" />
+              <mxPoint x="980" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r1l" value="&amp;lt;&amp;lt;realize&amp;gt;&amp;gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="526.5" y="565" width="67" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="r3l" value="&amp;lt;&amp;lt;realize&amp;gt;&amp;gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1041.5" y="565" width="67" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="f0" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="730" as="sourcePoint" />
+            <mxPoint x="470" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fl0" value="HTTP polling 3–5 s" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="474" y="757" width="102" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="730" as="sourcePoint" />
+            <mxPoint x="750" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fl1" value="HTTP polling 3–5 s" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="754" y="757" width="102" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1030" y="730" as="sourcePoint" />
+            <mxPoint x="1030" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fl2" value="cảnh báo tồn thấp" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1036.5" y="757" width="97" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="NOTE" value="&lt;span style=&quot;font-size:11px;font-weight:bold;&quot;&gt;Nguyên tắc (Lesson11 Slide 8):&lt;/span&gt;&lt;br&gt;• INotificationService chỉ NHẬN message, không tự phát ra ngoài; mọi tương tác đi qua &amp;lt;&amp;lt;subsystem proxy&amp;gt;&amp;gt;.&lt;br&gt;• Observer được attach 1 lần lúc khởi động; thêm Observer mới = 1 lớp + attach() (NFR-06).&lt;br&gt;• Chỉ phát sự kiện SAU khi COMMIT thành công của UC-06 (không phát khi ROLLBACK).&lt;br&gt;• 0 phụ thuộc vòng: Notification không gọi ngược Payment / Inventory / AI." style="shape=note;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="440" width="270" height="270" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
