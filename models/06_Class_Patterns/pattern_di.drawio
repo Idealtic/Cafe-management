@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="pattern_di" name="pattern_di">
-    <mxGraphModel dx="1200" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="780" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="730" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="730" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -175,9 +175,6 @@
         </mxCell>
         <mxCell id="MOCK_INV_o" value="+ atomicDeduct()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="990" y="640" width="170" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="NOTE_DI" value="&lt;b&gt;Lưu ý triển khai (Lesson15c + ACID):&lt;/b&gt; Cả &lt;i&gt;SQLiteOrderRepository&lt;/i&gt; và &lt;i&gt;SQLiteInventoryRepository&lt;/i&gt; nhận &lt;b&gt;cùng một instance&lt;/b&gt; &lt;i&gt;sqlite3.Connection&lt;/i&gt; trong vòng đời 1 HTTP request từ &lt;i&gt;Depends(get_db)&lt;/i&gt; để &lt;i&gt;deductByOrder()&lt;/i&gt; và thanh toán chạy chung 1 transaction &lt;i&gt;BEGIN IMMEDIATE&lt;/i&gt;. Khi kiểm thử đơn vị (&lt;i&gt;pytest&lt;/i&gt;), chỉ cần dùng &lt;i&gt;app.dependency_overrides&lt;/i&gt; để thay thế bằng các lớp Mock mà &lt;b&gt;không sửa 1 dòng code&lt;/b&gt; ở tầng Service." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;align=left;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="10" y="730" width="1180" height="50" as="geometry" />
         </mxCell>
         <mxCell id="e1" value="&amp;lt;&amp;lt;inject&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="INJ" target="CLI_ORD">
           <mxGeometry relative="1" as="geometry" x="0.0">

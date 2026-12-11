@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="class_diagram_design" name="class_diagram_design">
-    <mxGraphModel dx="1200" dy="2070" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="2070" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="1950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1950" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -152,8 +152,8 @@
         <mxCell id="I_LLM_o" value="+ generateAnswer(q, ctx) : str" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
           <mxGeometry x="920" y="640" width="260" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="PKG_DOM" value="«package» Domain Model — 13 Lớp miền bền vững (Ánh xạ 1–1 sang 13 bảng chuẩn 3NF trong database/schema.sql)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;dashed=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
-          <mxGeometry x="10" y="730" width="1180" height="1320" as="geometry" />
+        <mxCell id="PKG_DOM" value="«package» Domain Model — 13 Lớp miền bền vững (Chuẩn 3NF)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;dashed=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="10" y="730" width="1180" height="1200" as="geometry" />
         </mxCell>
         <mxCell id="D_EMP" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="20" y="780" width="260" height="180" as="geometry" />
@@ -337,9 +337,6 @@
         </mxCell>
         <mxCell id="D_REC_o" value="+ getRequiredQty(orderQty: int) : Decimal" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
           <mxGeometry x="700" y="1850" width="230" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="LEGEND_CD" value="&lt;b&gt;Chú thích chuẩn UML A4 / Lesson13 &amp;amp; Ánh xạ 13 bảng SQL:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;◆—&lt;/b&gt; Composition (&lt;i&gt;ON DELETE CASCADE&lt;/i&gt;): Order◆—OrderItem, OrderItem◆—OrderItem (Topping / &lt;code&gt;parent_order_item_id&lt;/code&gt;), Product◆—RecipeItem.&lt;br&gt;• &lt;b&gt;◇—&lt;/b&gt; Aggregation: Shift◇—Order, Category◇—Product. &amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp; &lt;b&gt;—▷&lt;/b&gt; Generalization: Cashier / Barista / Manager —▷ &lt;i&gt;Employee&lt;/i&gt; (ánh xạ Single-Table &lt;code&gt;employees&lt;/code&gt;).&lt;br&gt;• &lt;b&gt;..▷&lt;/b&gt; Realization (Dưới→Trên): 4 Subsystem Proxies → 4 Interfaces; Adapters → IPaymentProcessor / ILLMProvider.&lt;br&gt;• &lt;b&gt;/attr&lt;/b&gt;: Thuộc tính dẫn xuất (&lt;code&gt;/itemCount&lt;/code&gt;, &lt;code&gt;/cashVariance&lt;/code&gt;); &lt;u&gt;gạch chân&lt;/u&gt;: thuộc tính static; &lt;i&gt;in nghiêng&lt;/i&gt;: lớp/phương thức abstract." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="20" y="1940" width="1160" height="100" as="geometry" />
         </mxCell>
         <mxCell id="e1" value="«use»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.0395;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_CHK" target="I_PAY">
           <mxGeometry relative="1" as="geometry" x="0.0">
