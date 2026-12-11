@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% block title %}SCR-04 · Thanh toán &amp; Void{% endblock %}
+{% block content %}
+<style>
+  .tabs-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tabs-bar button.active { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
+  .pay-grid { display: grid; grid-template-columns: 360px 1fr; gap: 14px; }
+  .order-card { border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px; margin-bottom: 8px; cursor: pointer; background: #fff; }
+  .order-card.sel { border-color: #1D4ED8; background: #EFF6FF; }
+  .form-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+  .qr-box { background: #EFF6FF; border: 1px dashed #1D4ED8; border-radius: 8px; padding: 12px; margin-top: 10px; display: none; }
+  .msg-ok { color: #15803D; font-weight: 700; margin: 8px 0; }
+  .msg-err { color: #B91C1C; font-weight: 700; margin: 8px 0; }
+</style>
+
+<div class="tabs-bar">
+  <button class="btn active" id="tabCheckoutBtn" type="button">Thanh toán đơn chờ (UC-06 / UC-07)</button>
+  <button class="btn" id="tabHistoryBtn" type="button">Lịch sử Hóa đơn &amp; Void (UC-08)</button>
+</div>
+
+<div id="paneCheckout" class="pay-grid">
+  <div class="card-box">
+    <h3 style="margin-top:0">Đơn nháp chưa thanh toán (UNPAID)</h3>
+    <div id="unpaidList"></div>
+  </div>
+  <div class="card-box">
+    <h3 style="margin-top:0">Chi tiết thanh toán ACID</h3>
+    <div id="checkoutEmpty" style="color:#64748B">Chọn 1 đơn nháp bên trái (hoặc bấm Thanh toán từ màn POS SCR-02).</div>
+    <div id="checkoutForm" style="display:none">
+      <div id="orderHeader" style="font-size:14px;margin-bottom:8px"></div>
+      <div class="form-row">
+        <label>Phương thức:</label>
+        <select id="payMethod" class="input-std">
+          <option value="CASH">Tiền mặt (CASH — Nội bộ LAN)</option>
+          <option value="VIETQR">Chuyển khoản VietQR (Mock Callback)</option>
+        </select>
+        <label style="margin-left:10px">Mã Voucher:</label>
+        <select id="voucherCode" class="input-std">
+          <option value="">— Không áp dụng —</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Đổi điểm (1 điểm = 1.000đ):</label>
+        <input id="redeemPoints" type="number" min="0" value="0" class="input-std" style="width:100px" />
+        <span id="pointsAvail" style="color:#475569;font-size:12px"></span>
+      </div>
+      <div class="form-row" id="cashRow">
+        <label>Tiền khách đưa (đ):</label>
+        <input id="cashReceived" type="number" min="0" step="1000" class="input-std" style="width:160px" />
+      </div>
+      <div class="form-row">
+        <button class="btn btn-primary" id="btnCheckout" type="button">Xác nhận Thanh toán (ACID)</button>
+        <button class="btn btn-danger" id="btnSimTimeout" type="button" style="display:none">Mô phỏng Timeout &gt; 5s (NFR-03)</button>
+      </div>
+      <div id="payMsg"></div>
+      <div id="qrBox" class="qr-box">
+        <div><strong>Mã VietQR động đã tạo (PENDING — chưa trừ kho)</strong></div>
+        <div id="qrPayload" style="font-family:monospace;font-size:12px;margin:6px 0;word-break:break-all"></div>
+        <button class="btn btn-ok" id="btnMockCallback" type="button">Xác nhận Callback VietQR thành công (ACID)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="paneHistory" class="card-box" style="display:none">
+  <h3 style="margin-top:0">Lịch sử Hóa đơn đã thanh toán &amp; Hoàn hủy (UC-08 — Chỉ MANAGER được Void)</h3>
+  <div id="voidMsg"></div>
+  <table class="tbl-std">
+    <thead>
+      <tr>
+        <th>Mã đơn</th><th>Bàn</th><th>Khách</th><th>PTTT</th><th>Tổng tiền</th>
+        <th>Thanh toán</th><th>Trạng thái KDS</th><th>Ca</th><th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody id="paidBody"></tbody>
+  </table>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.round(Number(n || 0)).toLocaleString('vi-VN');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const isManager = {{ 'true' if user and user.role == 'MANAGER' else 'false' }};
+  let selected = null;
+  let unpaid = [];
+  let pendingQR = null;
+
+  async function api(url, opt) {
+    const r = await fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opt));
+    let body = null; try { body = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, body };
+  }
+
+  function showTab(tab) {
+    $('paneCheckout').style.display = tab === 'checkout' ? 'grid' : 'none';
+    $('paneHistory').style.display = tab === 'history' ? 'block' : 'none';
+    $('tabCheckoutBtn').classList.toggle('active', tab === 'checkout');
+    $('tabHistoryBtn').classList.toggle('active', tab === 'history');
+    if (tab === 'history') loadPaid();
+    else loadUnpaid();
+  }
+  $('tabCheckoutBtn').onclick = () => showTab('checkout');
+  $('tabHistoryBtn').onclick = () => showTab('history');
+
+  $('payMethod').onchange = () => {
+    const isQR = $('payMethod').value === 'VIETQR';
+    $('cashRow').style.display = isQR ? 'none' : 'flex';
+    $('btnSimTimeout').style.display = isQR ? 'inline-block' : 'none';
+    $('qrBox').style.display = 'none';
+  };
+
+  async function loadPromos() {
+    const r = await api('/api/payments/promotions');
+    if (!r.ok) return;
+    const sel = $('voucherCode');
+    sel.innerHTML = '<option value="">— Không áp dụng —</option>';
+    r.body.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.voucher_code;
+      o.textContent = `${p.voucher_code} — ${p.name}`;
+      sel.appendChild(o);
+    });
+  }
+
+  async function loadUnpaid() {
+    const r = await api('/api/orders/unpaid');
+    if (!r.ok) return;
+    unpaid = r.body;
+    const box = $('unpaidList');
+    box.innerHTML = unpaid.length ? '' : '<div style="color:#64748B">Không có đơn nháp chờ thanh toán.</div>';
+    unpaid.forEach(o => {
+      const d = document.createElement('div');
+      d.className = 'order-card' + (selected && selected.order_id === o.order_id ? ' sel' : '');
+      d.innerHTML = `<b>${esc(o.order_code)}</b> · ${esc(o.table_code || 'Mang về')}<br>
+        <small>Khách: ${esc(o.customer_name)} (${esc(o.customer_code)}) · Tạm tính: ${fmt(o.subtotal_amount)}đ · Dự kiến: <b>${fmt(o.final_amount)}đ</b></small>`;
+      d.onclick = () => selectOrder(o);
+      box.appendChild(d);
+    });
+    const initId = {{ initial_order_id if initial_order_id else 'null' }};
+    if (!selected && initId) {
+      const found = unpaid.find(x => x.order_id === initId);
+      if (found) selectOrder(found);
+    }
+  }
+
+  function selectOrder(o) {
+    selected = o;
+    pendingQR = null;
+    $('qrBox').style.display = 'none';
+    $('payMsg').textContent = '';
+    $('checkoutEmpty').style.display = 'none';
+    $('checkoutForm').style.display = 'block';
+    $('orderHeader').innerHTML = `Đơn <b>${esc(o.order_code)}</b> · ${esc(o.table_code || 'Mang về')} · Khách: <b>${esc(o.customer_name)} (${esc(o.customer_code)})</b><br>Tạm tính: ${fmt(o.subtotal_amount)}đ · VAT 8% dự kiến: <b>${fmt(o.final_amount)}đ</b>`;
+    $('pointsAvail').textContent = o.customer_code === 'C00' ? '(Khách vãng lai không đổi điểm)' : `(Hiện có ${o.customer_points} điểm)`;
+    $('redeemPoints').value = 0;
+    $('redeemPoints').disabled = o.customer_code === 'C00';
+    $('cashReceived').value = Math.ceil(o.final_amount / 1000) * 1000;
+    loadUnpaid();
+  }
+
+  async function submitCheckout(simulateTimeout = false) {
+    if (!selected) return;
+    $('payMsg').className = '';
+    $('payMsg').textContent = 'Đang xử lý giao dịch ACID...';
+    const body = {
+      order_id: selected.order_id,
+      method: $('payMethod').value,
+      voucher_code: $('voucherCode').value || null,
+      redeem_points: Number($('redeemPoints').value || 0),
+      cash_received: $('payMethod').value === 'CASH' ? Number($('cashReceived').value || 0) : null,
+      simulate_timeout: simulateTimeout
+    };
+    const r = await api('/api/payments/checkout', { method: 'POST', body: JSON.stringify(body) });
+    if (!r.ok) {
+      $('payMsg').className = 'msg-err';
+      $('payMsg').textContent = `Lỗi (${r.status}): ${r.body?.error || 'FAILED'} ${r.body?.detail ? '— ' + r.body.detail : ''}`;
+      return;
+    }
+    if (r.body.payment_status === 'PENDING') {
+      pendingQR = r.body;
+      $('qrBox').style.display = 'block';
+      $('qrPayload').textContent = `Payload: ${r.body.qr_payload} | Ref: ${r.body.gateway_ref}`;
+      $('payMsg').className = 'msg-ok';
+      $('payMsg').textContent = `Đã tạo QR (${fmt(r.body.final_amount)}đ). Nhấn nút xanh bên dưới để mô phỏng Callback.`;
+    } else {
+      $('payMsg').className = 'msg-ok';
+      $('payMsg').textContent = `Thanh toán thành công ${r.body.order_code}! Thu: ${fmt(r.body.final_amount)}đ · Tiền thừa: ${fmt(r.body.change)}đ · Tích ${r.body.points_earned} điểm → Đã đẩy phiếu sang KDS.`;
+      selected = null;
+      await loadUnpaid();
+    }
+  }
+
+  $('btnCheckout').onclick = () => submitCheckout(false);
+  $('btnSimTimeout').onclick = () => submitCheckout(true);
+
+  $('btnMockCallback').onclick = async () => {
+    if (!pendingQR) return;
+    const r = await api('/api/payments/vietqr/callback', {
+      method: 'POST',
+      body: JSON.stringify({ transaction_ref: pendingQR.gateway_ref, signature: pendingQR.mock_signature })
+    });
+    if (!r.ok) {
+      $('payMsg').className = 'msg-err';
+      $('payMsg').textContent = `Callback lỗi (${r.status}): ${r.body?.error || ''} ${r.body?.detail || ''}`;
+      return;
+    }
+    $('qrBox').style.display = 'none';
+    $('payMsg').className = 'msg-ok';
+    $('payMsg').textContent = `VietQR Callback hợp lệ! Đơn ${r.body.order_code} đã PAID & trừ kho ACID → Đã đẩy sang KDS.`;
+    selected = null; pendingQR = null;
+    await loadUnpaid();
+  };
+
+  async function loadPaid() {
+    const r = await api('/api/orders/paid');
+    if (!r.ok) return;
+    const tb = $('paidBody');
+    tb.innerHTML = '';
+    r.body.forEach(o => {
+      const tr = document.createElement('tr');
+      const canVoid = isManager && o.payment_status === 'PAID' && o.shift_status === 'OPEN';
+      tr.innerHTML = `<td><b>${esc(o.order_code)}</b></td>
+        <td>${esc(o.table_code || 'Mang về')}</td>
+        <td>${esc(o.customer_name)}</td>
+        <td>${esc(o.method || '-')}</td>
+        <td>${fmt(o.final_amount)}đ</td>
+        <td><span class="badge ${o.payment_status === 'PAID' ? 'badge-ok' : 'badge-err'}">${esc(o.payment_status)}</span></td>
+        <td><span class="badge badge-info">${esc(o.status)}</span></td>
+        <td>${esc(o.shift_status)}</td>
+        <td>${canVoid ? `<button class="btn btn-danger" data-void="${o.order_id}">Void &amp; Hoàn kho</button>` : (o.void_reason ? `<small>${esc(o.void_reason)}</small>` : '-')}</td>`;
+      const btn = tr.querySelector('button[data-void]');
+      if (btn) {
+        btn.onclick = async () => {
+          const reason = prompt('Nhập lý do hủy hóa đơn (Void):', 'Khách đổi ý / Nhập nhầm đơn');
+          if (!reason || !reason.trim()) return;
+          const res = await api(`/api/orders/${o.order_id}/void`, { method: 'POST', body: JSON.stringify({ reason: reason.trim() }) });
+          if (!res.ok) {
+            $('voidMsg').className = 'msg-err';
+            $('voidMsg').textContent = `Void thất bại: ${res.body?.error || ''} ${res.body?.detail || ''}`;
+          } else {
+            $('voidMsg').className = 'msg-ok';
+            $('voidMsg').textContent = `Đã Void đơn ${res.body.order_code} — hoàn ${res.body.restored_transactions} dòng nguyên liệu & điểm thưởng.`;
+            loadPaid();
+          }
+        };
+      }
+      tb.appendChild(tr);
+    });
+  }
+
+  loadPromos();
+  loadUnpaid();
+})();
+</script>
+{% endblock %}
