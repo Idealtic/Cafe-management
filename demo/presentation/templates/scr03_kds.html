@@ -48,13 +48,14 @@
     let body = null; try { body = await r.json(); } catch(e) {}
     return {ok:r.ok, body};
   }
+  const fmtPct = v => { if (v === null || v === undefined || String(v).trim() === '') return '-'; const s = String(v).trim(); return s.endsWith('%') ? s : (s + '%'); };
   const mins = s => { if (!s) return 0; const t = new Date(s.replace(' ', 'T')); return Math.max(0, Math.floor((Date.now() - t.getTime()) / 60000)); };
   function card(o, isNew) {
     const d = document.createElement('div'); d.className = 'card' + (isNew ? ' new' : '');
     const m = mins(o.paid_at || o.created_at);
     d.innerHTML = '<div class="hd"><span>' + esc(o.table_code || 'Mang về') + '</span><span>' + esc(o.order_code) + '</span></div>' +
       '<div class="wait' + (m >= 10 ? ' late' : '') + '">Chờ ' + m + ' phút</div><ul>' +
-      o.items.map(i => '<li><b>' + i.quantity + '× ' + esc(i.name) + '</b> <span class="mod">(' + esc(i.size_code) + ', đường ' + (i.sugar_level ?? '-') + '%, đá ' + (i.ice_level ?? '-') + '%)</span>' +
+      o.items.map(i => '<li><b>' + i.quantity + '× ' + esc(i.name) + '</b> <span class="mod">(' + esc(i.size_code) + ', đường ' + esc(fmtPct(i.sugar_level)) + ', đá ' + esc(fmtPct(i.ice_level)) + ')</span>' +
         (i.toppings.length ? '<div class="mod">+ ' + i.toppings.map(t => esc(t.name)).join(', ') + '</div>' : '') + '</li>').join('') + '</ul>';
     const [to, label] = NEXT[o.status]; const b = document.createElement('button'); b.textContent = label;
     b.onclick = async () => { b.disabled = true; const r = await api('/api/kds/orders/' + o.order_id + '/status', {method:'PATCH', body:JSON.stringify({status:to})});

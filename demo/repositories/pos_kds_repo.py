@@ -25,6 +25,14 @@ def _now() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
+def _norm_pct(val: Any) -> str:
+    """Chuẩn hóa sugar_level / ice_level sang TEXT NOT NULL dạng '100%' khớp schema.sql."""
+    if val is None or str(val).strip() == "":
+        return "100%"
+    s = str(val).strip()
+    return s if s.endswith("%") else f"{s}%"
+
+
 class PosKdsRepository:
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
@@ -80,6 +88,14 @@ class PosKdsRepository:
                          "ORDER BY display_order, category_id")
         prods = self._all("SELECT product_id, category_id, sku, name, base_price, is_topping, is_available "
                           "FROM products WHERE is_active=1 ORDER BY category_id, name")
+        rec_sizes = self._all("SELECT DISTINCT product_id, size_code FROM recipe_items")
+        size_order = {"S": 0, "M": 1, "L": 2, "STD": 3}
+        by_prod: Dict[int, List[str]] = {}
+        for r in rec_sizes:
+            by_prod.setdefault(int(r["product_id"]), []).append(r["size_code"])
+        for p in prods:
+            sz = sorted(by_prod.get(int(p["product_id"]), []), key=lambda x: size_order.get(x, 9))
+            p["sizes"] = sz if sz else (["STD"] if p["is_topping"] else ["S", "M", "L"])
         return {
             "categories": cats,
             "products": [p for p in prods if not p["is_topping"]],
@@ -96,10 +112,10 @@ class PosKdsRepository:
         return {"product_id": product_id, "is_available": bool(is_available)}
 
     # ---------- đơn hàng ----------
-    def _new_order_code(self) -> str:
+    def _new_order_code(self, attempt: int = 0) -> str:
         day = datetime.now().strftime("%Y%m%d")
-        r = self._one("SELECT COUNT(*) AS n FROM orders WHERE order_code LIKE ?", ("ORD-%s-%%" % day,))
-        return "ORD-%s-%04d" % (day, (r["n"] if r else 0) + 1)
+        r = self._one("SELECT COALESCE(MAX(order_id), 0) AS mx FROM orders")
+        return "ORD-%s-%04d" % (day, int(r["mx"] if r else 0) + 1 + attempt)
 
     def _price_items(self, items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """Kiểm tra & tính giá từng dòng (chưa ghi DB). Trả danh sách dòng chính kèm topping."""
@@ -132,7 +148,8 @@ class PosKdsRepository:
                     raise RepoError("PRODUCT_UNAVAILABLE", 409, product_id=tp["product_id"], name=tp["name"])
                 tops.append({"product_id": tp["product_id"], "unit_price": tp["base_price"]})
             lines.append({"product_id": pid, "quantity": qty, "size_code": size,
-                          "sugar_level": i.get("sugar_level"), "ice_level": i.get("ice_level"),
+                          "sugar_level": _norm_pct(i.get("sugar_level")),
+                          "ice_level": _norm_pct(i.get("ice_level")),
                           "note": i.get("note"), "unit_price": p["base_price"] + SIZE_SURCHARGE[size],
                           "toppings": tops})
         return lines
@@ -174,7 +191,7 @@ class PosKdsRepository:
             table_id = None
         with self.conn:
             for attempt in range(5):
-                code = self._new_order_code()
+                code = self._new_order_code(attempt)
                 try:
                     cur = self.conn.execute(
                         "INSERT INTO orders(order_code, shift_id, employee_id, customer_id, table_id, order_type, "
@@ -193,8 +210,14 @@ class PosKdsRepository:
         return self.get_order(oid)
 
     def get_order(self, order_id: int) -> Optional[Dict[str, Any]]:
-        o = self._one("SELECT o.*, t.table_code FROM orders o LEFT JOIN cafe_tables t ON t.table_id=o.table_id "
-                      "WHERE o.order_id=?", (order_id,))
+        o = self._one(
+            "SELECT o.*, t.table_code, c.customer_code, c.full_name AS customer_name, c.loyalty_points "
+            "FROM orders o "
+            "LEFT JOIN cafe_tables t ON t.table_id=o.table_id "
+            "LEFT JOIN customers c ON c.customer_id=o.customer_id "
+            "WHERE o.order_id=?",
+            (order_id,),
+        )
         if not o:
             return None
         o["items"] = self._order_items(order_id)
@@ -298,6 +321,7 @@ class PosKdsRepository:
                                         (new_status, _now(), order_id, o["status"]))
                 if cur.rowcount == 0:
                     raise RepoError("INVALID_TRANSITION", 409, current="CHANGED", requested=new_status)
+                self.conn.execute("UPDATE order_items SET item_status=? WHERE order_id=?", (new_status, order_id))
                 if new_status == "SERVED":
                     self.release_table_if_idle(o["table_id"], exclude_order=order_id)
         except sqlite3.DatabaseError as e:  # Trigger trg_block_order_update_closed_shift

@@ -52,6 +52,7 @@
     <div class="row">
       <input id="phone" placeholder="SĐT khách thành viên" style="flex:1;padding:6px">
       <button id="btnCust">Tìm</button>
+      <button id="btnNewCust" title="Đăng ký nhanh khách hàng thành viên (UC-13)">+ Mới</button>
     </div>
     <div class="muted" id="custInfo">Khách vãng lai (C00)</div>
     <div id="cart"></div>
@@ -116,9 +117,12 @@
       $('tables').appendChild(b);
     });
   }
+  const normPct = v => { if (v === null || v === undefined || String(v).trim() === '') return '100%'; const s = String(v).trim(); return s.endsWith('%') ? s : (s + '%'); };
   async function onTable(t) {
     if (S.xfer) return doTransfer(t);
     S.tableId = t.table_id; S.orderType = 'DINE_IN'; S.orderId = null; S.cart = []; S.dirty = false; say('');
+    S.customer = {customer_id:1, customer_code:'C00', full_name:'Khách vãng lai', loyalty_points:0};
+    $('custInfo').textContent = 'Khách vãng lai (C00)';
     const draft = t.open_orders.find(o => o.status === 'NEW' && o.payment_status === 'UNPAID');
     if (draft) await loadOrder(draft.order_id);
     renderAll();
@@ -126,8 +130,19 @@
   async function loadOrder(id) {
     const r = await api('/api/pos/orders/' + id); if (!r.ok) return;
     S.orderId = id;
+    if (r.body.customer_id) {
+      S.customer = {
+        customer_id: r.body.customer_id,
+        customer_code: r.body.customer_code || 'C00',
+        full_name: r.body.customer_name || 'Khách vãng lai',
+        loyalty_points: r.body.loyalty_points ?? 0
+      };
+      $('custInfo').textContent = S.customer.customer_code === 'C00'
+        ? 'Khách vãng lai (C00)'
+        : (S.customer.full_name + ' (' + S.customer.customer_code + ') — ' + S.customer.loyalty_points + ' điểm');
+    }
     S.cart = r.body.items.map(i => ({product_id:i.product_id, name:i.name, base:i.unit_price_at_order - (S.menu.size_surcharge[i.size_code] || 0),
-      size_code:i.size_code, quantity:i.quantity, sugar_level:i.sugar_level, ice_level:i.ice_level, toppings:i.toppings.map(t => t.product_id)}));
+      size_code:i.size_code, quantity:i.quantity, sugar_level:normPct(i.sugar_level), ice_level:normPct(i.ice_level), toppings:i.toppings.map(t => t.product_id)}));
     S.dirty = false;
   }
   $('btnTakeaway').onclick = () => { S.tableId = null; S.orderType = 'TAKEAWAY'; S.orderId = null; S.cart = []; S.dirty = false; say(''); renderAll(); };
@@ -167,8 +182,9 @@
     });
   }
   function addProduct(p) {
-    const ex = S.cart.find(c => c.product_id === p.product_id && c.size_code === 'S' && !c.toppings.length && c.sugar_level === 100 && c.ice_level === 100);
-    if (ex) ex.quantity++; else S.cart.push({product_id:p.product_id, name:p.name, base:p.base_price, size_code:'S', quantity:1, sugar_level:100, ice_level:100, toppings:[]});
+    const defSize = (p.sizes && p.sizes.length) ? p.sizes[0] : 'S';
+    const ex = S.cart.find(c => c.product_id === p.product_id && c.size_code === defSize && !c.toppings.length && c.sugar_level === '100%' && c.ice_level === '100%');
+    if (ex) ex.quantity++; else S.cart.push({product_id:p.product_id, name:p.name, base:p.base_price, size_code:defSize, quantity:1, sugar_level:'100%', ice_level:'100%', toppings:[]});
     S.dirty = true; renderCart();
   }
   // ---------- cart ----------
@@ -177,13 +193,15 @@
     const box = $('cart'); box.innerHTML = '';
     S.cart.forEach((c, idx) => {
       const d = document.createElement('div'); d.className = 'cart-row';
+      const prodObj = S.menu.products.find(p => p.product_id === c.product_id);
+      const sizeList = (prodObj && prodObj.sizes && prodObj.sizes.length) ? prodObj.sizes : ['S','M','L','STD'];
       const tops = S.menu.toppings.map(t => '<label><input type="checkbox" data-t="' + t.product_id + '"' + (c.toppings.includes(t.product_id) ? ' checked' : '') + (t.is_available ? '' : ' disabled') + '> ' + esc(t.name) + '</label>').join(' ');
-      const sel = (name, vals, cur) => '<select data-k="' + name + '">' + vals.map(v => '<option value="' + v + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + (name === 'size_code' ? v : v + '%') + '</option>').join('') + '</select>';
+      const sel = (name, vals, cur) => '<select data-k="' + name + '">' + vals.map(v => '<option value="' + v + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>';
       d.innerHTML = '<div class="l1"><span>' + esc(c.name) + ' × ' + c.quantity + '</span><span>' + fmt(lineUnit(c) * c.quantity) + ' đ</span></div>' +
-        '<div class="opts">Size ' + sel('size_code', ['S','M','L'], c.size_code) + ' Đường ' + sel('sugar_level', [0,30,50,70,100], c.sugar_level) +
-        ' Đá ' + sel('ice_level', [0,30,50,70,100], c.ice_level) + '</div><div class="opts">' + tops + '</div>' +
+        '<div class="opts">Size ' + sel('size_code', sizeList, c.size_code) + ' Đường ' + sel('sugar_level', ['0%','30%','50%','70%','100%'], normPct(c.sugar_level)) +
+        ' Đá ' + sel('ice_level', ['0%','30%','50%','70%','100%'], normPct(c.ice_level)) + '</div><div class="opts">' + tops + '</div>' +
         '<div class="opts"><button data-a="-">−</button><button data-a="+">+</button><button class="danger" data-a="x">Xóa</button></div>';
-      d.querySelectorAll('select').forEach(s => s.onchange = () => { const k = s.dataset.k; c[k] = k === 'size_code' ? s.value : Number(s.value); S.dirty = true; renderCart(); });
+      d.querySelectorAll('select').forEach(s => s.onchange = () => { const k = s.dataset.k; c[k] = s.value; S.dirty = true; renderCart(); });
       d.querySelectorAll('input[data-t]').forEach(i => i.onchange = () => { const id = Number(i.dataset.t); c.toppings = i.checked ? [...c.toppings, id] : c.toppings.filter(x => x !== id); S.dirty = true; renderCart(); });
       d.querySelectorAll('button[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if (a === '+') c.quantity++; else if (a === '-') c.quantity = Math.max(1, c.quantity - 1); else S.cart.splice(idx, 1); S.dirty = true; renderCart(); });
       box.appendChild(d);
@@ -228,6 +246,19 @@
     const c = r.ok ? (Array.isArray(r.body) ? r.body[0] : r.body) : null;
     if (c && c.customer_id) { S.customer = c; $('custInfo').textContent = c.full_name + ' (' + c.customer_code + ') — ' + (c.loyalty_points ?? 0) + ' điểm'; }
     else { S.customer = {customer_id:1, customer_code:'C00', full_name:'Khách vãng lai'}; $('custInfo').textContent = 'Không tìm thấy — dùng khách vãng lai (C00)'; }
+    S.dirty = true;
+  };
+  $('btnNewCust').onclick = async () => {
+    const phone = ($('phone').value.trim() || prompt('Nhập SĐT khách hàng mới:') || '').trim();
+    if (!phone) return;
+    const full_name = (prompt('Nhập họ tên khách hàng mới:') || '').trim();
+    if (!full_name) return;
+    const r = await api('/api/customers', {method:'POST', body:JSON.stringify({full_name, phone})});
+    if (!r.ok) return say(errText(r.body));
+    S.customer = r.body;
+    $('phone').value = r.body.phone;
+    $('custInfo').textContent = r.body.full_name + ' (' + r.body.customer_code + ') — 0 điểm';
+    say('Đã đăng ký thành viên ' + r.body.customer_code, false);
     S.dirty = true;
   };
   // ---------- feed READY (CashierReadyObserver) ----------

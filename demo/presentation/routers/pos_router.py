@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -48,8 +48,8 @@ class ItemIn(BaseModel):
     product_id: int
     size_code: str = "S"
     quantity: int = Field(1, gt=0)
-    sugar_level: Optional[int] = None
-    ice_level: Optional[int] = None
+    sugar_level: Union[int, str, None] = "100%"
+    ice_level: Union[int, str, None] = "100%"
     note: Optional[str] = None
     toppings: List[Any] = []
 
