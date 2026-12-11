@@ -41,7 +41,7 @@
         <mxCell id="SUB" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="330" y="230" width="840" height="510" as="geometry" />
         </mxCell>
-        <mxCell id="SUB_h" value="&amp;lt;&amp;lt;subsystem&amp;gt;&amp;gt; NotificationSubsystem (Phân hệ M2 — Chủ quản: Chi)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="SUB_h" value="&amp;lt;&amp;lt;subsystem&amp;gt;&amp;gt; NotificationSubsystem (Phân hệ M2)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="330" y="230" width="840" height="30" as="geometry" />
         </mxCell>
         <mxCell id="PX" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
@@ -225,9 +225,6 @@
         </mxCell>
         <mxCell id="fl2" value="cảnh báo tồn thấp" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="1036.5" y="757" width="97" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="NOTE" value="&lt;span style=&quot;font-size:11px;font-weight:bold;&quot;&gt;Nguyên tắc (Lesson11 Slide 8):&lt;/span&gt;&lt;br&gt;• INotificationService chỉ NHẬN message, không tự phát ra ngoài; mọi tương tác đi qua &amp;lt;&amp;lt;subsystem proxy&amp;gt;&amp;gt;.&lt;br&gt;• Observer được attach 1 lần lúc khởi động; thêm Observer mới = 1 lớp + attach() (NFR-06).&lt;br&gt;• Chỉ phát sự kiện SAU khi COMMIT thành công của UC-06 (không phát khi ROLLBACK).&lt;br&gt;• 0 phụ thuộc vòng: Notification không gọi ngược Payment / Inventory / AI." style="shape=note;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=8;" vertex="1" parent="1">
-          <mxGeometry x="30" y="440" width="270" height="270" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Claude" version="24.7.17" compressed="false">
   <diagram id="sd01_pos_create_order_kds" name="sd01_pos_create_order_kds">
-    <mxGraphModel dx="1200" dy="1660" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1660" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="1580" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1580" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="FRAME" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=0;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="1640" as="geometry" />
+          <mxGeometry x="10" y="10" width="1180" height="1550" as="geometry" />
         </mxCell>
         <mxCell id="FRAME_TAB" value="sd&amp;nbsp; SD#1: Lập đơn POS, kiểm tra tồn &amp;amp; đẩy phiếu sang KDS (UC-01, UC-02, UC-04)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="10" y="10" width="760" height="30" as="geometry" />
@@ -449,9 +449,6 @@
         </mxCell>
         <mxCell id="LOOP_g" value="[mỗi 3–5 giây — HTTP Polling]" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="526" y="992" width="172" height="18" as="geometry" />
-        </mxCell>
-        <mxCell id="NOTE" value="&lt;span style=&quot;font-size:11px;font-weight:bold;&quot;&gt;Ghi chú chuẩn UML (Lesson11 Slide 8): INotificationService / IInventoryService chỉ nhận message, không tự phát message ra ngoài — mọi tương tác&lt;/span&gt;&lt;br&gt;đi qua &amp;lt;&amp;lt;subsystem proxy&amp;gt;&amp;gt; (NotificationSubsystemProxy, InventorySubsystemProxy). Phiếu chỉ được phát SAU khi UC-06 COMMIT thành công (không phát khi ROLLBACK).&lt;br&gt;Bước READY → SERVED lặp lại luồng 4.1 – 4.1.1 với status SERVED; xem statechart_order." style="shape=note;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
-          <mxGeometry x="30" y="1560" width="1140" height="80" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
