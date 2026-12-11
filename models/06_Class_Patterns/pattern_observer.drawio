@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Claude" version="24.7.17" compressed="false">
   <diagram id="pattern_observer" name="pattern_observer">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="710" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="710" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="FRAME" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=0;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="780" as="geometry" />
+          <mxGeometry x="10" y="10" width="1180" height="680" as="geometry" />
         </mxCell>
         <mxCell id="FRAME_TAB" value="class&amp;nbsp; Pattern Observer — OrderEventSubject thông báo tới KDS / Thu ngân / Quản lý" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="10" y="10" width="700" height="30" as="geometry" />
@@ -152,7 +152,7 @@
         <mxCell id="e5l" value="event_type" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="1034" y="252" width="62" height="16" as="geometry" />
         </mxCell>
-        <mxCell id="r1" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.1765;entryY=1.125;entryDx=0;entryDy=0;" edge="1" parent="1" source="OB1" target="IOBS">
+        <mxCell id="r1" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.1765;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="OB1" target="IOBS">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="210" y="470" />
@@ -160,11 +160,11 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="r2" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.4118;entryY=1.125;entryDx=0;entryDy=0;" edge="1" parent="1" source="OB2" target="IOBS">
+        <mxCell id="r2" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.4118;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="OB2" target="IOBS">
           <mxGeometry relative="1" as="geometry">
           </mxGeometry>
         </mxCell>
-        <mxCell id="r3" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.8235;entryY=1.125;entryDx=0;entryDy=0;" edge="1" parent="1" source="OB3" target="IOBS">
+        <mxCell id="r3" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=12;startArrow=none;startFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.8235;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="OB3" target="IOBS">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="990" y="470" />
@@ -180,9 +180,6 @@
         </mxCell>
         <mxCell id="H2" value="Subscribe lúc khởi động app:&lt;br&gt;subject.attach(BaristaKDSObserver | CashierReadyObserver | ManagerStockObserver)" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=none;strokeColor=none;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="30" y="300" width="380" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="NOTE" value="&lt;span style=&quot;font-size:11px;font-weight:bold;&quot;&gt;Ánh xạ GoF Observer → Cafe POS (NFR-06: thêm Observer mới chỉ cần 1 lớp + attach(), 0 dòng sửa ở Domain/Presentation):&lt;/span&gt;&lt;br&gt;Subject = OrderEventSubject&amp;nbsp; |&amp;nbsp; Observer = IOrderObserver&amp;nbsp; |&amp;nbsp; ConcreteObserver = BaristaKDSObserver (UC-04), CashierReadyObserver (UC-02), ManagerStockObserver (UC-10)&lt;br&gt;Phát sự kiện CHỈ sau khi COMMIT thành công: notifyBaristaNewOrder → NEW_PAID_ORDER; notifyOrderReady → ORDER_READY; alertLowStock → LOW_STOCK.&lt;br&gt;Lesson11 Slide 8: INotificationService không tự phát message ra ngoài — mọi tương tác đi qua &amp;lt;&amp;lt;subsystem proxy&amp;gt;&amp;gt; NotificationSubsystemProxy." style="shape=note;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
-          <mxGeometry x="40" y="690" width="1120" height="90" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
