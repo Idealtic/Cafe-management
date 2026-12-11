@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .kds{display:grid;grid-template-columns:1fr 280px;gap:12px;font-family:Arial,sans-serif;color:#0F172A}
+  .kds h2{font-size:15px;margin:0 0 8px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .col{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:8px;min-height:520px}
+  .card{background:#fff;border:1px solid #334155;border-radius:8px;padding:8px;margin-bottom:8px}
+  .card.new{outline:3px solid #1D4ED8}
+  .card .hd{display:flex;justify-content:space-between;font-weight:700}
+  .card ul{margin:6px 0;padding-left:16px;font-size:13px}
+  .card .mod{color:#475569;font-size:12px}
+  .wait{font-size:12px;color:#475569}
+  .wait.late{color:#B91C1C;font-weight:700}
+  .kds button{font:inherit;cursor:pointer;border:1px solid #1D4ED8;background:#1D4ED8;color:#fff;border-radius:6px;padding:6px 10px;width:100%}
+  .kds button.ghost{background:#fff;color:#0F172A;border-color:#334155;width:auto}
+  .side{background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:10px}
+  .pr{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #E2E8F0;font-size:13px}
+  .pr.off span{color:#B91C1C;text-decoration:line-through}
+  .err{color:#B91C1C;font-size:13px;min-height:18px}
+  .alert{background:#DBEAFE;border:1px solid #1D4ED8;border-radius:6px;padding:6px 10px;margin-bottom:8px;display:none}
+</style>
+<div class="alert" id="newAlert"></div>
+<div class="kds">
+  <div>
+    <div class="err" id="msg"></div>
+    <div class="cols">
+      <div class="col"><h2>Chờ pha (PENDING)</h2><div id="c-PENDING"></div></div>
+      <div class="col"><h2>Đang pha (PREPARING)</h2><div id="c-PREPARING"></div></div>
+      <div class="col"><h2>Sẵn sàng (READY)</h2><div id="c-READY"></div></div>
+    </div>
+  </div>
+  <div class="side">
+    <h2>Báo tạm hết món (UC-05)</h2>
+    <div id="avail"></div>
+    <p class="wait">Món tạm hết sẽ bị khóa chọn trên POS.</p>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const NEXT = {PENDING:['PREPARING','Bắt đầu pha'], PREPARING:['READY','Pha xong — sẵn sàng'], READY:['SERVED','Đã phục vụ']};
+  const ERR = {INVALID_TRANSITION:'Đơn đã đổi trạng thái, màn hình sẽ làm mới.', SHIFT_CLOSED:'Ca đã đóng — không thể sửa đơn.', ORDER_NOT_PAID:'Đơn chưa thanh toán.'};
+  let feedId = 0, known = new Set(), first = true, menu = null;
+  async function api(url, opt) {
+    const r = await fetch(url, Object.assign({headers:{'Content-Type':'application/json'}}, opt));
+    let body = null; try { body = await r.json(); } catch(e) {}
+    return {ok:r.ok, body};
+  }
+  const mins = s => { if (!s) return 0; const t = new Date(s.replace(' ', 'T')); return Math.max(0, Math.floor((Date.now() - t.getTime()) / 60000)); };
+  function card(o, isNew) {
+    const d = document.createElement('div'); d.className = 'card' + (isNew ? ' new' : '');
+    const m = mins(o.paid_at || o.created_at);
+    d.innerHTML = '<div class="hd"><span>' + esc(o.table_code || 'Mang về') + '</span><span>' + esc(o.order_code) + '</span></div>' +
+      '<div class="wait' + (m >= 10 ? ' late' : '') + '">Chờ ' + m + ' phút</div><ul>' +
+      o.items.map(i => '<li><b>' + i.quantity + '× ' + esc(i.name) + '</b> <span class="mod">(' + esc(i.size_code) + ', đường ' + (i.sugar_level ?? '-') + '%, đá ' + (i.ice_level ?? '-') + '%)</span>' +
+        (i.toppings.length ? '<div class="mod">+ ' + i.toppings.map(t => esc(t.name)).join(', ') + '</div>' : '') + '</li>').join('') + '</ul>';
+    const [to, label] = NEXT[o.status]; const b = document.createElement('button'); b.textContent = label;
+    b.onclick = async () => { b.disabled = true; const r = await api('/api/kds/orders/' + o.order_id + '/status', {method:'PATCH', body:JSON.stringify({status:to})});
+      if (!r.ok) $('msg').textContent = ERR[r.body && r.body.error] || (r.body && r.body.error) || 'Lỗi'; else $('msg').textContent = ''; load(); };
+    d.appendChild(b); return d;
+  }
+  async function load() {
+    const r = await api('/api/kds/queue'); if (!r.ok) return;
+    ['PENDING','PREPARING','READY'].forEach(s => $('c-' + s).innerHTML = '');
+    let fresh = 0;
+    r.body.forEach(o => { const isNew = !first && !known.has(o.order_id); if (isNew) fresh++; known.add(o.order_id); $('c-' + o.status).appendChild(card(o, isNew)); });
+    first = false;
+    if (fresh) { const a = $('newAlert'); a.style.display = 'block'; a.textContent = 'Có ' + fresh + ' phiếu mới'; setTimeout(() => a.style.display = 'none', 8000); }
+  }
+  async function loadMenu() {
+    const r = await api('/api/pos/menu'); if (!r.ok) return; menu = r.body; const box = $('avail'); box.innerHTML = '';
+    menu.products.concat(menu.toppings).forEach(p => {
+      const d = document.createElement('div'); d.className = 'pr' + (p.is_available ? '' : ' off');
+      d.innerHTML = '<span>' + esc(p.name) + '</span>'; const b = document.createElement('button'); b.className = 'ghost';
+      b.textContent = p.is_available ? 'Báo hết' : 'Có lại';
+      b.onclick = async () => { await api('/api/products/' + p.product_id + '/availability', {method:'PATCH', body:JSON.stringify({is_available:!p.is_available})}); loadMenu(); };
+      d.appendChild(b); box.appendChild(d);
+    });
+  }
+  async function pollFeed() { const r = await api('/api/notifications/feed?since=' + feedId); if (r.ok) { feedId = r.body.last_id; if (r.body.events.length) load(); } }
+  load(); loadMenu(); setInterval(load, 4000); setInterval(pollFeed, 3000); setInterval(loadMenu, 15000);
+})();
+</script>
+{% endblock %}
