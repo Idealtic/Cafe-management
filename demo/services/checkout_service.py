@@ -126,6 +126,12 @@ class OrderCheckoutService:
         total_discount = min(subtotal, promo_discount + point_discount)
         taxable = max(Decimal("0"), subtotal - total_discount)
         final_amount = (taxable * (Decimal("1") + vat_rate)).quantize(Decimal("1"))
+        if final_amount <= 0:
+            raise CheckoutError(
+                "FINAL_AMOUNT_MUST_BE_POSITIVE",
+                400,
+                detail="Số tiền thanh toán sau giảm giá phải lớn hơn 0đ.",
+            )
         return promo_id, total_discount, pts, final_amount
 
     def _begin_immediate(self) -> None:
