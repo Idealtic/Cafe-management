@@ -55,8 +55,8 @@
             <mxPoint x="190" y="95" as="sourcePoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="L16" value="createOrder [is_available] / INSERT orders (UNPAID)" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="204.91" y="109" width="268" height="16" as="geometry" />
+        <mxCell id="L16" value="createOrder [món bán được, đủ BOM và tồn] / lưu nháp" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="204.91" y="109" width="310" height="16" as="geometry" />
         </mxCell>
         <mxCell id="t1" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="NEW" target="PEND">
           <mxGeometry relative="1" as="geometry">
@@ -90,7 +90,7 @@
           <mxGeometry relative="1" as="geometry">
           </mxGeometry>
         </mxCell>
-        <mxCell id="t5l" value="closeShift [shifts.status = CLOSED] /&lt;br&gt;Trigger khóa sửa/xóa đơn của ca" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="t5l" value="closeShift [hết đơn mở,&lt;br&gt;đã đối soát] / khóa đơn" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#FFFFFF;strokeColor=none;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="766.5" y="482" width="187" height="30" as="geometry" />
         </mxCell>
         <mxCell id="t6" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;startArrow=none;startFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="NEW" target="CANC">
@@ -115,7 +115,7 @@
           <mxGeometry relative="1" as="geometry">
           </mxGeometry>
         </mxCell>
-        <mxCell id="NOTE" value="&lt;span style=&quot;font-size:11px;font-weight:bold;&quot;&gt;Quy ước nhãn chuyển trạng thái:&amp;nbsp; event [guard] / action&lt;/span&gt;&lt;br&gt;• Đơn nháp chỉ ở NEW/UNPAID; khi hủy phải ghi lý do (UC-03).&lt;br&gt;• Thanh toán ACID thành công chuyển NEW → PENDING (PAID); phiếu chỉ sang KDS SAU khi COMMIT.&lt;br&gt;• Barista đi tuần tự PENDING → PREPARING → READY → SERVED (UC-04).&lt;br&gt;• Manager Void đơn đã thanh toán từ bất kỳ trạng thái con của PAID (UC-08), hoàn kho &amp;amp; điểm.&lt;br&gt;• Trigger trg_block_order_update_closed_shift chặn sửa đơn khi ca CLOSED." style="shape=note;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=8;" vertex="1" parent="1">
+        <mxCell id="NOTE" value="&lt;b&gt;Điều kiện chuyển trạng thái&lt;/b&gt;&lt;br&gt;&lt;br&gt;• NEW / UNPAID chỉ sửa khi đúng phiên bản và ca còn mở.&lt;br&gt;• Khi thanh toán, kiểm tra lại món, công thức và kho.&lt;br&gt;• PENDING → PREPARING → READY → SERVED do Barista xác nhận.&lt;br&gt;• Hết món sau khi thu tiền → quản lý Void, hoàn tiền, kho và điểm thành công trước khi lập đơn thay thế.&lt;br&gt;• Chỉ đóng ca khi mọi đơn đã kết thúc và lệch quỹ được duyệt." style="shape=note;backgroundOutline=1;size=12;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=0;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=8;" vertex="1" parent="1">
           <mxGeometry x="40" y="620" width="440" height="160" as="geometry" />
         </mxCell>
       </root>

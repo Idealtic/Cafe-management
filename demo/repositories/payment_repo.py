@@ -38,7 +38,7 @@ class PaymentRepository:
             return None
         o["items"] = self._all(
             """
-            SELECT oi.order_item_id, oi.parent_order_item_id, oi.product_id, p.name,
+            SELECT oi.order_item_id, oi.parent_order_item_id, oi.product_id, p.name, p.is_active, p.is_available,
                    oi.quantity, oi.size_code, oi.sugar_level, oi.ice_level,
                    oi.unit_price_at_order, oi.note
             FROM order_items oi
@@ -147,6 +147,9 @@ class PaymentRepository:
                 "UPDATE payments SET status = ? WHERE payment_id = ?",
                 (status, payment_id),
             )
+
+    def fail_pending_payment(self, payment_id: int) -> None:
+        self.conn.execute("UPDATE payments SET status='FAILED' WHERE payment_id=? AND status='PENDING'", (payment_id,))
 
     def claim_pending_payment(self, payment_id: int, paid_at: str) -> int:
         cur = self.conn.execute(

@@ -56,13 +56,13 @@
         <mxCell id="C_FALLBACK" value="&lt;b&gt;Offline Fallback (NFR-03):&lt;/b&gt; Timeout &amp;gt; 5s / mất mạng&lt;br&gt;→ Tiền mặt (CASH) &amp;amp; OfflineRuleEngineAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="410" y="310" width="340" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="C_DOM" value="&lt;b&gt;3. Domain / Business:&lt;/b&gt; 13 Entities, State Machine Order, RecipeCalculator, DiscountRules" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="C_DOM" value="&lt;b&gt;3. Domain&lt;/b&gt; • Kiểu dữ liệu, trạng thái KDS,&lt;br&gt;tính giá và đối soát ca" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="410" y="380" width="340" height="50" as="geometry" />
         </mxCell>
         <mxCell id="C_REPO" value="&lt;b&gt;4. Data Access (Repositories):&lt;/b&gt; 6 SQLite Repositories (shared conn) + ReadOnlyAnalyticsRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="410" y="450" width="340" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="N_DB" value="&lt;b&gt;«database»  SQLite RDBMS  (cafe_pos.db)&lt;/b&gt;&lt;br&gt;13 bảng chuẩn 3NF &amp;nbsp;|&amp;nbsp; 4 Index &amp;nbsp;|&amp;nbsp; Trigger khóa ca CLOSED&lt;br&gt;PRAGMA foreign_keys = ON &amp;nbsp;|&amp;nbsp; BEGIN IMMEDIATE (ACID)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="N_DB" value="&lt;b&gt;«database» SQLite (cafe_pos.db)&lt;/b&gt;&lt;br&gt;13 bảng nghiệp vụ + 2 bảng hỗ trợ&lt;br&gt;Chỉ mục duy nhất cho ca OPEN, trigger khóa ca CLOSED&lt;br&gt;Khóa ngoại và BEGIN IMMEDIATE" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="410" y="600" width="340" height="100" as="geometry" />
         </mxCell>
         <mxCell id="N_PAYGW" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">

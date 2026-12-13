@@ -53,7 +53,7 @@
         <mxCell id="CLS_CALC_a" value="- defaultSize: str = 'STD'" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="780" y="270" width="370" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="CLS_CALC_o" value="+ computeRequiredIngredients(items, recipes) : Dict[int, Decimal]&lt;br&gt;+ aggregateWithToppings(orderItems) : List[OrderItemDTO]&lt;br&gt;+ resolveSizeCode(product, size) : str" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="CLS_CALC_o" value="+ computeRequiredIngredients(items, recipes) : Dict[int, Decimal]&lt;br&gt;+ aggregateWithToppings(items) : List[Tuple[int, str, int]]&lt;br&gt;{Đúng cỡ bán, topping STD. Thiếu BOM → MISSING_BOM}" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="780" y="300" width="370" height="60" as="geometry" />
         </mxCell>
         <mxCell id="CLS_DTO" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">

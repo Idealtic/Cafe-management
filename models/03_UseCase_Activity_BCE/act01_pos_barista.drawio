@@ -41,7 +41,7 @@
         <mxCell id="a4" value="Xác nhận đơn, gửi yêu cầu lưu đơn" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="690" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="a5" value="Lưu đơn nháp (NEW, UNPAID) &amp; gọi checkAvailability()" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="a5" value="Kiểm tra trạng thái món, BOM&lt;br&gt;và lượng tồn theo từng cỡ" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="550" y="690" width="200" height="60" as="geometry" />
         </mxCell>
         <mxCell id="d2" value="Đủ nguyên liệu?" style="html=1;whiteSpace=wrap;fontFamily=Arial;rhombus;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;spacing=0;" vertex="1" parent="1">
@@ -50,7 +50,7 @@
         <mxCell id="a6" value="Thông báo thiếu món, sửa đơn" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="310" y="800" width="160" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="a7" value="Hiển thị tạm tính, chờ xác nhận thanh toán" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="a7" value="Lưu đơn NEW / UNPAID&lt;br&gt;Hiển thị tạm tính" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="550" y="910" width="200" height="60" as="geometry" />
         </mxCell>
         <mxCell id="m2" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;rhombus;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
@@ -71,7 +71,7 @@
         <mxCell id="a10" value="Thanh toán đơn (Tiền mặt / VietQR)" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="1190" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="a11" value="BEGIN IMMEDIATE: trừ kho theo BOM &amp; ghi Payment" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="a11" value="Kiểm tra lại món và BOM&lt;br&gt;Chốt tiền và trừ kho (UC-06)" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="550" y="1190" width="200" height="60" as="geometry" />
         </mxCell>
         <mxCell id="d4" value="Thành công?" style="html=1;whiteSpace=wrap;fontFamily=Arial;rhombus;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;spacing=0;" vertex="1" parent="1">
@@ -95,13 +95,13 @@
         <mxCell id="d5" value="Đủ nguyên liệu?" style="html=1;whiteSpace=wrap;fontFamily=Arial;rhombus;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;spacing=0;" vertex="1" parent="1">
           <mxGeometry x="890" y="1760" width="180" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="a16" value="Hoàn tất pha chế, status = READY" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="a16" value="Chuyển READY, giao món&lt;br&gt;và xác nhận SERVED" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="880" y="1880" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="a17" value="notifyOrderReady() báo Cashier (Observer)" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="a17" value="Thông báo khi READY&lt;br&gt;cho thu ngân (Observer)" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="550" y="1880" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="a18" value="Giao đồ uống, cập nhật status = SERVED" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="a18" value="Đối chiếu phiếu và xác nhận&lt;br&gt;khách nhận đủ món" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="1880" width="200" height="60" as="geometry" />
         </mxCell>
         <mxCell id="j1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;rounded=0;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
@@ -113,7 +113,7 @@
         <mxCell id="a21" value="Đặt món is_available = false, đồng bộ về POS" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="550" y="1980" width="200" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="a22" value="Đổi món hoặc nhờ Manager Void (UC-08)" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;" vertex="1" parent="1">
+        <mxCell id="a22" value="Yêu cầu quản lý Void&lt;br&gt;Hoàn tiền, kho và điểm&lt;br&gt;Lập đơn khác nếu cần" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=25;fontSize=12;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="310" y="1980" width="160" height="60" as="geometry" />
         </mxCell>
         <mxCell id="fin_ok" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;shape=endState;fillColor=#0F172A;strokeColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
@@ -268,7 +268,7 @@
         <mxCell id="e38" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;endArrow=open;endFill=0;endSize=8;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#7F1D1D;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a22" target="fin_e">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="note" value="Ghi chú: (1) Precondition: người dùng đã Đăng nhập đúng vai trò (RBAC). (2) “Thanh toán đơn” là Activity con của UC-06. (3) Nhánh đỏ = luồng ngoại lệ (thiếu nguyên liệu khi kiểm tra, thanh toán thất bại/ROLLBACK, Barista báo tạm hết món)." style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;align=left;spacingLeft=8;spacingRight=8;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;" vertex="1" parent="1">
+        <mxCell id="note" value="&lt;b&gt;UC-05 và UC-08&lt;/b&gt; · Món tạm hết bị chặn trước khi chốt đơn. Nếu đã thu tiền, quản lý xử lý Void theo UC-08.&lt;br&gt;Chỉ sau khi hoàn thành công, đơn cũ chuyển VOIDED / REFUNDED. Lập đơn thay thế bằng một lượt bán mới." style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=11;align=left;spacingLeft=8;spacingRight=8;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="20" y="2200" width="1140" height="60" as="geometry" />
         </mxCell>
       </root>

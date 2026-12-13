@@ -202,7 +202,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e24" value="Cập nhật PAID / PENDING" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.94;exitY=0.25;exitDx=0;exitDy=0;entryX=0.45;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P15" target="D2">
+        <mxCell id="e24" value="Đọc nháp / ghi&lt;br&gt;PAID, PENDING" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.94;exitY=0.25;exitDx=0;exitDy=0;entryX=0.45;entryY=1.0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="P15" target="D2">
           <mxGeometry relative="1" as="geometry" x="0.72">
             <mxPoint as="offset" x="15" y="12" />
             <Array as="points">
@@ -222,12 +222,12 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e26" value="Điều kiện voucher" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.99;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="D3a" target="P14">
+        <mxCell id="e26" value="Điều kiện mã&lt;br&gt;và lượt dùng" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.99;entryY=0.5;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="D3a" target="P14">
           <mxGeometry relative="1" as="geometry" x="0.0">
             <mxPoint as="offset" x="0" y="-10" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e27" value="Ghi payment SUCCESS" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.99;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P15" target="D3b">
+        <mxCell id="e27" value="Ghi giao dịch&lt;br&gt;QR / tiền mặt" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.99;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P15" target="D3b">
           <mxGeometry relative="1" as="geometry" x="0.0">
             <mxPoint as="offset" x="0" y="-10" />
           </mxGeometry>
@@ -356,6 +356,17 @@
             <Array as="points">
               <mxPoint x="900" y="970" />
               <mxPoint x="900" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="balance" value="Số dư điểm thành viên" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=0;exitY=0.15;entryX=0.88;entryY=0.84;" edge="1" parent="1" source="IA_4" target="P14">
+          <mxGeometry relative="1" as="geometry" x="0.15">
+            <mxPoint as="offset" x="10" y="-10" />
+            <Array as="points">
+              <mxPoint x="974" y="877" />
+              <mxPoint x="974" y="603" />
+              <mxPoint x="540" y="603" />
+              <mxPoint x="540" y="556" />
             </Array>
           </mxGeometry>
         </mxCell>

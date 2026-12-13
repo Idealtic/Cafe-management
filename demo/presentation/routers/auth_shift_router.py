@@ -35,8 +35,14 @@ class OpenShiftIn(BaseModel):
 
 
 class CloseShiftIn(BaseModel):
+    shift_id: int = Field(..., ge=1)
     actual_cash: float = Field(..., ge=0)
     note: Optional[str] = None
+
+
+class ApproveCloseIn(BaseModel):
+    shift_id: int = Field(..., ge=1)
+    count_id: str = Field(..., min_length=1)
 
 
 def _err(e: DomainError) -> JSONResponse:
@@ -99,6 +105,18 @@ def api_close_shift(
     user=Depends(require_role("CASHIER", "MANAGER")),
 ):
     try:
-        return svc.close_shift(int(user["employee_id"]), body.actual_cash, body.note)
+        return svc.close_shift(int(user["employee_id"]), body.shift_id, body.actual_cash, body.note)
+    except DomainError as exc:
+        return _err(exc)
+
+
+@router.post("/api/shifts/close/approve")
+def api_approve_close(
+    body: ApproveCloseIn,
+    svc: AuthShiftService = Depends(get_auth_shift_service),
+    user=Depends(require_role("MANAGER")),
+):
+    try:
+        return svc.close_shift(int(user["employee_id"]), body.shift_id, approval_id=body.count_id)
     except DomainError as exc:
         return _err(exc)

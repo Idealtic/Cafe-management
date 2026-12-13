@@ -33,6 +33,7 @@ class ItemIn(BaseModel):
 
 
 class OrderIn(BaseModel):
+    request_id: Optional[str] = Field(None, min_length=1, max_length=100)
     order_type: OrderType = OrderType.DINE_IN
     table_id: Optional[int] = None
     customer_id: int = 1  # C00 — khách vãng lai
@@ -40,6 +41,7 @@ class OrderIn(BaseModel):
 
 
 class ItemsIn(BaseModel):
+    version: int = Field(..., ge=1)
     items: List[ItemIn]
     customer_id: Optional[int] = None
 
@@ -113,6 +115,7 @@ def api_create_order(
             order_type=body.order_type.value,
             table_id=body.table_id,
             items=_norm_items(body.items),
+            request_id=body.request_id,
         )
         return JSONResponse(res, status_code=201)
     except DomainError as exc:
@@ -130,6 +133,7 @@ def api_update_items(
         return svc.update_order_items(
             order_id=order_id,
             items=_norm_items(body.items),
+            version=body.version,
             customer_id=body.customer_id,
         )
     except DomainError as exc:

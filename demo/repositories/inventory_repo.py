@@ -103,10 +103,11 @@ class InventoryRepository(IInventoryRepository):
     def get_order_items_raw(self, order_id: int) -> List[Dict[str, Any]]:
         return self._all(
             """
-            SELECT order_item_id, parent_order_item_id, product_id, quantity, size_code
-            FROM order_items
-            WHERE order_id = ?
-            ORDER BY order_item_id
+            SELECT oi.order_item_id, oi.parent_order_item_id, oi.product_id, oi.quantity, oi.size_code,
+                   p.is_active, p.is_available
+            FROM order_items oi JOIN products p ON p.product_id=oi.product_id
+            WHERE oi.order_id = ?
+            ORDER BY oi.order_item_id
             """,
             (order_id,),
         )

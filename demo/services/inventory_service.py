@@ -13,6 +13,7 @@ from typing import Dict, List, Optional, Tuple
 
 from demo.domain.models import (
     AvailabilityResult,
+    DomainError,
     InsufficientStockError,
     InventoryTransaction,
     LowStockAlertDTO,
@@ -26,14 +27,6 @@ class RecipeCalculator:
     """Tính tổng định lượng nguyên liệu (BOM) cho đơn gồm món chính (theo size) và topping (STD)."""
 
     defaultSize: str = "STD"
-
-    def resolveSizeCode(self, product_id: int, requested_size: str, available_sizes: set[str]) -> str:
-        size = (requested_size or self.defaultSize).upper()
-        if size in available_sizes:
-            return size
-        if self.defaultSize in available_sizes:
-            return self.defaultSize
-        return size
 
     def aggregateWithToppings(self, items: List[OrderItemDTO]) -> List[Tuple[int, str, int]]:
         """Trải phẳng món chính và từng topping gắn kèm thành bộ (product_id, size_code, quantity)."""
@@ -52,17 +45,18 @@ class RecipeCalculator:
     ) -> Dict[int, Decimal]:
         """Gom tổng lượng cần trừ theo từng ingredient_id (Decimal chính xác)."""
         by_prod_size: Dict[Tuple[int, str], List[Dict]] = {}
-        sizes_by_prod: Dict[int, set[str]] = {}
         for r in recipes:
             pid = int(r["product_id"])
             sz = str(r["size_code"]).upper()
             by_prod_size.setdefault((pid, sz), []).append(r)
-            sizes_by_prod.setdefault(pid, set()).add(sz)
 
         totals: Dict[int, Decimal] = {}
         for pid, req_size, qty in expanded_items:
-            resolved_size = self.resolveSizeCode(pid, req_size, sizes_by_prod.get(pid, set()))
-            for rec in by_prod_size.get((pid, resolved_size), []):
+            matching = by_prod_size.get((pid, req_size))
+            if not matching:
+                raise DomainError("MISSING_BOM", 409, product_id=pid, size_code=req_size,
+                                  detail="Món hoặc topping chưa có công thức cho kích cỡ đã chọn.")
+            for rec in matching:
                 ing_id = int(rec["ingredient_id"])
                 req = Decimal(str(rec["quantity_required"])) * Decimal(str(qty))
                 totals[ing_id] = totals.get(ing_id, Decimal("0")) + req
@@ -108,7 +102,11 @@ class InventorySubsystemProxy(IInventoryService):
         """Trừ kho BOM nguyên tử (gọi trong transaction BEGIN IMMEDIATE dùng chung Connection)."""
         raw_items = self.repo.get_order_items_raw(orderId)
         if not raw_items:
-            return []
+            raise DomainError("EMPTY_ORDER", 422)
+        for item in raw_items:
+            if not item["is_active"] or not item["is_available"]:
+                raise DomainError("PRODUCT_UNAVAILABLE", 409, product_id=item["product_id"],
+                                  detail="Món hoặc topping hiện không bán được. Hãy sửa đơn trước khi thu tiền.")
         expanded = [(int(r["product_id"]), str(r["size_code"]).upper(), int(r["quantity"])) for r in raw_items]
         recipes = self.repo.find_recipes([pid for pid, _, _ in expanded])
         required = self.calculator.computeRequiredIngredients(expanded, recipes)

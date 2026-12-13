@@ -7,46 +7,59 @@ PRAGMA foreign_keys = ON;
 -- ============================================================================
 BEGIN IMMEDIATE;
 
--- 1. Trừ kho nguyên tử theo BOM (chỉ thành công khi stock_qty >= lượng cần)
-UPDATE ingredients
-SET stock_qty = stock_qty - 260, updated_at = datetime('now', 'localtime')
-WHERE ingredient_id = 4 AND stock_qty >= 260; -- Cốt trà (160 + 100)
+CREATE TEMP VIEW checkout_bom AS
+SELECT r.ingredient_id, SUM(r.quantity_required * oi.quantity) AS needed
+FROM order_items oi JOIN recipe_items r
+  ON r.product_id = oi.product_id AND r.size_code = oi.size_code
+WHERE oi.order_id = 2 GROUP BY r.ingredient_id;
 
-UPDATE ingredients
-SET stock_qty = stock_qty - 60, updated_at = datetime('now', 'localtime')
-WHERE ingredient_id = 5 AND stock_qty >= 60;  -- Đào ngâm (size M = 60g)
+-- Một lệnh INSERT kích hoạt toàn bộ nghiệp vụ. Nếu lệnh thất bại và trình
+-- chạy tiếp tục, các câu lệnh sau đó chỉ dọn đối tượng tạm và đọc kết quả.
+CREATE TEMP TABLE checkout_request (order_id INTEGER CHECK (order_id = 2));
+CREATE TEMP TRIGGER checkout_sample BEFORE INSERT ON checkout_request
+BEGIN
+    SELECT RAISE(ROLLBACK, 'Đơn mẫu không hợp lệ')
+    WHERE NOT EXISTS (
+        SELECT 1 FROM orders o JOIN shifts s USING (shift_id)
+        WHERE o.order_id = NEW.order_id AND o.order_code = 'ORD-20261210-001'
+          AND o.status = 'NEW' AND o.payment_status = 'UNPAID' AND s.status = 'OPEN'
+          AND o.customer_id = 3 AND o.final_amount = 92880
+    );
+    SELECT RAISE(ROLLBACK, 'Đơn mẫu thiếu công thức hoặc có món ngừng bán')
+    WHERE NOT EXISTS (SELECT 1 FROM order_items WHERE order_id = NEW.order_id)
+       OR EXISTS (
+           SELECT 1 FROM order_items oi JOIN products p USING (product_id)
+           WHERE oi.order_id = NEW.order_id
+             AND (NOT p.is_active OR NOT p.is_available OR NOT EXISTS (
+                 SELECT 1 FROM recipe_items r
+                 WHERE r.product_id = oi.product_id AND r.size_code = oi.size_code
+             ))
+       );
 
-UPDATE ingredients
-SET stock_qty = stock_qty - 80, updated_at = datetime('now', 'localtime')
-WHERE ingredient_id = 3 AND stock_qty >= 80;  -- Sữa tươi
+    UPDATE ingredients
+    SET stock_qty = stock_qty - (SELECT needed FROM checkout_bom b WHERE b.ingredient_id = ingredients.ingredient_id),
+        updated_at = datetime('now', 'localtime')
+    WHERE EXISTS (SELECT 1 FROM checkout_bom b
+                  WHERE b.ingredient_id = ingredients.ingredient_id AND ingredients.stock_qty >= b.needed);
+    SELECT RAISE(ROLLBACK, 'Không đủ kho')
+    WHERE changes() <> (SELECT COUNT(*) FROM checkout_bom);
 
-UPDATE ingredients
-SET stock_qty = stock_qty - 75, updated_at = datetime('now', 'localtime')
-WHERE ingredient_id = 6 AND stock_qty >= 75;  -- Trân châu đen (35 + 40 = 75g; 180 - 75 = 105g)
+    INSERT INTO inventory_transactions (ingredient_id, order_id, employee_id, tx_type, qty_change, note)
+    SELECT ingredient_id, NEW.order_id, 2, 'DEDUCT', -needed, 'Xuất kho theo BOM đơn ORD-20261210-001'
+    FROM checkout_bom;
+    UPDATE payments SET status = 'FAILED' WHERE order_id = NEW.order_id AND status = 'PENDING';
+    INSERT INTO payments (order_id, method, amount, status, paid_at)
+    VALUES (NEW.order_id, 'CASH', 92880, 'SUCCESS', datetime('now', 'localtime'));
+    UPDATE orders SET payment_status = 'PAID', status = 'PENDING', points_earned = 9,
+        updated_at = datetime('now', 'localtime') WHERE order_id = NEW.order_id AND payment_status = 'UNPAID';
+    SELECT RAISE(ROLLBACK, 'Không chốt được đơn mẫu') WHERE changes() <> 1;
+    UPDATE customers SET loyalty_points = loyalty_points + 9 WHERE customer_id = 3;
+    SELECT RAISE(ROLLBACK, 'Không cộng được điểm cho khách hàng') WHERE changes() <> 1;
+END;
 
--- 2. Ghi nhật ký xuất kho (DEDUCT)
-INSERT INTO inventory_transactions (ingredient_id, order_id, employee_id, tx_type, qty_change, note) VALUES
-(4, 2, 2, 'DEDUCT', -260, 'Xuất kho theo BOM đơn ORD-20261210-001'),
-(5, 2, 2, 'DEDUCT', -60,  'Xuất kho theo BOM đơn ORD-20261210-001'),
-(3, 2, 2, 'DEDUCT', -80,  'Xuất kho theo BOM đơn ORD-20261210-001'),
-(6, 2, 2, 'DEDUCT', -75,  'Xuất kho theo BOM đơn ORD-20261210-001');
-
--- 3. Ghi nhận giao dịch thanh toán & chuyển trạng thái đơn sang PAID / PENDING (đẩy sang KDS)
-INSERT INTO payments (order_id, method, amount, status, paid_at)
-VALUES (2, 'CASH', 92880, 'SUCCESS', datetime('now', 'localtime'));
-
-UPDATE orders
-SET payment_status = 'PAID',
-    status         = 'PENDING',
-    points_earned  = 9,
-    updated_at     = datetime('now', 'localtime')
-WHERE order_id = 2 AND payment_status = 'UNPAID';
-
--- 4. Cộng điểm khách hàng thành viên (customer_id = 3 != C00)
-UPDATE customers
-SET loyalty_points = loyalty_points + 9
-WHERE customer_id = 3;
-
+INSERT INTO checkout_request VALUES (2);
+DROP TABLE IF EXISTS temp.checkout_request;
+DROP VIEW IF EXISTS temp.checkout_bom;
 COMMIT;
 
 -- Kiểm tra kết quả sau COMMIT:

@@ -78,6 +78,18 @@ class ShiftRepository:
             "paid_orders": int(row["paid_orders"]) if row else 0,
         }
 
+    def get_close_count(self, shift_id: int) -> Optional[Dict[str, Any]]:
+        return self._one("SELECT * FROM shift_close_counts WHERE shift_id=?", (shift_id,))
+
+    def save_close_count(self, shift_id: int, count_id: str, counted_by: int,
+                         actual_cash: float, expected_cash: float, note: str) -> None:
+        self.conn.execute("""
+            INSERT INTO shift_close_counts VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(shift_id) DO UPDATE SET count_id=excluded.count_id,
+                counted_by=excluded.counted_by, actual_cash=excluded.actual_cash,
+                expected_cash=excluded.expected_cash, note=excluded.note
+        """, (shift_id, count_id, counted_by, actual_cash, expected_cash, note))
+
     def count_open_orders_in_shift(self, shift_id: int) -> int:
         row = self._one(
             """

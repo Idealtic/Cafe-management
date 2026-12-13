@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 from typing import Any, Dict, List, Optional
 
@@ -49,7 +50,12 @@ class PosKdsService:
     def _begin_immediate(self) -> None:
         if self.conn.in_transaction:
             self.conn.commit()
-        self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            self.conn.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError as exc:
+            if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise DomainError("DATABASE_BUSY", 503) from exc
+            raise
 
     def _safe_rollback(self) -> None:
         if self.conn.in_transaction:
@@ -133,6 +139,7 @@ class PosKdsService:
     def _summary(self, o: Dict[str, Any], availability: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "order_id": o["order_id"],
+            "version": o["version"],
             "order_code": o["order_code"],
             "status": o["status"],
             "payment_status": o["payment_status"],
@@ -165,7 +172,8 @@ class PosKdsService:
             by_prod.setdefault(int(r["product_id"]), []).append(r["size_code"])
         for p in prods:
             sz = sorted(by_prod.get(int(p["product_id"]), []), key=lambda x: size_order.get(x, 9))
-            p["sizes"] = sz if sz else (["STD"] if p["is_topping"] else ["S", "M", "L"])
+            p["sizes"] = sz
+            p["is_available"] = p["is_available"] and ("STD" in sz if p["is_topping"] else bool(sz))
         return {
             "categories": cats,
             "products": [p for p in prods if not p["is_topping"]],
@@ -187,14 +195,22 @@ class PosKdsService:
         order_type: str,
         table_id: Optional[int],
         items: List[Dict[str, Any]],
+        request_id: Optional[str] = None,
     ) -> Dict[str, Any]:
-        lines = self._price_items(items)
-        av = self._check_availability(lines)
-        if not av["is_available"]:
-            raise DomainError("INSUFFICIENT_STOCK", 409, availability=av)
-
+        request_body = json.dumps([customer_id, order_type, table_id, items], sort_keys=True)
         self._begin_immediate()
         try:
+            if request_id:
+                saved = self.repo.get_order_request(employee_id, request_id)
+                if saved:
+                    if saved["request_body"] != request_body:
+                        raise DomainError("ORDER_REQUEST_CONFLICT", 409)
+                    self.conn.commit()
+                    return json.loads(saved["response_body"])
+            lines = self._price_items(items)
+            av = self._check_availability(lines)
+            if not av["is_available"]:
+                raise DomainError("INSUFFICIENT_STOCK", 409, availability=av)
             shift_id = self.repo.open_shift_id()
             if shift_id is None:
                 raise DomainError("NO_OPEN_SHIFT", 409, detail="Chưa có ca làm việc nào đang mở.")
@@ -220,9 +236,11 @@ class PosKdsService:
             final_amount = calculate_order_final_amount(subtotal, 0.0, VAT_RATE)
             self.repo.update_order_totals(order_id, subtotal, VAT_RATE, final_amount, reset_promo=False)
             self.repo.set_table_status(resolved_table_id, "OCCUPIED")
+            result = self._summary(self.repo.get_order(order_id), av)
+            if request_id:
+                self.repo.insert_order_request(employee_id, request_id, request_body, json.dumps(result))
             self.conn.commit()
-            o = self.repo.get_order(order_id)
-            return self._summary(o, av)
+            return result
         except DomainError:
             self._safe_rollback()
             raise
@@ -240,13 +258,9 @@ class PosKdsService:
         self,
         order_id: int,
         items: List[Dict[str, Any]],
+        version: int,
         customer_id: Optional[int] = None,
     ) -> Dict[str, Any]:
-        lines = self._price_items(items)
-        av = self._check_availability(lines)
-        if not av["is_available"]:
-            raise DomainError("INSUFFICIENT_STOCK", 409, availability=av)
-
         self._begin_immediate()
         try:
             o = self.repo.get_order(order_id)
@@ -257,6 +271,14 @@ class PosKdsService:
             if o.get("shift_status") != "OPEN":
                 raise DomainError("SHIFT_CLOSED", 409, detail="Không thể sửa đơn thuộc ca đã CLOSED.")
 
+            if o["version"] != version:
+                raise DomainError("ORDER_VERSION_CONFLICT", 409, detail="Đơn đã được thay đổi. Tải lại đơn trước khi lưu.")
+
+            lines = self._price_items(items)
+            av = self._check_availability(lines)
+            if not av["is_available"]:
+                raise DomainError("INSUFFICIENT_STOCK", 409, availability=av)
+
             # Hủy các mã QR PENDING cũ và xóa preview khuyến mãi/điểm vì giỏ hàng đã thay đổi
             self.repo.invalidate_pending_payments(order_id)
             self.repo.delete_order_items(order_id)
@@ -266,9 +288,9 @@ class PosKdsService:
             self.repo.update_order_totals(order_id, subtotal, VAT_RATE, final_amount, reset_promo=True)
             if customer_id is not None:
                 self.repo.update_order_customer(order_id, customer_id)
+            result = self._summary(self.repo.get_order(order_id), av)
             self.conn.commit()
-            updated = self.repo.get_order(order_id)
-            return self._summary(updated, av)
+            return result
         except DomainError:
             self._safe_rollback()
             raise

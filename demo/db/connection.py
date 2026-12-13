@@ -39,12 +39,36 @@ def get_connection(db_path: Optional[str | Path] = None) -> sqlite3.Connection:
 def get_readonly_connection(db_path: Optional[str | Path] = None) -> sqlite3.Connection:
     """Kết nối CHỈ ĐỌC (Read-only, NFR-02) dành riêng cho ReadOnlyAnalyticsRepository."""
     path = get_db_path(db_path).resolve()
-    uri = f"file:{path.as_posix()}?mode=ro"
+    uri = f"{path.as_uri()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True, check_same_thread=False, timeout=5.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA query_only = ON;")
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
+
+
+def _upgrade_existing_db(conn: sqlite3.Connection) -> None:
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(orders)")}
+        if "version" not in columns:
+            conn.execute("ALTER TABLE orders ADD COLUMN version INTEGER NOT NULL DEFAULT 1")
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_shifts_single_open ON shifts(status) WHERE status = 'OPEN'")
+        conn.execute("""CREATE TABLE IF NOT EXISTS order_requests (
+            employee_id INTEGER NOT NULL REFERENCES employees(employee_id),
+            request_id TEXT NOT NULL,
+            request_body TEXT NOT NULL,
+            response_body TEXT NOT NULL,
+            PRIMARY KEY (employee_id, request_id)
+        )""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS shift_close_counts (
+            shift_id INTEGER PRIMARY KEY REFERENCES shifts(shift_id),
+            count_id TEXT NOT NULL,
+            counted_by INTEGER NOT NULL REFERENCES employees(employee_id),
+            actual_cash REAL NOT NULL CHECK (actual_cash >= 0),
+            expected_cash REAL NOT NULL,
+            note TEXT NOT NULL
+        )""")
 
 
 def init_db(db_path: Optional[str | Path] = None, seed: bool = True, force_reset: bool = False) -> Path:
@@ -62,6 +86,8 @@ def init_db(db_path: Optional[str | Path] = None, seed: bool = True, force_reset
                 "SELECT name FROM sqlite_master WHERE type='table' AND name='employees'"
             ).fetchone()
             needs_init = row is None
+            if not needs_init:
+                _upgrade_existing_db(conn)
         finally:
             conn.close()
 

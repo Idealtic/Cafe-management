@@ -70,7 +70,11 @@
         <input id="actualCash" type="number" min="0" step="1000" class="input-std" placeholder="Tiền mặt thực tế kiểm đếm (đ)" />
         <div id="varPreview" style="font-size:13px;color:#475569"></div>
         <input id="closeNote" class="input-std" placeholder="Ghi chú / giải trình (bắt buộc nếu lệch quỹ)" />
-        <button class="btn btn-danger-solid" id="btnCloseShift" type="button">Đóng ca &amp; Khóa đơn ca này (Trigger)</button>
+        <button class="btn btn-danger-solid" id="btnCloseShift" type="button">Gửi đối soát ca</button>
+        <p id="pendingCount" hidden></p>
+        {% if user.role == 'MANAGER' %}
+        <button class="btn btn-primary" id="btnApproveClose" type="button" hidden>Duyệt biên bản và đóng ca</button>
+        {% endif %}
       </div>
     </div>
     <div id="shiftMsg"></div>
@@ -111,7 +115,12 @@
       if ($('openBox')) $('openBox').style.display = 'none';
       if ($('closeBox')) {
         $('closeBox').style.display = 'block';
-        $('actualCash').value = Math.round(curShift.expected_cash);
+        $('actualCash').value = '';
+        $('closeNote').value = '';
+        const count = curShift.close_count;
+        $('pendingCount').hidden = !count;
+        if (count) $('pendingCount').textContent = `Chờ duyệt · Thực đếm ${fmt(count.actual_cash)} · Lý thuyết ${fmt(count.expected_cash)} · Người kiểm đếm #${count.counted_by} · ${count.note}`;
+        if ($('btnApproveClose')) $('btnApproveClose').hidden = !count;
         updateVarPreview();
       }
     } else {
@@ -134,7 +143,9 @@
 
   function updateVarPreview() {
     if (!curShift || !$('varPreview')) return;
-    const act = Number($('actualCash').value || 0);
+    const value = $('actualCash').value;
+    if (value === '') { $('varPreview').textContent = ''; return; }
+    const act = Number(value);
     const v = Math.round(act - curShift.expected_cash);
     $('varPreview').innerHTML = `Chênh lệch dự kiến: <b style="color:${v === 0 ? '#15803D' : '#B91C1C'}">${v >= 0 ? '+' : ''}${v.toLocaleString('vi-VN')}đ</b>`;
   }
@@ -154,18 +165,30 @@
   }
 
   if ($('btnCloseShift')) {
-    $('btnCloseShift').onclick = async () => {
-      const r = await fetch('/api/shifts/close', {
+    $('btnCloseShift').onclick = () => submitClose(false);
+    if ($('btnApproveClose')) $('btnApproveClose').onclick = () => submitClose(true);
+    async function submitClose(approve) {
+      if (!curShift) return;
+      const actualCash = $('actualCash').value;
+      if (!approve && (actualCash === '' || Number(actualCash) < 0)) {
+        $('shiftMsg').textContent = 'Nhập số tiền mặt thực tế kiểm đếm.';
+        return;
+      }
+      const data = approve
+        ? {shift_id: curShift.shift_id, count_id: curShift.close_count.count_id}
+        : {shift_id: curShift.shift_id, actual_cash: Number(actualCash), note: $('closeNote').value};
+      const r = await fetch(approve ? '/api/shifts/close/approve' : '/api/shifts/close', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ actual_cash: Number($('actualCash').value || 0), note: $('closeNote').value })
+        body: JSON.stringify(data)
       });
       const d = await r.json();
       $('shiftMsg').className = r.ok ? 'msg-ok' : 'msg-err';
       $('shiftMsg').textContent = r.ok
-        ? `Đã đóng ca #${d.shift_id} (Lệch quỹ: ${Math.round(d.variance).toLocaleString('vi-VN')}đ). Trigger khóa sửa đơn đã kích hoạt.`
+        ? d.status === 'AWAITING_APPROVAL' ? 'Đã gửi giải trình. Ca vẫn mở để chờ quản lý duyệt.'
+        : `Đã đóng ca #${d.shift_id} (Lệch quỹ: ${Math.round(d.variance).toLocaleString('vi-VN')}đ). Trigger khóa sửa đơn đã kích hoạt.`
         : `Lỗi: ${d.detail || d.error}`;
       if (r.ok) loadShifts();
-    };
+    }
   }
 
   loadShifts();

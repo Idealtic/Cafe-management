@@ -4,7 +4,7 @@ Bài tập lớn học phần **Phân tích Thiết kế Hệ thống (MI3120)**
 
 ## 1. Cấu trúc Repository
 - `models/`: Đủ **27 cặp mô hình nguồn Draw.io** (`.drawio` XML không nén + `.png` 300 DPI) theo 6 thư mục `01_BFD_DFD/` → `06_Class_Patterns/` (tuân thủ [models/README.md](models/README.md)).
-- `database/`: 3 script SQLite chuẩn 3NF (13 bảng, 4 Index, Trigger khóa ca `CLOSED`, giao dịch ACID `BEGIN IMMEDIATE`):
+- `database/`: 3 script SQLite gồm 13 bảng nghiệp vụ, 2 bảng hỗ trợ (`order_requests`, `shift_close_counts`), 4 chỉ mục tra cứu, 1 chỉ mục duy nhất giới hạn một ca mở, trigger khóa ca `CLOSED` và giao dịch `BEGIN IMMEDIATE`.
   - `database/schema.sql`
   - `database/seed_cafe.sql`
   - `database/transactions.sql`
@@ -43,7 +43,23 @@ Mở trình duyệt tại: **http://127.0.0.1:8000**
 | **Barista** | `barista01` | `CafeBar01@2026` | Quầy pha chế KDS Polling 3–4s (`SCR-03`: `PENDING → PREPARING → READY → SERVED`) & Báo tạm hết món (`UC-05`) |
 
 ## 4. Các kịch bản kiểm chứng chính
-1. **Luồng E2E 5 bước:** Đăng nhập → Mở ca (`SCR-01`) → Lập đơn có Size & Topping (`SCR-02`) → Thanh toán Tiền mặt hoặc VietQR mock callback trừ kho ACID (`SCR-04`) → Pha chế KDS (`SCR-03`) → Xác nhận tồn kho giảm đúng BOM (`SCR-05`) → Xem Báo cáo & hỏi đáp AI Offline (`SCR-06`).
+1. **Luồng bán hàng** — Đăng nhập → Mở ca hoặc dùng ca mẫu đang mở (`SCR-01`) → Lập đơn có Size & Topping (`SCR-02`) → Thanh toán Tiền mặt hoặc VietQR mock callback trừ kho ACID (`SCR-04`) → Pha chế KDS (`SCR-03`) → Xác nhận tồn kho giảm đúng BOM (`SCR-05`) → Xem Báo cáo & hỏi đáp AI Offline (`SCR-06`).
 2. **Bảo toàn ACID (`NFR-05`):** Thanh toán đơn vượt quá tồn kho trả `409 INSUFFICIENT_STOCK` và `ROLLBACK` hoàn toàn (không trừ kho âm, không đẩy KDS).
 3. **Khóa ca đã đóng (`UC-11`):** Trigger `trg_block_order_update_closed_shift` chặn sửa/xóa hóa đơn thuộc ca đã `CLOSED`.
 4. **An toàn Read-only (`NFR-02`):** `ReadOnlyAnalyticsRepository` mở SQLite ở chế độ `mode=ro` + `PRAGMA query_only = ON`.
+
+## 5. Quy tắc vận hành và kiểm thử
+
+- **Lưu đơn** — POS gửi `request_id` khi tạo đơn và dùng lại mã này nếu cần gửi lại cùng yêu cầu. API vẫn nhận yêu cầu tạo không có mã, khi đó không thể nhận diện lần gửi lại. Khi sửa món, gửi `version` của đơn đã tải. Nếu nhận `409 ORDER_VERSION_CONFLICT`, tải lại đơn để xem thay đổi của người khác.
+- **Kho và thanh toán** — Từng món và topping phải có công thức đúng cỡ. Món đã báo tạm hết sẽ bị chặn cả khi thanh toán đơn nháp cũ. VietQR trong demo dùng callback mô phỏng. Mốc 5 giây áp dụng cho bước tạo QR. Trạng thái `PENDING` vẫn đang chờ xác nhận.
+- **Đóng ca** — Hoàn tất hoặc hủy các đơn còn mở, nhập số tiền thực đếm và gửi đúng `shift_id`. Nếu lệch quỹ, thu ngân ghi giải trình, quản lý kiểm tra và duyệt đúng biên bản (`count_id`). Ca vẫn mở trong lúc chờ duyệt. Nếu quỹ lý thuyết thay đổi thì phải kiểm đếm lại.
+- **Doanh thu** — Báo cáo và AI ghi nhận tiền theo ngày thu (`payments.paid_at`), trừ tiền vào ngày hoàn. Hệ thống dùng `orders.updated_at` làm thời điểm hoàn vì `VOIDED` là trạng thái cuối. Giá trị đơn trung bình tính trên các đơn đã thu trước khi trừ hoàn tiền.
+- **Dữ liệu cũ** — Khi khởi động với DB đã có, ứng dụng bổ sung cột phiên bản, hai bảng hỗ trợ và chỉ mục giới hạn ca mở. Nếu DB có nhiều ca `OPEN`, cần đối soát trước khi nâng cấp. Quá trình này không đổi mật khẩu cũ. Chỉ chạy `schema.sql` trực tiếp trên DB có thể tạo lại vì script xóa các bảng cũ.
+
+Từ thư mục gốc, chạy kiểm thử trên SQLite trong bộ nhớ hoặc tệp tạm bằng lệnh sau.
+
+```bash
+python -B -m unittest discover -s tests -v
+```
+
+Nếu có Node.js, chạy thêm `node --test tests/pos.test.cjs` để kiểm tra thao tác lưu và đổi khách trên giao diện POS với DOM mô phỏng.

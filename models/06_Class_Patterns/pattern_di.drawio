@@ -11,7 +11,7 @@
         <mxCell id="BAND_CLI" value="2. CLIENT CLASSES  (High-level Modules — Constructor Injection)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1;dashed=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
           <mxGeometry x="360" y="20" width="830" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="BAND_ABS" value="ABSTRACTIONS  (Interfaces — Dependency Inversion Principle)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1;dashed=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+        <mxCell id="BAND_ABS" value="INTERFACES VÀ PHỤ THUỘC KHO DỮ LIỆU" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1;dashed=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
           <mxGeometry x="360" y="250" width="830" height="120" as="geometry" />
         </mxCell>
         <mxCell id="BAND_SVC" value="3. SERVICE CLASSES  (Concrete Implementations — Production SQLite &amp;amp; Unit Test Mocks)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fontStyle=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1;dashed=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
@@ -23,7 +23,7 @@
         <mxCell id="INJ_h" value="&amp;lt;&amp;lt;injector&amp;gt;&amp;gt;&lt;br&gt;dependencies.py&lt;br&gt;(FastAPI DI Container)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="30" y="60" width="270" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="INJ_o" value="+ get_db() : Connection&lt;br&gt;+ get_inventory_repo(db)&lt;br&gt;   : IInventoryRepository&lt;br&gt;+ get_order_repo(db)&lt;br&gt;   : IOrderRepository&lt;br&gt;+ get_inventory_service(...)&lt;br&gt;   : IInventoryService&lt;br&gt;+ get_payment_service(db)&lt;br&gt;   : IPaymentService&lt;br&gt;+ get_notification_service()&lt;br&gt;   : INotificationService&lt;br&gt;+ get_checkout_service(...)&lt;br&gt;   : OrderCheckoutService" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="INJ_o" value="+ get_db() : Connection&lt;br&gt;+ get_inventory_service(db)&lt;br&gt;   : IInventoryService&lt;br&gt;+ get_payment_service(db) : IPaymentService&lt;br&gt;+ get_notification_service()&lt;br&gt;   : INotificationService&lt;br&gt;+ get_checkout_service(...)&lt;br&gt;   : OrderCheckoutService" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="30" y="110" width="270" height="200" as="geometry" />
         </mxCell>
         <mxCell id="CLI_ORD" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
@@ -32,10 +32,10 @@
         <mxCell id="CLI_ORD_h" value="&amp;lt;&amp;lt;client&amp;gt;&amp;gt;&lt;br&gt;OrderCheckoutService" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="390" y="50" width="360" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="CLI_ORD_a" value="- inventory_svc: IInventoryService&lt;br&gt;- payment_svc: IPaymentService&lt;br&gt;- notification_svc: INotificationService&lt;br&gt;- order_repo: IOrderRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="CLI_ORD_a" value="- inventory_svc: IInventoryService&lt;br&gt;- payment_svc: IPaymentService&lt;br&gt;- notification_svc: INotificationService&lt;br&gt;- repo: PaymentRepository  |  - conn: Connection" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="390" y="90" width="360" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="CLI_ORD_o" value="+ __init__(inv, pay, noti, ord_repo)&lt;br&gt;+ checkoutOrder(orderId, method)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="CLI_ORD_o" value="+ __init__(conn, payment_repo, payment_svc,&lt;br&gt;   inventory_svc, notification_svc)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="390" y="160" width="360" height="40" as="geometry" />
         </mxCell>
         <mxCell id="CLI_INV" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
@@ -80,10 +80,10 @@
         <mxCell id="IF_ORD_R" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="850" y="280" width="140" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="IF_ORD_R_h" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;IOrderRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="IF_ORD_R_h" value="«repository»&lt;br&gt;PaymentRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="850" y="280" width="140" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="IF_ORD_R_o" value="+ findById()&lt;br&gt;+ updateStatus()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="IF_ORD_R_o" value="+ get_order_detail()&lt;br&gt;+ mark_order_paid()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="850" y="320" width="140" height="40" as="geometry" />
         </mxCell>
         <mxCell id="IF_INV_R" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
@@ -92,7 +92,7 @@
         <mxCell id="IF_INV_R_h" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;IInventoryRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="1000" y="280" width="170" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="IF_INV_R_o" value="+ atomicDeduct()&lt;br&gt;+ insertTransaction()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="IF_INV_R_o" value="+ atomic_deduct()&lt;br&gt;+ insert_transaction()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="1000" y="320" width="170" height="40" as="geometry" />
         </mxCell>
         <mxCell id="DB_CONN" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
@@ -134,28 +134,20 @@
         <mxCell id="IMP_NOT_S_o" value="+ alertLowStock()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="620" y="530" width="170" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="IMP_ORD_R" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="810" y="490" width="150" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="IMP_ORD_R_h" value="SQLiteOrder&lt;br&gt;Repository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="810" y="490" width="150" height="40" as="geometry" />
-        </mxCell>
-        <mxCell id="IMP_ORD_R_a" value="- conn: Connection" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
-          <mxGeometry x="810" y="530" width="150" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="IMP_ORD_R_o" value="+ updateStatus()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
-          <mxGeometry x="810" y="560" width="150" height="30" as="geometry" />
-        </mxCell>
+
+
+
+
         <mxCell id="IMP_INV_R" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="990" y="490" width="170" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="IMP_INV_R_h" value="SQLiteInventory&lt;br&gt;Repository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="IMP_INV_R_h" value="InventoryRepository&lt;br&gt;(SQLite)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="990" y="490" width="170" height="40" as="geometry" />
         </mxCell>
         <mxCell id="IMP_INV_R_a" value="- conn: Connection" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="990" y="530" width="170" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="IMP_INV_R_o" value="+ atomicDeduct()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="IMP_INV_R_o" value="+ atomic_deduct()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="990" y="560" width="170" height="30" as="geometry" />
         </mxCell>
         <mxCell id="MOCK_PAY" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#B91C1C;strokeWidth=1.5;" vertex="1" parent="1">
@@ -173,7 +165,7 @@
         <mxCell id="MOCK_INV_h" value="&amp;lt;&amp;lt;test double&amp;gt;&amp;gt;&lt;br&gt;MockInventoryRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="990" y="600" width="170" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="MOCK_INV_o" value="+ atomicDeduct()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="MOCK_INV_o" value="+ atomic_deduct()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#B91C1C;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="990" y="640" width="170" height="30" as="geometry" />
         </mxCell>
         <mxCell id="e1" value="&amp;lt;&amp;lt;inject&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="INJ" target="CLI_ORD">
@@ -239,14 +231,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="IMP_ORD_R" target="IF_ORD_R">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="880" y="410" />
-              <mxPoint x="920" y="410" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
+
         <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=10;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="IMP_INV_R" target="IF_INV_R">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
@@ -268,12 +253,12 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e16" value="shared conn (ACID)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.35;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="DB_CONN" target="IMP_ORD_R">
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitDx=0;exitDy=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="DB_CONN" target="IF_ORD_R">
           <mxGeometry relative="1" as="geometry" x="-0.5">
             <mxPoint as="offset" x="0" y="-10" />
             <Array as="points">
               <mxPoint x="130" y="690" />
-              <mxPoint x="860" y="690" />
+              <mxPoint x="920" y="690" />
             </Array>
           </mxGeometry>
         </mxCell>

@@ -113,6 +113,12 @@ class PosKdsRepository:
         r = self._one("SELECT COALESCE(MAX(order_id), 0) AS mx FROM orders")
         return "ORD-%s-%04d" % (day, int(r["mx"] if r else 0) + 1 + attempt)
 
+    def get_order_request(self, employee_id: int, request_id: str):
+        return self._one("SELECT request_body, response_body FROM order_requests WHERE employee_id=? AND request_id=?", (employee_id, request_id))
+
+    def insert_order_request(self, employee_id: int, request_id: str, request_body: str, response_body: str) -> None:
+        self.conn.execute("INSERT INTO order_requests VALUES (?, ?, ?, ?)", (employee_id, request_id, request_body, response_body))
+
     def insert_order(
         self,
         shift_id: int,
@@ -175,7 +181,7 @@ class PosKdsRepository:
     ) -> None:
         if reset_promo:
             self.conn.execute(
-                "UPDATE orders SET subtotal_amount=?, promotion_id=NULL, discount_amount=0, points_redeemed=0, "
+                "UPDATE orders SET version=version+1, subtotal_amount=?, promotion_id=NULL, discount_amount=0, points_redeemed=0, "
                 "vat_rate=?, final_amount=?, updated_at=? WHERE order_id=?",
                 (subtotal, vat_rate, final_amount, _now(), order_id),
             )
@@ -252,7 +258,7 @@ class PosKdsRepository:
 
     def move_orders_table(self, source_table_id: int, target_table_id: int) -> None:
         self.conn.execute(
-            "UPDATE orders SET table_id=?, updated_at=? WHERE table_id=? "
+            "UPDATE orders SET version=version+1, table_id=?, updated_at=? WHERE table_id=? "
             "AND status IN ('NEW','PENDING','PREPARING','READY')",
             (target_table_id, _now(), source_table_id),
         )

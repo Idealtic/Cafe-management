@@ -16,6 +16,7 @@ from decimal import Decimal
 from typing import Any, Dict, List, Optional, Tuple
 
 from demo.domain.models import (
+    DomainError,
     InsufficientStockError,
     OrderItemDTO,
     PaymentMethod,
@@ -130,7 +131,12 @@ class OrderCheckoutService:
     def _begin_immediate(self) -> None:
         if self.conn.in_transaction:
             self.conn.commit()
-        self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            self.conn.execute("BEGIN IMMEDIATE")
+        except sqlite3.OperationalError as exc:
+            if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise CheckoutError("DATABASE_BUSY", 503) from exc
+            raise
 
     def _safe_rollback(self) -> None:
         if self.conn.in_transaction:
@@ -139,7 +145,7 @@ class OrderCheckoutService:
     def _mark_payment_failed(self, payment_id: int) -> None:
         self._begin_immediate()
         try:
-            self.repo.update_payment_status(payment_id, "FAILED")
+            self.repo.fail_pending_payment(payment_id)
             self.conn.commit()
         except Exception:
             self._safe_rollback()
@@ -186,6 +192,8 @@ class OrderCheckoutService:
 
             # ---- NHÁNH VIETQR (2 pha theo sd02_payment_gateway_adapter & Mục 3.2) ----
             if method == PaymentMethod.VIETQR:
+                if any(not item["is_active"] or not item["is_available"] for item in order["items"]):
+                    raise CheckoutError("PRODUCT_UNAVAILABLE", 409)
                 av = self.inventory_svc.checkAvailability(self._order_to_item_dtos(order))
                 if not av.is_available:
                     raise CheckoutError("INSUFFICIENT_STOCK", 409, missing=av.missing_items)
@@ -234,7 +242,16 @@ class OrderCheckoutService:
             # Bước 3: trừ kho BOM nguyên tử (atomic conditional UPDATE)
             self.inventory_svc.deductByOrder(orderId, employeeId)
             # Bước 4 & 5: ghi nhận thanh toán & cập nhật trạng thái đơn + voucher + điểm (atomic conditional UPDATE)
+            self.repo.invalidate_pending_payments(orderId)
             pay_res = self.payment_svc.createPayment(orderId, PaymentMethod.CASH, final_amount)
+            if not pay_res.success or pay_res.status != "SUCCESS" or pay_res.payment_id is None:
+                raise CheckoutError("PAYMENT_FAILED", 409)
+            payment = self.repo.get_payment_by_id(pay_res.payment_id)
+            if (
+                not payment or payment["order_id"] != orderId or payment["method"] != "CASH"
+                or payment["status"] != "SUCCESS" or Decimal(str(payment["amount"])) != final_amount
+            ):
+                raise CheckoutError("PAYMENT_FAILED", 409)
             if self.repo.mark_order_paid(
                 orderId, promo_id, float(total_discount), pts, points_earned, float(final_amount)
             ) != 1:
@@ -251,6 +268,9 @@ class OrderCheckoutService:
         except CheckoutError:
             self._safe_rollback()
             raise
+        except DomainError as exc:
+            self._safe_rollback()
+            raise CheckoutError(exc.code, exc.status, **exc.extra) from exc
         except InsufficientStockError as exc:
             self._safe_rollback()
             raise CheckoutError("INSUFFICIENT_STOCK", 409, missing=exc.missing_items)
@@ -370,6 +390,11 @@ class OrderCheckoutService:
             ):
                 self._mark_payment_failed(pay_id_for_fail)
             raise
+        except DomainError as exc:
+            self._safe_rollback()
+            if pay_id_for_fail is not None and exc.code in ("MISSING_BOM", "PRODUCT_UNAVAILABLE", "EMPTY_ORDER"):
+                self._mark_payment_failed(pay_id_for_fail)
+            raise CheckoutError(exc.code, exc.status, **exc.extra) from exc
         except InsufficientStockError as exc:
             self._safe_rollback()
             if pay_id_for_fail is not None:
@@ -415,8 +440,14 @@ class OrderCheckoutService:
                 raise CheckoutError("ORDER_NOT_VOIDABLE", 409, detail="Đơn hàng đã được Void trước đó.")
 
             pay = self.repo.get_success_payment_for_order(orderId)
-            if pay:
-                self.payment_svc.refundPayment(int(pay["payment_id"]), clean_reason)
+            if not pay:
+                raise CheckoutError("PAYMENT_NOT_FOUND", 409)
+            refund = self.payment_svc.refundPayment(int(pay["payment_id"]), clean_reason)
+            if not refund.success or refund.status != "REFUNDED" or refund.payment_id != pay["payment_id"]:
+                raise CheckoutError("REFUND_FAILED", 409)
+            updated_payment = self.repo.get_payment_by_id(int(pay["payment_id"]))
+            if not updated_payment or updated_payment["status"] != "REFUNDED":
+                raise CheckoutError("REFUND_FAILED", 409)
             restored_txs = self.inventory_svc.refundByVoidOrder(orderId, managerId)
             if order["customer_code"] != "C00":
                 # Quy tắc đóng băng: MAX(0, loyalty_points + points_redeemed - points_earned)
