@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
+  <diagram id="arch_5tier_mvc" name="arch_5tier_mvc">
+    <mxGraphModel dx="1200" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="940" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FRAME" value="Kiến trúc Layered 5 Tầng + Web Client–Server + MVC" style="shape=umlFrame;whiteSpace=wrap;html=1;width=460;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="910" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_tab" value="«layer» 1. Presentation (Web MVC — FastAPI + Jinja2)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="L1" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="90" width="880" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_CLI" value="&lt;b&gt;«boundary» Thin Clients (Browser)&lt;/b&gt;&lt;br&gt;POS (Cashier) | KDS (Barista) | Manager PC" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="110" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_CTL" value="&lt;b&gt;«controller» FastAPI Routers (8)&lt;/b&gt;&lt;br&gt;auth_shift | pos | kds | payment&lt;br&gt;inventory | customers | reports | ai" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="340" y="110" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_VIEW" value="&lt;b&gt;«view» Jinja2 / HTML Views (MVC)&lt;/b&gt;&lt;br&gt;base.html + SCR-01..06 + ai_widget&lt;br&gt;(KDS HTTP Polling 3–5s)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="650" y="110" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTP/JSON" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1_CLI" target="L1_CTL">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="render" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1_CTL" target="L1_VIEW">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="HTML" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1_VIEW" target="L1_CLI">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="0" y="-8" />
+            <Array as="points">
+              <mxPoint x="770" y="190" />
+              <mxPoint x="170" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L2_tab" value="«layer» 2. Application / Service &amp;amp; 4 Subsystems (DAG — 0 phụ thuộc vòng)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="240" width="540" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="L2" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="270" width="880" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="L2_ORC" value="&lt;b&gt;«service» OrderCheckoutService&lt;/b&gt; (Điều phối UC-06/08: ACID Pay-first → trừ kho → COMMIT → thông báo)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="280" width="840" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="L2_S1" value="&lt;b&gt;«subsystem» Payment&lt;/b&gt;&lt;br&gt;IPaymentService&lt;br&gt;(Adapter + Factory)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="320" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L2_S2" value="&lt;b&gt;«subsystem» Inventory&lt;/b&gt;&lt;br&gt;IInventoryService&lt;br&gt;(BOM + ACID + DI)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="320" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L2_S3" value="&lt;b&gt;«subsystem» Notification&lt;/b&gt;&lt;br&gt;INotificationService&lt;br&gt;(Observer Pattern)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="480" y="320" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L2_S4" value="&lt;b&gt;«subsystem» AIAssistant&lt;/b&gt;&lt;br&gt;IAIAssistantService&lt;br&gt;(Read-only + Fallback)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="690" y="320" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L3_tab" value="«layer» 3. Domain / Business Logic (13 Thực thể miền &amp;amp; Luật nghiệp vụ)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="440" width="510" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="L3" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="470" width="880" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="L3_ENT" value="&lt;b&gt;13 Domain Entities (3NF)&lt;/b&gt;&lt;br&gt;Employee, Shift, Customer, CafeTable, Category, Product, Promotion,&lt;br&gt;Order, Payment, OrderItem (Topping), Ingredient, RecipeItem, InventoryTx" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="480" width="460" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L3_RULES" value="&lt;b&gt;Domain Services &amp;amp; Rules&lt;/b&gt;&lt;br&gt;Order State Machine (NEW→SERVED/VOID)&lt;br&gt;RecipeCalculator | IDiscountRule (3 luật)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="530" y="480" width="360" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L4_tab" value="«layer» 4. Data Access (Repository Pattern — Parameterized SQL, NFR-02)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="600" width="530" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="L4" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="630" width="880" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="L4_WR" value="&lt;b&gt;6 Operational Repositories (Shared sqlite3.Connection / ACID)&lt;/b&gt;&lt;br&gt;PosKdsRepository | InventoryRepository | PaymentRepository&lt;br&gt;ShiftRepository | CustomerRepository | ReportRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="640" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L4_RO" value="&lt;b&gt;ReadOnlyAnalyticsRepository&lt;/b&gt;&lt;br&gt;Chỉ cấp quyền SELECT (0 INSERT/UPDATE)&lt;br&gt;Phục vụ riêng AIAssistantSubsystem" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="590" y="640" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="L5_tab" value="«layer» 5. Infrastructure (CSDL Cục bộ LAN &amp;amp; Hệ thống ngoài qua Adapter)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="760" width="530" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="L5" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="790" width="880" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="L5_DB" value="&lt;b&gt;«database» SQLite RDBMS (cafe_pos.db)&lt;/b&gt;&lt;br&gt;13 bảng chuẩn 3NF | 4 Index | Trigger khóa ca CLOSED&lt;br&gt;PRAGMA foreign_keys = ON | BEGIN IMMEDIATE (NFR-05)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="800" width="430" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="L5_GW" value="&lt;b&gt;«external» PaymentGateway&lt;/b&gt;&lt;br&gt;VietQR API (Timeout ≤ 5s)&lt;br&gt;→ Fallback Tiền mặt (NFR-03)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="510" y="800" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="L5_LLM" value="&lt;b&gt;«external» LLMProviderAPI&lt;/b&gt;&lt;br&gt;Gemini API (Read-only, ≤ 5s)&lt;br&gt;→ OfflineRuleEngineAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="710" y="800" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="CROSS_tab" value="«cross-cutting» Dùng chung" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="950" y="60" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="CROSS" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="950" y="90" width="220" height="810" as="geometry" />
+        </mxCell>
+        <mxCell id="XC_DTO" value="&lt;b&gt;Shared DTOs &amp;amp; Enums&lt;/b&gt;&lt;br&gt;&lt;i&gt;demo/domain/models.py&lt;/i&gt;&lt;br&gt;&lt;br&gt;• OrderItemDTO&lt;br&gt;• AvailabilityResult&lt;br&gt;• PaymentResult&lt;br&gt;• RefundResult&lt;br&gt;• LowStockAlertDTO&lt;br&gt;• AIAnswerDTO&lt;br&gt;• PaymentMethod" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="970" y="110" width="180" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="XC_SEC" value="&lt;b&gt;Security &amp;amp; RBAC (NFR-02)&lt;/b&gt;&lt;br&gt;&lt;i&gt;demo/dependencies.py&lt;/i&gt;&lt;br&gt;&lt;br&gt;• Cookie Session Auth&lt;br&gt;• require_role(CASHIER,&lt;br&gt;  BARISTA, MANAGER)&lt;br&gt;• SHA-256 Password Hash&lt;br&gt;• Parameterized SQL" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="970" y="320" width="180" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="XC_DI" value="&lt;b&gt;IoC / DI Container&lt;/b&gt;&lt;br&gt;&lt;i&gt;FastAPI Depends()&lt;/i&gt;&lt;br&gt;&lt;br&gt;• Register / Resolve / Dispose&lt;br&gt;• Request-scoped get_db()&lt;br&gt;• Tiêm Interface I...&lt;br&gt;• Dễ Mock kiểm thử (NFR-06)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="970" y="510" width="180" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="XC_RULES" value="&lt;b&gt;Quy tắc phụ thuộc tầng:&lt;/b&gt;&lt;br&gt;&lt;br&gt;✓ 1 chiều: L1 → L2 → L3 → L4 → L5&lt;br&gt;✗ Không phụ thuộc ngược tầng&lt;br&gt;✗ Không vượt tầng (L1 → L4)&lt;br&gt;✗ Không phụ thuộc vòng (DAG)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="970" y="700" width="180" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="«use» (Gọi qua Service / Interface I...)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.75;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1" target="L2">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="-120" y="-2" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="«use» (Áp dụng Luật miền &amp;amp; Entities)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.75;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="L2" target="L3">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="-120" y="-2" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="«use» (Lưu trữ / Đọc qua Repository)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.75;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="L3" target="L4">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="-120" y="-2" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="«use» (SQL ACID cục bộ &amp;amp; Adapter HTTPS)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.75;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="L4" target="L5">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="-130" y="-2" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="«use»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.0679;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1" target="CROSS">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="«use»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3025;entryDx=0;entryDy=0;" edge="1" parent="1" source="L2" target="CROSS">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="«use»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7222;entryDx=0;entryDy=0;" edge="1" parent="1" source="L4" target="CROSS">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

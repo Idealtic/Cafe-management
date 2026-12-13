@@ -16,9 +16,12 @@ Slide_*.pdf
 
 # Không lưu các file .md kế hoạch / quản trị nội bộ lên GitHub
 KE_HOACH_PHAN_CONG.md
+KE_HOACH_TONG.md
 BANG_PHAN_CONG_SHEET.md
 HUONG_DAN_GITHUB_VA_DEADLINE.md
 BAO_CAO_KIEM_TRA_PHAN_CONG.md
+BAO_CAO_KIEM_TRA_HINH_ANH.md
+yeu_cau_gv.md
 
 # Python & môi trường bí mật
 .venv/

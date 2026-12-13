@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Cafe POS &amp; Operations{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --ink: #0F172A;
+      --muted: #475569;
+      --primary: #1D4ED8;
+      --primary-bg: #EFF6FF;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --ok: #15803D;
+      --ok-bg: #DCFCE7;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.topbar {
+      height: 54px;
+      background: #0F172A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 2px solid var(--primary);
+    }
+    .brand { font-weight: 700; font-size: 16px; letter-spacing: .2px; display: flex; align-items: center; gap: 8px; }
+    .brand-badge { background: var(--primary); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 4px; }
+    .user-area { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .role-pill {
+      background: #1E293B;
+      border: 1px solid #475569;
+      color: #E2E8F0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .btn-logout {
+      background: transparent;
+      color: #FCA5A5;
+      border: 1px solid #B91C1C;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .btn-logout:hover { background: #B91C1C; color: #fff; }
+    .shell { display: flex; flex: 1; min-height: calc(100vh - 54px); }
+    nav.sidebar {
+      width: 215px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    nav.sidebar a {
+      text-decoration: none;
+      color: var(--ink);
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid transparent;
+    }
+    nav.sidebar a:hover { background: #F1F5F9; }
+    nav.sidebar a.active {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border-color: #BFDBFE;
+      font-weight: 700;
+    }
+    nav.sidebar .tag { font-size: 10px; color: var(--muted); background: #F1F5F9; padding: 1px 5px; border-radius: 4px; }
+    main.page { flex: 1; padding: 16px; overflow-x: auto; }
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .btn {
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #334155;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 6px 12px;
+    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-danger { background: #fff; border-color: var(--danger); color: var(--danger); }
+    .btn-danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    table.tbl-std { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.tbl-std th, table.tbl-std td {
+      border-bottom: 1px solid #E2E8F0;
+      padding: 7px 8px;
+      text-align: left;
+    }
+    table.tbl-std th { background: #F1F5F9; color: #334155; font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-err { background: var(--danger-bg); color: var(--danger); }
+    .badge-info { background: var(--primary-bg); color: var(--primary); }
+    .input-std {
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Cafe POS &amp; Operations</span>
+      <span class="brand-badge">MI3120 MVP · LAN Offline</span>
+    </div>
+    <div class="user-area">
+      {% if user %}
+        <span>{{ user.full_name }}</span>
+        <span class="role-pill">{{ user.role }}</span>
+        <button class="btn-logout" id="globalLogoutBtn" type="button">Đăng xuất</button>
+      {% else %}
+        <span class="role-pill">Chưa đăng nhập</span>
+      {% endif %}
+    </div>
+  </header>
+  <div class="shell">
+    <nav class="sidebar">
+      <a href="/shifts" class="{{ 'active' if active == 'shifts' else '' }}">
+        <span>Ca làm việc &amp; Login</span><span class="tag">SCR-01</span>
+      </a>
+      {% if user and user.role in ('CASHIER', 'MANAGER') %}
+      <a href="/pos" class="{{ 'active' if active == 'pos' else '' }}">
+        <span>POS &amp; Sơ đồ Bàn</span><span class="tag">SCR-02</span>
+      </a>
+      {% endif %}
+      {% if user and user.role in ('BARISTA', 'MANAGER') %}
+      <a href="/kds" class="{{ 'active' if active == 'kds' else '' }}">
+        <span>Quầy Pha chế KDS</span><span class="tag">SCR-03</span>
+      </a>
+      {% endif %}
+      {% if user and user.role in ('CASHIER', 'MANAGER') %}
+      <a href="/payment" class="{{ 'active' if active == 'payment' else '' }}">
+        <span>Thanh toán &amp; Void</span><span class="tag">SCR-04</span>
+      </a>
+      {% endif %}
+      {% if user and user.role == 'MANAGER' %}
+      <a href="/inventory" class="{{ 'active' if active == 'inventory' else '' }}">
+        <span>Thực đơn, BOM &amp; Kho</span><span class="tag">SCR-05</span>
+      </a>
+      <a href="/reports" class="{{ 'active' if active == 'reports' else '' }}">
+        <span>Báo cáo &amp; AI Q&amp;A</span><span class="tag">SCR-06</span>
+      </a>
+      {% endif %}
+    </nav>
+    <main class="page">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script>
+    const _logoutBtn = document.getElementById('globalLogoutBtn');
+    if (_logoutBtn) {
+      _logoutBtn.onclick = async () => {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = '/shifts';
+      };
+    }
+  </script>
+</body>
+</html>

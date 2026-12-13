@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block title %}SCR-05 · Thực đơn, BOM &amp; Kho{% endblock %}
+{% block content %}
+<style>
+  .tabs-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tabs-bar button.active { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
+  .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+  .alert-banner { background: #FEF2F2; border: 1px solid #B91C1C; color: #7F1D1D; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: none; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .msg-ok { color: #15803D; font-weight: 700; margin: 6px 0; }
+  .msg-err { color: #B91C1C; font-weight: 700; margin: 6px 0; }
+</style>
+
+<div class="alert-banner" id="lowStockBanner"></div>
+
+<div class="tabs-bar">
+  <button class="btn active" id="tabMenuBtn" type="button">Tab 1 · Thực đơn &amp; Định lượng BOM (UC-09)</button>
+  <button class="btn" id="tabStockBtn" type="button">Tab 2 · Kho nguyên liệu &amp; Nhập/Kiểm kê (UC-10)</button>
+</div>
+
+<!-- TAB 1: MENU & BOM -->
+<div id="paneMenu" class="split">
+  <div class="card-box">
+    <h3 style="margin-top:0">Danh sách Món &amp; Topping (kèm số dòng BOM)</h3>
+    <table class="tbl-std">
+      <thead><tr><th>SKU</th><th>Tên món</th><th>Danh mục</th><th>Giá chuẩn</th><th>Loại</th><th>BOM</th><th></th></tr></thead>
+      <tbody id="prodBody"></tbody>
+    </table>
+  </div>
+  <div>
+    <div class="card-box" style="margin-bottom:12px">
+      <h3 style="margin-top:0">Thêm món mới (UC-09)</h3>
+      <div class="form-grid">
+        <select id="pCat" class="input-std"></select>
+        <input id="pSku" class="input-std" placeholder="SKU (VD: CF-LAT)" />
+        <input id="pName" class="input-std" placeholder="Tên món" />
+        <input id="pPrice" type="number" min="0" step="1000" class="input-std" placeholder="Giá gốc S/STD (đ)" />
+      </div>
+      <label style="font-size:13px"><input type="checkbox" id="pTop" /> Là Topping</label>
+      <div style="margin-top:8px"><button class="btn btn-primary" id="btnAddProd" type="button">Thêm món</button></div>
+      <div id="menuMsg"></div>
+    </div>
+    <div class="card-box">
+      <h3 style="margin-top:0" id="bomTitle">Định lượng BOM (chọn món bên trái)</h3>
+      <div id="bomEditor" style="display:none">
+        <div id="bomRows"></div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn" id="btnAddBomRow" type="button">+ Thêm nguyên liệu</button>
+          <button class="btn btn-primary" id="btnSaveBom" type="button">Lưu BOM</button>
+        </div>
+        <div id="bomMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: INVENTORY & ALERTS -->
+<div id="paneStock" style="display:none">
+  <div class="split" style="margin-bottom:14px">
+    <div class="card-box">
+      <h3 style="margin-top:0">Tồn kho nguyên liệu hiện tại (UC-10)</h3>
+      <table class="tbl-std">
+        <thead><tr><th>Mã</th><th>Nguyên liệu</th><th>Tồn hiện tại</th><th>Ngưỡng min</th><th>Trạng thái</th></tr></thead>
+        <tbody id="ingBody"></tbody>
+      </table>
+    </div>
+    <div class="card-box">
+      <h3 style="margin-top:0">Nhập kho (RESTOCK) / Kiểm kê (ADJUST)</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <select id="rIng" class="input-std"></select>
+        <select id="rType" class="input-std">
+          <option value="RESTOCK">RESTOCK — Nhập thêm kho (+)</option>
+          <option value="ADJUST">ADJUST — Điều chỉnh kiểm kê (+/-)</option>
+        </select>
+        <input id="rQty" type="number" step="1" class="input-std" placeholder="Số lượng (g / ml / pcs)" />
+        <input id="rNote" class="input-std" placeholder="Ghi chú phiếu nhập / kiểm kê" />
+        <button class="btn btn-primary" id="btnRestock" type="button">Ghi nhận giao dịch kho</button>
+        <div id="stockMsg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-box">
+    <h3 style="margin-top:0">Nhật ký biến động kho gần nhất (<code>inventory_transactions</code>)</h3>
+    <table class="tbl-std">
+      <thead><tr><th>Thời gian</th><th>Loại</th><th>Nguyên liệu</th><th>Biến động</th><th>Đơn</th><th>Nhân viên</th><th>Ghi chú</th></tr></thead>
+      <tbody id="txBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n || 0).toLocaleString('vi-VN');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let categories = [], products = [], ingredients = [], editProd = null;
+
+  async function api(url, opt) {
+    const r = await fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opt));
+    let body = null; try { body = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, body };
+  }
+
+  function showTab(t) {
+    $('paneMenu').style.display = t === 'menu' ? 'grid' : 'none';
+    $('paneStock').style.display = t === 'stock' ? 'block' : 'none';
+    $('tabMenuBtn').classList.toggle('active', t === 'menu');
+    $('tabStockBtn').classList.toggle('active', t === 'stock');
+    if (t === 'stock') loadStockAndAlerts();
+  }
+  $('tabMenuBtn').onclick = () => showTab('menu');
+  $('tabStockBtn').onclick = () => showTab('stock');
+
+  async function loadAll() {
+    const [cR, pR, iR] = await Promise.all([
+      api('/api/menu/categories'), api('/api/menu/products'), api('/api/inventory/ingredients')
+    ]);
+    if (cR.ok) {
+      categories = cR.body;
+      $('pCat').innerHTML = categories.map(c => `<option value="${c.category_id}">${esc(c.name)}</option>`).join('');
+    }
+    if (iR.ok) {
+      ingredients = iR.body;
+      $('rIng').innerHTML = ingredients.map(i => `<option value="${i.ingredient_id}">${esc(i.code)} — ${esc(i.name)} (${esc(i.unit)})</option>`).join('');
+      renderIngredients();
+    }
+    if (pR.ok) {
+      products = pR.body;
+      renderProducts();
+    }
+    await loadStockAndAlerts();
+  }
+
+  function renderProducts() {
+    const tb = $('prodBody'); tb.innerHTML = '';
+    products.forEach(p => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><code>${esc(p.sku)}</code></td><td><b>${esc(p.name)}</b></td><td>${esc(p.category_name)}</td>
+        <td>${fmt(p.base_price)}đ</td><td>${p.is_topping ? '<span class="badge badge-warn">Topping</span>' : 'Món chính'}</td>
+        <td>${p.bom.length} dòng</td>
+        <td><button class="btn" type="button" data-bom="${p.product_id}">Sửa BOM</button></td>`;
+      tr.querySelector('button').onclick = () => openBom(p);
+      tb.appendChild(tr);
+    });
+  }
+
+  function bomRowHtml(line) {
+    const ingOpts = ingredients.map(i => `<option value="${i.ingredient_id}" ${Number(line.ingredient_id) === i.ingredient_id ? 'selected' : ''}>${esc(i.name)} (${esc(i.unit)})</option>`).join('');
+    const szOpts = ['S', 'M', 'L', 'STD'].map(s => `<option value="${s}" ${line.size_code === s ? 'selected' : ''}>${s}</option>`).join('');
+    return `<div class="bom-line" style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+      <select class="input-std b-ing" style="flex:1">${ingOpts}</select>
+      <select class="input-std b-sz" style="width:72px">${szOpts}</select>
+      <input class="input-std b-qty" type="number" min="0.1" step="0.5" value="${line.quantity_required || 10}" style="width:80px" />
+      <button class="btn btn-danger b-del" type="button">×</button>
+    </div>`;
+  }
+
+  function openBom(p) {
+    editProd = p;
+    $('bomTitle').textContent = `Định lượng BOM — ${p.name} (${p.sku})`;
+    $('bomEditor').style.display = 'block';
+    $('bomMsg').textContent = '';
+    const box = $('bomRows'); box.innerHTML = '';
+    const lines = p.bom.length ? p.bom : [{ ingredient_id: ingredients[0]?.ingredient_id || 1, size_code: p.is_topping ? 'STD' : 'S', quantity_required: 20 }];
+    lines.forEach(l => box.insertAdjacentHTML('beforeend', bomRowHtml(l)));
+    bindBomDeletes();
+  }
+  function bindBomDeletes() {
+    $('bomRows').querySelectorAll('.b-del').forEach(b => b.onclick = () => b.parentElement.remove());
+  }
+  $('btnAddBomRow').onclick = () => {
+    $('bomRows').insertAdjacentHTML('beforeend', bomRowHtml({ ingredient_id: ingredients[0]?.ingredient_id || 1, size_code: 'S', quantity_required: 10 }));
+    bindBomDeletes();
+  };
+  $('btnSaveBom').onclick = async () => {
+    if (!editProd) return;
+    const items = Array.from($('bomRows').querySelectorAll('.bom-line')).map(row => ({
+      ingredient_id: Number(row.querySelector('.b-ing').value),
+      size_code: row.querySelector('.b-sz').value,
+      quantity_required: Number(row.querySelector('.b-qty').value)
+    }));
+    const r = await api(`/api/menu/products/${editProd.product_id}/bom`, { method: 'PUT', body: JSON.stringify({ items }) });
+    $('bomMsg').className = r.ok ? 'msg-ok' : 'msg-err';
+    $('bomMsg').textContent = r.ok ? `Đã cập nhật ${items.length} dòng BOM.` : `Lỗi: ${r.body?.error || r.status}`;
+    if (r.ok) await loadAll();
+  };
+
+  $('btnAddProd').onclick = async () => {
+    const r = await api('/api/menu/products', {
+      method: 'POST',
+      body: JSON.stringify({
+        category_id: Number($('pCat').value),
+        sku: $('pSku').value,
+        name: $('pName').value,
+        base_price: Number($('pPrice').value || 0),
+        is_topping: $('pTop').checked
+      })
+    });
+    $('menuMsg').className = r.ok ? 'msg-ok' : 'msg-err';
+    $('menuMsg').textContent = r.ok ? `Đã thêm món ${r.body.name}.` : `Lỗi: ${r.body?.error || r.status}`;
+    if (r.ok) { $('pSku').value = ''; $('pName').value = ''; await loadAll(); }
+  };
+
+  function renderIngredients() {
+    const tb = $('ingBody'); tb.innerHTML = '';
+    ingredients.forEach(i => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><code>${esc(i.code)}</code></td><td><b>${esc(i.name)}</b></td>
+        <td><b>${fmt(i.stock_qty)}</b> ${esc(i.unit)}</td><td>${fmt(i.min_threshold)} ${esc(i.unit)}</td>
+        <td>${i.is_low ? '<span class="badge badge-err">Dưới ngưỡng</span>' : '<span class="badge badge-ok">An toàn</span>'}</td>`;
+      tb.appendChild(tr);
+    });
+  }
+
+  async function loadStockAndAlerts() {
+    const [iR, aR] = await Promise.all([api('/api/inventory/ingredients'), api('/api/inventory/alerts')]);
+    if (iR.ok) { ingredients = iR.body; renderIngredients(); }
+    if (aR.ok) {
+      const alerts = aR.body.alerts || [];
+      const banner = $('lowStockBanner');
+      if (alerts.length) {
+        banner.style.display = 'block';
+        banner.innerHTML = `<strong>⚠️ Cảnh báo tồn kho thấp (${alerts.length} nguyên liệu):</strong> ` +
+          alerts.map(a => `${esc(a.name)} (${fmt(a.stock_qty)}/${fmt(a.min_threshold)} ${esc(a.unit)})`).join(' · ');
+      } else {
+        banner.style.display = 'none';
+      }
+      const tb = $('txBody'); tb.innerHTML = '';
+      (aR.body.transactions || []).forEach(tx => {
+        const cls = tx.tx_type === 'DEDUCT' ? 'badge-warn' : (tx.tx_type === 'RESTOCK' || tx.tx_type === 'REFUND_RESTOCK' ? 'badge-ok' : 'badge-info');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><small>${esc(tx.created_at)}</small></td><td><span class="badge ${cls}">${esc(tx.tx_type)}</span></td>
+          <td>${esc(tx.ingredient_name)}</td><td><b>${tx.qty_change > 0 ? '+' : ''}${fmt(tx.qty_change)}</b> ${esc(tx.unit)}</td>
+          <td>${esc(tx.order_code || '-')}</td><td>${esc(tx.employee_name)}</td><td><small>${esc(tx.note || '')}</small></td>`;
+        tb.appendChild(tr);
+      });
+    }
+  }
+
+  $('btnRestock').onclick = async () => {
+    const r = await api('/api/inventory/restock', {
+      method: 'POST',
+      body: JSON.stringify({
+        ingredient_id: Number($('rIng').value),
+        tx_type: $('rType').value,
+        qty: Number($('rQty').value),
+        note: $('rNote').value
+      })
+    });
+    $('stockMsg').className = r.ok ? 'msg-ok' : 'msg-err';
+    $('stockMsg').textContent = r.ok ? `Đã ghi nhận phiếu ${r.body.tx_type} (${r.body.qty_change > 0 ? '+' : ''}${r.body.qty_change}).` : `Lỗi: ${r.body?.error || r.status}`;
+    if (r.ok) { $('rQty').value = ''; $('rNote').value = ''; await loadStockAndAlerts(); }
+  };
+
+  loadAll();
+})();
+</script>
+{% endblock %}

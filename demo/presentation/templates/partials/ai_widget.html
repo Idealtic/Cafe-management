@@ -1,0 +1,64 @@
+<!-- Widget Trợ lý AI Hỏi đáp dữ liệu (Read-only + Offline Fallback) — Chủ quản: Hoàng -->
+<div class="card-box" id="aiWidgetBox">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <h3 style="margin:0;font-size:15px">Trợ lý AI Hỏi đáp dữ liệu (UC-14)</h3>
+    <span class="badge badge-info" id="aiModeBadge">Read-only · Sẵn sàng</span>
+  </div>
+  <p style="font-size:12px;color:#475569;margin:0 0 8px">
+    Chỉ đọc CSDL (<code>SELECT-only</code>), tự động dùng <code>OfflineRuleEngineAdapter</code> khi ngắt mạng (NFR-03).
+  </p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+    <button type="button" class="btn ai-chip" data-q="Doanh thu và số đơn đã thanh toán là bao nhiêu?">Doanh thu?</button>
+    <button type="button" class="btn ai-chip" data-q="Top món bán chạy nhất?">Top món?</button>
+    <button type="button" class="btn ai-chip" data-q="Nguyên liệu nào đang sắp hết dưới ngưỡng tồn thấp?">Tồn kho thấp?</button>
+    <button type="button" class="btn ai-chip" data-q="Tình hình ca làm việc và lệch quỹ gần đây?">Ca &amp; Quỹ?</button>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:10px">
+    <input id="aiQuestionInput" class="input-std" style="flex:1" placeholder="Hỏi về doanh thu, top món, tồn kho..." />
+    <button type="button" class="btn btn-primary" id="aiAskBtn">Hỏi AI</button>
+  </div>
+  <div id="aiAnswerBox" style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:6px;padding:10px;min-height:140px;white-space:pre-wrap;font-size:13px;line-height:1.5">
+    Chọn câu hỏi gợi ý hoặc nhập câu hỏi bất kỳ để truy vấn số liệu thực tế từ SQLite.
+  </div>
+</div>
+<script>
+(() => {
+  const qInput = document.getElementById('aiQuestionInput');
+  const askBtn = document.getElementById('aiAskBtn');
+  const ansBox = document.getElementById('aiAnswerBox');
+  const badge = document.getElementById('aiModeBadge');
+
+  async function askAI(q) {
+    const question = (q || qInput.value || '').trim();
+    if (!question) return;
+    qInput.value = question;
+    ansBox.textContent = 'Đang truy vấn ReadOnlyAnalyticsRepository...';
+    const fromEl = document.getElementById('repFrom');
+    const toEl = document.getElementById('repTo');
+    const payload = {
+      question,
+      date_from: fromEl ? fromEl.value : null,
+      date_to: toEl ? toEl.value : null
+    };
+    const r = await fetch('/api/ai/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      ansBox.textContent = 'Lỗi: ' + (data.detail || data.error || r.status);
+      return;
+    }
+    badge.textContent = data.mode === 'ONLINE' ? 'ONLINE (Gemini)' : 'OFFLINE_FALLBACK (NFR-03)';
+    badge.className = 'badge ' + (data.mode === 'ONLINE' ? 'badge-ok' : 'badge-warn');
+    ansBox.textContent = data.answer;
+  }
+
+  askBtn.onclick = () => askAI();
+  qInput.addEventListener('keydown', e => { if (e.key === 'Enter') askAI(); });
+  document.querySelectorAll('.ai-chip').forEach(btn => {
+    btn.onclick = () => askAI(btn.dataset.q);
+  });
+})();
+</script>

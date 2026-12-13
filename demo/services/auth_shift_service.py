@@ -1,0 +1,140 @@
+"""AuthShiftService (Tầng Application Service — UC-11 & Xác thực RBAC).
+
+Điều phối luồng đăng nhập, mở ca và đóng ca đối soát quỹ với giao dịch BEGIN IMMEDIATE,
+chặn đóng ca khi còn đơn mở (NEW/PENDING/PREPARING/READY) và ngăn mở 2 ca OPEN song song.
+"""
+from __future__ import annotations
+
+import sqlite3
+from typing import Any, Callable, Dict, Optional
+
+from demo.domain.models import DomainError, compute_shift_reconciliation
+from demo.repositories.shift_repo import ShiftRepoError, ShiftRepository
+
+
+class AuthShiftService:
+    def __init__(
+        self,
+        conn: sqlite3.Connection,
+        repo: ShiftRepository,
+        password_verifier: Callable[[str, str], bool],
+        token_creator: Callable[[Dict[str, Any]], str],
+        token_revoker: Callable[[Optional[str]], None],
+    ):
+        self.conn = conn
+        self.repo = repo
+        self._verify_password = password_verifier
+        self._create_token = token_creator
+        self._revoke_token = token_revoker
+
+    def _begin_immediate(self) -> None:
+        if self.conn.in_transaction:
+            self.conn.commit()
+        self.conn.execute("BEGIN IMMEDIATE")
+
+    def _safe_rollback(self) -> None:
+        if self.conn.in_transaction:
+            self.conn.rollback()
+
+    def login(self, username: str, password: str) -> Dict[str, Any]:
+        emp = self.repo.find_employee_by_username(username)
+        if not emp or not emp["is_active"] or not self._verify_password(password, emp["password_hash"]):
+            raise DomainError("INVALID_CREDENTIALS", 401, detail="Sai tài khoản hoặc mật khẩu.")
+        user_payload = {
+            "employee_id": int(emp["employee_id"]),
+            "username": emp["username"],
+            "full_name": emp["full_name"],
+            "role": emp["role"],
+        }
+        token = self._create_token(user_payload)
+        return {"user": user_payload, "token": token}
+
+    def logout(self, token: Optional[str]) -> None:
+        self._revoke_token(token)
+
+    def get_current_open_shift(self) -> Optional[Dict[str, Any]]:
+        shift = self.repo.get_open_shift_raw()
+        if not shift:
+            return None
+        metrics = self.repo.get_shift_payment_metrics(int(shift["shift_id"]))
+        recon = compute_shift_reconciliation(
+            float(shift["opening_cash"]), metrics["cash_sales"], metrics["cash_sales"]
+        )
+        shift.update(metrics)
+        shift["expected_cash"] = recon["expected_cash"]
+        return shift
+
+    def get_shift_dashboard(self, limit: int = 12) -> Dict[str, Any]:
+        return {
+            "current_shift": self.get_current_open_shift(),
+            "recent_shifts": self.repo.list_recent_shifts(limit=limit),
+        }
+
+    def open_shift(self, employee_id: int, opening_cash: float, note: Optional[str] = None) -> Dict[str, Any]:
+        if opening_cash < 0:
+            raise DomainError("INVALID_OPENING_CASH", 422, detail="Tiền quỹ đầu ca không được âm.")
+        self._begin_immediate()
+        try:
+            existing = self.repo.get_open_shift_raw()
+            if existing is not None:
+                raise DomainError("SHIFT_ALREADY_OPEN", 409, shift_id=existing["shift_id"])
+            shift_id = self.repo.insert_open_shift(employee_id, opening_cash, note)
+            self.conn.commit()
+        except ShiftRepoError as exc:
+            self._safe_rollback()
+            raise DomainError(exc.code, exc.status, **exc.extra)
+        except DomainError:
+            self._safe_rollback()
+            raise
+        except Exception:
+            self._safe_rollback()
+            raise
+        return self.get_current_open_shift() or {"shift_id": shift_id, "status": "OPEN"}
+
+    def close_shift(self, employee_id: int, actual_cash: float, note: Optional[str] = None) -> Dict[str, Any]:
+        if actual_cash < 0:
+            raise DomainError("INVALID_ACTUAL_CASH", 422, detail="Tiền thực tế kiểm đếm không được âm.")
+        self._begin_immediate()
+        try:
+            current = self.repo.get_open_shift_raw()
+            if current is None:
+                raise DomainError("NO_OPEN_SHIFT", 409, detail="Không có ca nào đang mở.")
+            shift_id = int(current["shift_id"])
+
+            open_orders = self.repo.count_open_orders_in_shift(shift_id)
+            if open_orders > 0:
+                raise DomainError(
+                    "OPEN_ORDERS_REMAIN",
+                    409,
+                    open_orders=open_orders,
+                    detail=f"Còn {open_orders} đơn hàng đang mở (chờ thanh toán hoặc đang pha chế KDS). Vui lòng hoàn tất hoặc hủy trước khi đóng ca.",
+                )
+
+            metrics = self.repo.get_shift_payment_metrics(shift_id)
+            recon = compute_shift_reconciliation(
+                float(current["opening_cash"]), metrics["cash_sales"], actual_cash
+            )
+            expected_cash = recon["expected_cash"]
+            variance = recon["variance"]
+            clean_note = (note or "").strip()
+            if variance != 0 and not clean_note:
+                raise DomainError(
+                    "VARIANCE_NOTE_REQUIRED",
+                    422,
+                    expected_cash=expected_cash,
+                    variance=variance,
+                    detail="Phát hiện lệch quỹ — bắt buộc nhập giải trình vào ghi chú.",
+                )
+            if self.repo.mark_shift_closed(
+                shift_id, employee_id, expected_cash, actual_cash, variance, clean_note
+            ) != 1:
+                raise DomainError("NO_OPEN_SHIFT", 409)
+            self.conn.commit()
+            closed = self.repo.get_shift_by_id(shift_id)
+            return closed or {"shift_id": shift_id, "status": "CLOSED", "variance": variance}
+        except DomainError:
+            self._safe_rollback()
+            raise
+        except Exception:
+            self._safe_rollback()
+            raise

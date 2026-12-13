@@ -1,0 +1,224 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
+  <diagram id="subsystems_overview_payment_ai" name="subsystems_overview_payment_ai">
+    <mxGraphModel dx="1200" dy="890" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="890" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FRAME" value="Tổng quan 4 Subsystems &amp;amp; Chi tiết PaymentSubsystem / AIAssistantSubsystem" style="shape=umlFrame;whiteSpace=wrap;html=1;width=590;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="860" as="geometry" />
+        </mxCell>
+        <mxCell id="CALL_CHK" value="&lt;b&gt;«service» OrderCheckoutService&lt;/b&gt;&lt;br&gt;(Điều phối UC-06 Thanh toán &amp;amp; UC-08 Void)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="50" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="CALL_INV_REF" value="&lt;b&gt;«interface» IInventoryService&lt;/b&gt;&lt;br&gt;&lt;i&gt;→ InventorySubsystem (M4)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="390" y="50" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="CALL_NOT_REF" value="&lt;b&gt;«interface» INotificationService&lt;/b&gt;&lt;br&gt;&lt;i&gt;→ NotificationSubsystem (M2)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="640" y="50" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="CALL_AI_RTR" value="&lt;b&gt;«controller» AIRouter&lt;/b&gt;&lt;br&gt;(SCR-06: UC-14 Hỏi đáp AI)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="910" y="50" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="«use»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="CALL_CHK" target="CALL_INV_REF">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-10" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="«use»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CALL_CHK" target="CALL_NOT_REF">
+          <mxGeometry relative="1" as="geometry" x="0.35">
+            <mxPoint as="offset" x="0" y="-10" />
+            <Array as="points">
+              <mxPoint x="370" y="100" />
+              <mxPoint x="370" y="120" />
+              <mxPoint x="750" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I_PAY" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="550" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="I_PAY_h" value="«interface»&lt;br&gt;IPaymentService" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="550" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="I_PAY_o" value="+ createPayment(orderId: int, method: PaymentMethod, amount: Decimal) : PaymentResult&lt;br&gt;+ verifyCallback(transactionRef: str, signature: str) : bool&lt;br&gt;+ refundPayment(paymentId: int, reason: str) : RefundResult" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="190" width="550" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="I_AI" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="620" y="150" width="550" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="I_AI_h" value="«interface»&lt;br&gt;IAIAssistantService" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="620" y="150" width="550" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="I_AI_o" value="+ askAnalyticsQuestion(question: str, dateRange: DateRange) : AIAnswerDTO&lt;br&gt;+ buildReadOnlyContext(dateRange: DateRange) : AnalyticsContextDTO&lt;br&gt;&lt;i&gt;{Read-only SELECT — không ghi DB, không bảng AIChatLog}&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="620" y="190" width="550" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="«use»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.3;exitY=1.0;exitDx=0;exitDy=0;entryX=0.17;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CALL_CHK" target="I_PAY">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="26" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="«use»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.76;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CALL_AI_RTR" target="I_AI">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="26" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SUB_PAY_tab" value="«subsystem» PaymentSubsystem (Phân hệ M3)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="310" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SUB_PAY" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="340" width="550" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="P_PAY" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="360" width="510" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="P_PAY_h" value="«subsystem proxy»&lt;br&gt;PaymentSubsystemProxy" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="360" width="510" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="P_PAY_a" value="- processorFactory: PaymentProcessorFactory&lt;br&gt;- discountFactory: DiscountRuleFactory" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="400" width="510" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="P_PAY_o" value="+ createPayment(orderId, method, amount) : PaymentResult&lt;br&gt;+ verifyCallback(transactionRef, signature) : bool&lt;br&gt;+ refundPayment(paymentId, reason) : RefundResult" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="440" width="510" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="PAY_PFAC" value="&lt;b&gt;PaymentProcessorFactory&lt;/b&gt;&lt;br&gt;+ create(method) : IPaymentProcessor" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="540" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="PAY_DFAC" value="&lt;b&gt;DiscountRuleFactory&lt;/b&gt;&lt;br&gt;+ create(type) : IDiscountRule&lt;br&gt;&lt;i&gt;(Percent | Fixed | Loyalty)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="320" y="540" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="PAY_CASH" value="&lt;b&gt;CashPaymentProcessor&lt;/b&gt;&lt;br&gt;&lt;i&gt;realizes IPaymentProcessor&lt;/i&gt;&lt;br&gt;(Tiền mặt nội bộ LAN)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="640" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="PAY_QR" value="&lt;b&gt;VietQRPaymentAdapter&lt;/b&gt;&lt;br&gt;&lt;i&gt;realizes IPaymentProcessor&lt;/i&gt;&lt;br&gt;(Mock QR + Callback ≤ 5s)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="310" y="640" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="«realize»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.82;exitY=0.0;exitDx=0;exitDy=0;entryX=0.796;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_PAY" target="I_PAY">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="36" y="-4" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="delegates" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.24;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_PAY" target="PAY_PFAC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="-32" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="delegates" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.76;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_PAY" target="PAY_DFAC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="34" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="«create»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.45;exitY=1.0;exitDx=0;exitDy=0;entryX=0.47;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PAY_PFAC" target="PAY_CASH">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="-30" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="«create»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.25;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PAY_PFAC" target="PAY_QR">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="0" y="-10" />
+            <Array as="points">
+              <mxPoint x="230" y="610" />
+              <mxPoint x="370" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SUB_AI_tab" value="«subsystem» AIAssistantSubsystem (Phân hệ M7 — Read-only)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="620" y="310" width="420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SUB_AI" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="620" y="340" width="550" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="P_AI" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="640" y="360" width="510" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="P_AI_h" value="«subsystem proxy»&lt;br&gt;AIAssistantProxy" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="640" y="360" width="510" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="P_AI_a" value="- llmFactory: LLMProviderFactory&lt;br&gt;- analyticsRepo: ReadOnlyAnalyticsRepository" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="640" y="400" width="510" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="P_AI_o" value="+ askAnalyticsQuestion(question, dateRange) : AIAnswerDTO&lt;br&gt;+ buildReadOnlyContext(dateRange) : AnalyticsContextDTO" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="640" y="440" width="510" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="AI_FAC" value="&lt;b&gt;LLMProviderFactory&lt;/b&gt;&lt;br&gt;+ create(hasApiKey) : ILLMProvider" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="640" y="540" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="AI_DTO" value="&lt;b&gt;«DTO» AnalyticsContextDTO&lt;/b&gt;&lt;br&gt;Doanh thu, Top món, Kho thấp&lt;br&gt;&lt;i&gt;(Dữ liệu tổng hợp JSON)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="910" y="540" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="AI_GEM" value="&lt;b&gt;GeminiLLMAdapter&lt;/b&gt;&lt;br&gt;&lt;i&gt;realizes ILLMProvider&lt;/i&gt;&lt;br&gt;(Timeout ≤ 5s, Read-only)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="640" y="640" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AI_OFF" value="&lt;b&gt;OfflineRuleEngineAdapter&lt;/b&gt;&lt;br&gt;&lt;i&gt;realizes ILLMProvider&lt;/i&gt;&lt;br&gt;(Offline Fallback NFR-03)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="900" y="640" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="«realize»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.86;exitY=0.0;exitDx=0;exitDy=0;entryX=0.834;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_AI" target="I_AI">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="36" y="-4" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="uses" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;endArrow=open;endFill=0;endSize=9;exitX=0.24;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_AI" target="AI_FAC">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="-22" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="builds" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.76;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_AI" target="AI_DTO">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="24" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="«create»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.45;exitY=1.0;exitDx=0;exitDy=0;entryX=0.47;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="AI_FAC" target="AI_GEM">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="-30" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="«create»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.25;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="AI_FAC" target="AI_OFF">
+          <mxGeometry relative="1" as="geometry" x="0.0">
+            <mxPoint as="offset" x="0" y="-10" />
+            <Array as="points">
+              <mxPoint x="820" y="610" />
+              <mxPoint x="960" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="REPO_PAY" value="&lt;b&gt;«repository» PaymentRepository&lt;/b&gt;&lt;br&gt;SQLite ACID (payments, orders, promotions)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="780" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="EXT_PAY" value="&lt;b&gt;«external system» PaymentGateway&lt;/b&gt;&lt;br&gt;VietQR Payment API (HTTPS ≤ 5s)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="330" y="780" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="EXT_LLM" value="&lt;b&gt;«external system» LLMProviderAPI&lt;/b&gt;&lt;br&gt;Google Gemini API (HTTPS ≤ 5s)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="620" y="780" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="REPO_RO" value="&lt;b&gt;«repository» ReadOnlyAnalyticsRepository&lt;/b&gt;&lt;br&gt;SQLite &lt;b&gt;SELECT-only&lt;/b&gt; (NFR-02)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="900" y="780" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="SQL ACID" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PAY_CASH" target="REPO_PAY">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="34" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="HTTPS / REST" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.55;exitY=1.0;exitDx=0;exitDy=0;entryX=0.47;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PAY_QR" target="EXT_PAY">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="46" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="HTTPS / JSON" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.48;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="AI_GEM" target="EXT_LLM">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="44" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="SELECT only" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=1.0;exitY=0.85;exitDx=0;exitDy=0;entryX=0.9;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_AI" target="REPO_RO">
+          <mxGeometry relative="1" as="geometry" x="-0.1">
+            <mxPoint as="offset" x="-42" y="0" />
+            <Array as="points">
+              <mxPoint x="1160" y="470" />
+              <mxPoint x="1160" y="760" />
+              <mxPoint x="1140" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
