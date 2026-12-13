@@ -222,13 +222,13 @@
           <mxGeometry x="120" y="1080" width="90" height="50" as="geometry" />
         </mxCell>
         <mxCell id="D_MGR" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="220" y="1050" width="90" height="80" as="geometry" />
+          <mxGeometry x="220" y="1050" width="90" height="98" as="geometry" />
         </mxCell>
         <mxCell id="D_MGR_h" value="Manager" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="220" y="1050" width="90" height="30" as="geometry" />
         </mxCell>
         <mxCell id="D_MGR_o" value="+voidOrder()&lt;br&gt;+approveClose()&lt;br&gt;+manageBOM()" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
-          <mxGeometry x="220" y="1080" width="90" height="50" as="geometry" />
+          <mxGeometry x="220" y="1080" width="90" height="68" as="geometry" />
         </mxCell>
         <mxCell id="D_ORD" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="360" y="1060" width="320" height="270" as="geometry" />

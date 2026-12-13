@@ -19,12 +19,16 @@ router = APIRouter()
 templates = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))
 
 
-class CheckoutIn(BaseModel):
+class CheckoutQuoteIn(BaseModel):
     order_id: int
-    method: PaymentMethod = PaymentMethod.CASH
-    cash_received: Optional[float] = Field(default=None, ge=0)
+    version: int = Field(..., ge=1, strict=True)
     voucher_code: Optional[str] = None
     redeem_points: int = Field(default=0, ge=0)
+
+
+class CheckoutIn(CheckoutQuoteIn):
+    method: PaymentMethod = PaymentMethod.CASH
+    cash_received: Optional[float] = Field(default=None, ge=0, strict=True, allow_inf_nan=False)
     simulate_timeout: bool = False
 
 
@@ -83,6 +87,18 @@ def list_paid_orders(
     return svc.list_paid_orders(limit=limit)
 
 
+@router.post("/api/payments/quote")
+def api_payment_quote(
+    body: CheckoutQuoteIn,
+    user=Depends(require_role("CASHIER", "MANAGER")),
+    svc: OrderCheckoutService = Depends(get_checkout_service),
+):
+    try:
+        return svc.quote_checkout(body.order_id, body.version, body.voucher_code, body.redeem_points)
+    except CheckoutError as exc:
+        return _err(exc)
+
+
 @router.post("/api/payments/checkout")
 def api_checkout(
     body: CheckoutIn,
@@ -92,6 +108,7 @@ def api_checkout(
     try:
         return svc.checkoutOrder(
             orderId=body.order_id,
+            version=body.version,
             method=body.method,
             employeeId=int(user["employee_id"]),
             cash_received=body.cash_received,

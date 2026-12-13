@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="arch_5tier_mvc" name="arch_5tier_mvc">
-    <mxGraphModel dx="1200" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="940" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1480" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="FRAME" value="Kiến trúc Layered 5 Tầng + Web Client–Server + MVC" style="shape=umlFrame;whiteSpace=wrap;html=1;width=460;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="910" as="geometry" />
+        <mxCell id="FRAME" value="Kiến trúc Cafe POS • Demo hiện tại và mô hình mục tiêu" style="shape=umlFrame;whiteSpace=wrap;html=1;width=460;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1180" height="1430" as="geometry" />
         </mxCell>
         <mxCell id="L1_tab" value="«layer» 1. Presentation (Web MVC — FastAPI + Jinja2)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
           <mxGeometry x="30" y="60" width="420" height="30" as="geometry" />
@@ -117,7 +117,7 @@
         <mxCell id="XC_DI" value="&lt;b&gt;IoC / DI Container&lt;/b&gt;&lt;br&gt;&lt;i&gt;FastAPI Depends()&lt;/i&gt;&lt;br&gt;&lt;br&gt;• Register / Resolve / Dispose&lt;br&gt;• Request-scoped get_db()&lt;br&gt;• Tiêm Interface I...&lt;br&gt;• Dễ Mock kiểm thử (NFR-06)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="970" y="510" width="180" height="160" as="geometry" />
         </mxCell>
-        <mxCell id="XC_RULES" value="&lt;b&gt;Phụ thuộc trong demo&lt;/b&gt;&lt;br&gt;&lt;br&gt;Router → Service&lt;br&gt;Service → Luật miền&lt;br&gt;Service → Repository&lt;br&gt;Repository → SQLite&lt;br&gt;&lt;br&gt;Service điều phối giao dịch trên kết nối dùng chung.&lt;br&gt;Router không gọi repository." style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="XC_RULES" value="&lt;b&gt;Phụ thuộc trong demo&lt;/b&gt;&lt;br&gt;Router → Service&lt;br&gt;Service → Luật miền&lt;br&gt;Repository → SQLite&lt;br&gt;&lt;br&gt;&lt;b&gt;Khác phân tầng chặt:&lt;/b&gt; Service dùng Repository và điều phối giao dịch qua kết nối dùng chung. Domain không gọi Repository." style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="970" y="700" width="180" height="170" as="geometry" />
         </mxCell>
         <mxCell id="e4" value="«use» (Gọi qua Service / Interface I...)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.75;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="L1" target="L2">
@@ -130,9 +130,9 @@
             <mxPoint as="offset" x="-120" y="-2" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" value="«use» Repository" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitY=1.0;exitDx=0;exitDy=0;entryY=0.0;entryDx=0;entryDy=0;exitX=0.99;entryX=0.99;" edge="1" parent="1" source="L2" target="L4">
+        <mxCell id="e6" value="Service dùng Repository" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.8;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitY=1.0;exitDx=0;exitDy=0;entryY=0.0;entryDx=0;entryDy=0;exitX=0.99;entryX=0.99;" edge="1" parent="1" source="L2" target="L4">
           <mxGeometry relative="1" as="geometry" x="0.79">
-            <mxPoint as="offset" x="-65" y="-2" />
+            <mxPoint as="offset" x="-86" y="-2" />
             <Array as="points">
               <mxPoint x="924" y="420" />
               <mxPoint x="924" y="580" />
@@ -158,6 +158,53 @@
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" x="0" y="-10" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="as_is" value="A. Demo hiện tại • Các mũi tên mô tả quan hệ sử dụng đang có" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=none;strokeColor=none;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="42" width="880" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="target_title" value="B. Kiến trúc mục tiêu • Phân tầng qua cổng nghiệp vụ" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="935" width="1140" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="target_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fillColor=#F8FAFC;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="30" y="969" width="1140" height="438" as="geometry" />
+        </mxCell>
+        <mxCell id="T1" value="&lt;b&gt;1. Presentation&lt;/b&gt;&lt;br&gt;Router và View gọi ca sử dụng" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="64" y="991" width="470" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="T2" value="&lt;b&gt;2. Application&lt;/b&gt;&lt;br&gt;Service điều phối ca sử dụng" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="64" y="1069" width="470" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="T3" value="&lt;b&gt;3. Domain&lt;/b&gt;&lt;br&gt;Quy tắc, cổng lưu trữ và cổng giao dịch" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="64" y="1147" width="470" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="T4" value="&lt;b&gt;4. Data Access&lt;/b&gt;&lt;br&gt;SQLite repository hiện thực cổng Domain" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="64" y="1225" width="470" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="T5" value="&lt;b&gt;5. Infrastructure&lt;/b&gt;&lt;br&gt;CSDL SQLite và kết nối" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="64" y="1303" width="470" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="target_0" value="gọi ca sử dụng" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="T1" target="T2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="78" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="target_1" value="dùng cổng và quy tắc" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="T2" target="T3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="78" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="target_2" value="hiện thực cổng" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="T4" target="T3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="78" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="target_3" value="dùng hạ tầng" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="T4" target="T5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="78" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="target_explain" value="&lt;b&gt;Phụ thuộc mã nguồn&lt;/b&gt;&lt;br&gt;&lt;br&gt;Application chỉ biết hợp đồng do Domain sở hữu. Data Access phụ thuộc hợp đồng để hiện thực; Domain độc lập với SQLite.&lt;br&gt;&lt;br&gt;&lt;b&gt;Luồng chạy&lt;/b&gt;&lt;br&gt;&lt;br&gt;Router → Service → cổng Domain → adapter Data Access → SQLite. DI liên kết cổng với adapter tại điểm lắp ghép. Service mở và chốt giao dịch qua cổng giao dịch.&lt;br&gt;&lt;br&gt;Mục tiêu thiết kế theo nguyên tắc không vượt tầng. Demo ở phần A vẫn có phụ thuộc trực tiếp được đánh dấu đỏ." style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=14;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=20;spacingRight=20;" vertex="1" parent="1">
+          <mxGeometry x="570" y="1014" width="560" height="310" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

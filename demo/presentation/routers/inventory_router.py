@@ -3,12 +3,12 @@ from __future__ import annotations
 
 from decimal import Decimal
 from pathlib import Path
-from typing import List, Optional
+from typing import Annotated, List, Optional
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 from demo.dependencies import get_catalog_service, require_role
 from demo.domain.models import DomainError
@@ -23,10 +23,13 @@ class CategoryIn(BaseModel):
     display_order: int = 0
 
 
+ProductText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
 class ProductCreateIn(BaseModel):
     category_id: int
-    sku: str = Field(..., min_length=1)
-    name: str = Field(..., min_length=1)
+    sku: ProductText
+    name: ProductText
     base_price: float = Field(..., ge=0)
     is_topping: bool = False
     is_available: bool = True
@@ -34,8 +37,8 @@ class ProductCreateIn(BaseModel):
 
 class ProductUpdateIn(BaseModel):
     category_id: Optional[int] = None
-    sku: Optional[str] = None
-    name: Optional[str] = None
+    sku: Optional[ProductText] = None
+    name: Optional[ProductText] = None
     base_price: Optional[float] = Field(default=None, ge=0)
     is_topping: Optional[bool] = None
     is_available: Optional[bool] = None

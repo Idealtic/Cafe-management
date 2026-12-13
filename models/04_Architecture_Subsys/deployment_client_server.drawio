@@ -53,8 +53,8 @@
         <mxCell id="C_APP" value="&lt;b&gt;2. Application &amp;amp; 4 Subsystems (DI Depends):&lt;/b&gt;&lt;br&gt;• OrderCheckoutService &amp;nbsp;|&amp;nbsp; PaymentSubsystem (Adapter/Factory)&lt;br&gt;• InventorySubsystem (BOM/ACID) &amp;nbsp;|&amp;nbsp; Notification (Observer)&lt;br&gt;• AIAssistantSubsystem (Read-only SELECT + Offline Fallback)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="410" y="210" width="340" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="C_FALLBACK" value="&lt;b&gt;Offline Fallback (NFR-03):&lt;/b&gt; Timeout &amp;gt; 5s / mất mạng&lt;br&gt;→ Tiền mặt (CASH) &amp;amp; OfflineRuleEngineAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
-          <mxGeometry x="410" y="310" width="340" height="50" as="geometry" />
+        <mxCell id="C_FALLBACK" value="&lt;b&gt;VietQR mô phỏng nội bộ&lt;/b&gt; · 5 giây chỉ cho tạo mã&lt;br&gt;QR PENDING → nhận và xác thực xác nhận mới chốt&lt;br&gt;AI ngoại tuyến dùng OfflineRuleEngineAdapter" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="310" width="340" height="60" as="geometry" />
         </mxCell>
         <mxCell id="C_DOM" value="&lt;b&gt;3. Domain&lt;/b&gt; • Kiểu dữ liệu, trạng thái KDS,&lt;br&gt;tính giá và đối soát ca" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="410" y="380" width="340" height="50" as="geometry" />
@@ -68,10 +68,10 @@
         <mxCell id="N_PAYGW" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
           <mxGeometry x="960" y="140" width="210" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="N_PAYGW_t" value="«external system»&lt;br&gt;PaymentGateway" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="N_PAYGW_t" value="«external system»&lt;br&gt;PaymentGateway thật • tương lai" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="970" y="160" width="180" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="A_PAYGW" value="&lt;b&gt;VietQR Payment API&lt;/b&gt;&lt;br&gt;(Mock Callback Demo)&lt;br&gt;&lt;br&gt;• Tạo mã QR động&lt;br&gt;• Xác nhận chữ ký&lt;br&gt;• Timeout cấu hình ≤ 5s" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="A_PAYGW" value="&lt;b&gt;Ngoài phạm vi demo&lt;/b&gt;&lt;br&gt;• Nhận callback hợp lệ rồi chốt&lt;br&gt;• Chưa rõ đã thu thì đối soát trước khi thu lại" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="970" y="210" width="180" height="100" as="geometry" />
         </mxCell>
         <mxCell id="N_LLM" value="" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.06;darkOpacity2=0.12;size=14;flipH=1;fontFamily=Arial;fontSize=12;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;" vertex="1" parent="1">
@@ -103,7 +103,7 @@
             <mxPoint as="offset" x="0" y="0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e5" value="HTTPS / REST&lt;br&gt;(VietQR Adapter)" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=0;startArrow=open;startFill=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.3333;exitDx=0;exitDy=0;entryX=0;entryY=0.5556;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_APP" target="N_PAYGW">
+        <mxCell id="e5" value="Tích hợp tương lai" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;startArrow=open;startFill=0;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.3333;exitDx=0;exitDy=0;entryX=0;entryY=0.5556;entryDx=0;entryDy=0;" edge="1" parent="1" source="C_APP" target="N_PAYGW">
           <mxGeometry relative="1" as="geometry" x="0.14">
             <mxPoint as="offset" x="0" y="-20" />
           </mxGeometry>
@@ -117,7 +117,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e7" value="Timeout &amp;gt; 5s&lt;br&gt;/ Offline" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.5;labelBackgroundColor=#FEF2F2;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0;exitY=0.7368;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="N_LLM" target="C_FALLBACK">
+        <mxCell id="e7" value="AI timeout / ngoại tuyến" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.5;labelBackgroundColor=#FEF2F2;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0;exitY=0.7368;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="N_LLM" target="C_FALLBACK">
           <mxGeometry relative="1" as="geometry" x="-0.58">
             <mxPoint as="offset" x="6" y="-20" />
             <Array as="points">

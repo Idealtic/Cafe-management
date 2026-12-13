@@ -23,8 +23,8 @@ class AIAskIn(BaseModel):
 @router.post("/api/ai/ask")
 def api_ai_ask(
     body: AIAskIn,
-    ai_svc: IAIAssistantService = Depends(get_ai_service),
     user=Depends(require_role("MANAGER")),
+    ai_svc: IAIAssistantService = Depends(get_ai_service),
 ):
     today = date.today()
     d_from = body.date_from or (today - timedelta(days=30)).isoformat()

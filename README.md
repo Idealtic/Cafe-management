@@ -32,6 +32,14 @@ uvicorn demo.main:app --reload
 ```
 Mở trình duyệt tại: **http://127.0.0.1:8000**
 
+Nếu đang giữ tệp SQLite từ bản cũ dùng SHA-256, tài khoản cũ cần đặt lại mật khẩu trước khi dùng. Máy chủ ghi cảnh báo khi phát hiện định dạng này. Để chạy với bộ tài khoản demo bên dưới và giữ nguyên dữ liệu cũ, chọn một đường dẫn **chưa có tệp** trước khi khởi động.
+
+```powershell
+$env:CAFE_DB_PATH = Join-Path $PWD "demo/db/cafe_demo_pr18.db"
+uvicorn demo.main:app --reload
+```
+
+
 *(Tùy chọn: để bật chế độ AI Online với Google Gemini, đặt biến môi trường `GEMINI_API_KEY`; nếu không cấu hình hoặc ngắt Internet, hệ thống tự động dùng `OfflineRuleEngineAdapter` trả số liệu thật từ SQLite chỉ đọc. Khi triển khai nhiều worker hoặc production, đặt `CAFE_SESSION_SECRET`, `VIETQR_HMAC_SECRET` và `CAFE_ALLOW_MOCK_VIETQR=0`.)*
 
 ## 3. Tài khoản Demo theo RBAC (PBKDF2-HMAC-SHA256 kèm salt riêng)
@@ -62,4 +70,9 @@ Từ thư mục gốc, chạy kiểm thử trên SQLite trong bộ nhớ hoặc 
 python -B -m unittest discover -s tests -v
 ```
 
-Nếu có Node.js, chạy thêm `node --test tests/pos.test.cjs` để kiểm tra thao tác lưu và đổi khách trên giao diện POS với DOM mô phỏng.
+Nếu có Node.js, chạy thêm `node --test tests/pos.test.cjs tests/payment.test.cjs` để kiểm tra thao tác lưu và đổi khách trên giao diện POS với DOM mô phỏng.
+
+
+### Gọi API thanh toán
+
+Lấy mã đơn và `version` tại `GET /api/orders/unpaid`. Gửi cả `order_id` và `version` khi gọi `POST /api/payments/quote` hoặc `POST /api/payments/checkout` cho tiền mặt và tạo QR. Khi nhận HTTP 409 `ORDER_VERSION_CONFLICT`, tải lại danh sách và xác nhận lại đơn cùng khách hàng trước khi báo giá hoặc thu tiền. Với `CASH`, trường `cash_received` phải là số tiền thực nhận. Thiếu trường này trả HTTP 422. Xác nhận VietQR mô phỏng vẫn dùng mã tham chiếu QR.

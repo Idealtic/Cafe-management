@@ -203,8 +203,8 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e24" value="Đọc nháp / ghi&lt;br&gt;PAID, PENDING" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.94;exitY=0.25;exitDx=0;exitDy=0;entryX=0.45;entryY=1.0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="P15" target="D2">
-          <mxGeometry relative="1" as="geometry" x="0.72">
-            <mxPoint as="offset" x="15" y="12" />
+          <mxGeometry relative="1" as="geometry" x="0.17">
+            <mxPoint as="offset" x="-58" y="0" />
             <Array as="points">
               <mxPoint x="570" y="680" />
               <mxPoint x="570" y="450" />

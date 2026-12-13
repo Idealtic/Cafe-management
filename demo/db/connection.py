@@ -1,10 +1,13 @@
 """Tầng Infrastructure / Database connection & bootstrap (SQLite3 ACID & Read-only)."""
 from __future__ import annotations
 
+import logging
 import os
 import sqlite3
 from pathlib import Path
 from typing import Optional
+
+logger = logging.getLogger("uvicorn.error")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -88,6 +91,19 @@ def init_db(db_path: Optional[str | Path] = None, seed: bool = True, force_reset
             needs_init = row is None
             if not needs_init:
                 _upgrade_existing_db(conn)
+                legacy_passwords = conn.execute(
+                    """
+                    SELECT COUNT(*) FROM employees
+                    WHERE is_active = 1 AND length(password_hash) = 64
+                      AND lower(password_hash) NOT GLOB '*[^0-9a-f]*'
+                    """
+                ).fetchone()[0]
+                if legacy_passwords:
+                    logger.warning(
+                        "CSDL %s có %d tài khoản đang dùng băm SHA-256 cũ và cần đặt lại mật khẩu. "
+                        "Để chạy demo với tài khoản mẫu, đặt CAFE_DB_PATH trỏ tới tệp mới.",
+                        path, legacy_passwords,
+                    )
         finally:
             conn.close()
 

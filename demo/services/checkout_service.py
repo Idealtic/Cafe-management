@@ -145,9 +145,43 @@ class OrderCheckoutService:
     def _mark_payment_failed(self, payment_id: int) -> None:
         self._begin_immediate()
         try:
-            self.repo.fail_pending_payment(payment_id)
+            if self.repo.fail_pending_payment(payment_id) == 1:
+                self.repo.clear_failed_qr_preview(payment_id)
             self.conn.commit()
         except Exception:
+            self._safe_rollback()
+
+    def _get_checkout_order(self, orderId: int, version: int) -> Dict[str, Any]:
+        order = self.repo.get_order_detail(orderId)
+        if not order:
+            raise CheckoutError("ORDER_NOT_FOUND", 404)
+        if order["payment_status"] != "UNPAID" or order["status"] != "NEW":
+            raise CheckoutError(
+                "ORDER_ALREADY_PROCESSED",
+                409,
+                status=order["status"],
+                payment_status=order["payment_status"],
+            )
+        if order["shift_status"] != "OPEN":
+            raise CheckoutError("SHIFT_CLOSED", 409, detail="Ca làm việc đã đóng.")
+        if order["version"] != version:
+            raise CheckoutError(
+                "ORDER_VERSION_CONFLICT", 409,
+                detail="Đơn hoặc khách hàng đã thay đổi. Tải lại đơn trước khi thanh toán.",
+            )
+        if not order["items"]:
+            raise CheckoutError("EMPTY_ORDER", 422)
+        return order
+
+    def quote_checkout(
+        self, order_id: int, version: int, voucher_code: Optional[str], redeem_points: int
+    ) -> Dict[str, Any]:
+        self.conn.execute("BEGIN")
+        try:
+            order = self._get_checkout_order(order_id, version)
+            _, discount, _, final_amount = self._compute_pricing(order, voucher_code, redeem_points)
+            return {"order_id": order_id, "version": version, "final_amount": float(final_amount), "discount_amount": float(discount)}
+        finally:
             self._safe_rollback()
 
     def list_unpaid_orders(self) -> List[Dict[str, Any]]:
@@ -164,6 +198,7 @@ class OrderCheckoutService:
         orderId: int,
         method: PaymentMethod,
         employeeId: int,
+        version: int,
         cash_received: Optional[float] = None,
         voucher_code: Optional[str] = None,
         redeem_points: int = 0,
@@ -173,20 +208,9 @@ class OrderCheckoutService:
         self._begin_immediate()
         try:
             # Bước 2: Đọc và kiểm tra trạng thái đơn, ca, voucher & điểm bên trong transaction
-            order = self.repo.get_order_detail(orderId)
-            if not order:
-                raise CheckoutError("ORDER_NOT_FOUND", 404)
-            if order["payment_status"] != "UNPAID" or order["status"] != "NEW":
-                raise CheckoutError(
-                    "ORDER_ALREADY_PROCESSED",
-                    409,
-                    status=order["status"],
-                    payment_status=order["payment_status"],
-                )
-            if order["shift_status"] != "OPEN":
-                raise CheckoutError("SHIFT_CLOSED", 409, detail="Ca làm việc đã đóng.")
-            if not order["items"]:
-                raise CheckoutError("EMPTY_ORDER", 422)
+            order = self._get_checkout_order(orderId, version)
+            if method == PaymentMethod.CASH and cash_received is None:
+                raise CheckoutError("CASH_RECEIVED_REQUIRED", 422, detail="Nhập số tiền khách thực đưa.")
 
             promo_id, total_discount, pts, final_amount = self._compute_pricing(order, voucher_code, redeem_points)
 
@@ -229,14 +253,14 @@ class OrderCheckoutService:
                 }
 
             # ---- NHÁNH CASH (ACID Pay-first 7 bước ngay lập tức) ----
-            if cash_received is not None and Decimal(str(cash_received)) < final_amount:
+            if Decimal(str(cash_received)) < final_amount:
                 raise CheckoutError(
                     "INSUFFICIENT_CASH",
                     400,
                     final_amount=float(final_amount),
                     detail="Tiền khách đưa nhỏ hơn số tiền phải thanh toán.",
                 )
-            change = float(Decimal(str(cash_received)) - final_amount) if cash_received is not None else 0.0
+            change = float(Decimal(str(cash_received)) - final_amount)
             points_earned = int(final_amount // POINTS_PER_VND) if order["customer_code"] != "C00" else 0
 
             # Bước 3: trừ kho BOM nguyên tử (atomic conditional UPDATE)
@@ -385,6 +409,7 @@ class OrderCheckoutService:
                 "ORDER_AMOUNT_CHANGED",
                 "VOUCHER_EXHAUSTED",
                 "VOUCHER_EXPIRED",
+                "VOUCHER_MIN_AMOUNT",
                 "INVALID_VOUCHER",
                 "INSUFFICIENT_POINTS",
             ):
@@ -483,8 +508,7 @@ class OrderCheckoutService:
                 int(order["order_id"]), order.get("table_code") or "Mang về", dtos
             )
             alerts = self.inventory_svc.getLowStockAlerts()
-            if alerts:
-                self.notification_svc.alertLowStock(alerts)
+            self.notification_svc.alertLowStock(alerts)
         except Exception:
             # Lỗi thông báo không được làm hỏng kết quả thanh toán đã COMMIT
             pass

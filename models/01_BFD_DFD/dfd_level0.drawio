@@ -236,8 +236,8 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e28" value="Khóa món hết" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.75;exitY=0.08;exitDx=0;exitDy=0;entryX=0.18;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="P2" target="D1">
-          <mxGeometry relative="1" as="geometry" x="0.78">
-            <mxPoint as="offset" x="20" y="12" />
+          <mxGeometry relative="1" as="geometry" x="-0.28">
+            <mxPoint as="offset" x="-52" y="-6" />
             <Array as="points">
               <mxPoint x="430" y="870" />
               <mxPoint x="540" y="870" />

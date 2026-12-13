@@ -96,8 +96,7 @@ class CatalogService:
         except InventoryRepoError as exc:
             raise DomainError(exc.code, exc.status, **exc.extra)
         alerts = self.inventory_svc.getLowStockAlerts()
-        if alerts:
-            self.notification_svc.alertLowStock(alerts)
+        self.notification_svc.alertLowStock(alerts)
         return {
             "tx_id": tx.tx_id,
             "ingredient_id": tx.ingredient_id,

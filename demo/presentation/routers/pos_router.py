@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional, Union
+from typing import Annotated, Any, Dict, List, Literal, Optional, Union
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -22,6 +22,13 @@ def _err(e: DomainError) -> JSONResponse:
 
 
 # ---------------- schemas ----------------
+ProductId = Annotated[int, Field(strict=True, gt=0)]
+
+
+class ToppingIn(BaseModel):
+    product_id: ProductId
+
+
 class ItemIn(BaseModel):
     product_id: int
     size_code: str = "S"
@@ -29,7 +36,7 @@ class ItemIn(BaseModel):
     sugar_level: Union[int, str, None] = "100%"
     ice_level: Union[int, str, None] = "100%"
     note: Optional[str] = None
-    toppings: List[Any] = []
+    toppings: List[ProductId | ToppingIn] = Field(default_factory=list)
 
 
 class OrderIn(BaseModel):
@@ -61,7 +68,7 @@ def _norm_items(items: List[ItemIn]) -> List[Dict[str, Any]]:
     for it in items:
         d = it.model_dump()
         d["toppings"] = [
-            {"product_id": int(t["product_id"] if isinstance(t, dict) else t)}
+            {"product_id": t.product_id if isinstance(t, ToppingIn) else t}
             for t in it.toppings
         ]
         out.append(d)

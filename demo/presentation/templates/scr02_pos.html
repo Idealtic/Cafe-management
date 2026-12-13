@@ -121,12 +121,24 @@
   const normPct = v => { if (v === null || v === undefined || String(v).trim() === '') return '100%'; const s = String(v).trim(); return s.endsWith('%') ? s : (s + '%'); };
   let orderVersion, saving = false, pendingCreate;
   // Bỏ qua phản hồi của bàn hoặc khách cũ khi thu ngân đã đổi lượt bán.
-  let orderRequest, customerRequest;
+  let orderRequest, customerRequest, selection = 0;
+  let mustReselect = false;
   function changeSelection() {
+    selection += 1;
     orderRequest = customerRequest = null;
     pendingCreate = null;
     $('btnReloadOrder').hidden = true;
     $('phone').value = '';
+  }
+  function resetSale() {
+    changeSelection();
+    mustReselect = false;
+    orderVersion = null;
+    S.orderId = null;
+    S.cart = [];
+    S.dirty = false;
+    S.customer = {customer_id:1, customer_code:'C00', full_name:'Khách vãng lai', loyalty_points:0};
+    $('custInfo').textContent = 'Khách vãng lai (C00)';
   }
   async function customerApi(url, options) {
     const request = Symbol();
@@ -143,29 +155,36 @@
   }
   async function onTable(t) {
     if (saving) return;
-    changeSelection();
     if (S.xfer) return doTransfer(t);
-    S.tableId = t.table_id; S.orderType = 'DINE_IN'; S.orderId = null; S.cart = []; S.dirty = false; say('');
-    S.customer = {customer_id:1, customer_code:'C00', full_name:'Khách vãng lai', loyalty_points:0};
-    $('custInfo').textContent = 'Khách vãng lai (C00)';
+    resetSale();
+    S.tableId = t.table_id;
+    S.orderType = 'DINE_IN';
+    say('');
     const draft = t.open_orders.find(o => o.status === 'NEW' && o.payment_status === 'UNPAID');
     if (draft) await loadOrder(draft.order_id);
     renderAll();
   }
   async function loadOrder(id) {
     const request = Symbol();
+    const expectedTable = S.tableId;
+    const expectedType = S.orderType;
     orderRequest = request;
     let r;
     try {
       r = await api('/api/pos/orders/' + id);
       if (orderRequest !== request) return false;
     } catch {
-      if (orderRequest === request) say('Không thể tải đơn. Hãy chọn lại bàn.');
+      if (orderRequest === request) await discardOrderContext('Không thể tải đơn. Hãy chọn lại bàn hoặc lượt mang về.');
       return false;
     } finally {
       if (orderRequest === request) orderRequest = null;
     }
-    if (!r.ok) { say(errText(r.body)); return false; }
+    const order = r.body;
+    if (!r.ok || !order || order.order_id !== id || order.order_type !== expectedType
+      || order.table_id !== expectedTable || order.status !== 'NEW' || order.payment_status !== 'UNPAID') {
+      await discardOrderContext('Đơn đã chuyển bàn, kết thúc hoặc không còn khớp. Hãy chọn lại bàn hoặc lượt mang về.');
+      return false;
+    }
     $('btnReloadOrder').hidden = true;
     S.orderId = id;
     orderVersion = r.body.version;
@@ -185,11 +204,23 @@
     S.dirty = false;
     return true;
   }
-  $('btnTakeaway').onclick = () => { if (saving) return; changeSelection();
-    S.customer = {customer_id:1, customer_code:'C00', full_name:'Khách vãng lai'};
-    $('custInfo').textContent = 'Khách vãng lai (C00)';
+  async function discardOrderContext(message) {
+    resetSale();
+    S.tableId = null;
+    S.xfer = null;
+    $('xferHint').textContent = '';
+    mustReselect = true;
+    renderAll();
+    say(message);
+    try { await loadTables(); }
+    catch { /* Giữ yêu cầu chọn lại, kể cả khi chưa tải được danh sách bàn. */ }
+  }
+  $('btnTakeaway').onclick = () => {
+    if (saving) return;
+    resetSale();
     S.xfer = null; $('xferHint').textContent = '';
-    S.tableId = null; S.orderType = 'TAKEAWAY'; S.orderId = null; S.cart = []; S.dirty = false; say(''); renderAll(); };
+    S.tableId = null; S.orderType = 'TAKEAWAY'; say(''); renderAll();
+  };
   function startXfer(mode) {
     if (saving) return;
     if (!S.tableId) return say('Hãy chọn bàn nguồn trước.');
@@ -199,13 +230,30 @@
   $('btnMove').onclick = () => startXfer('MOVE');
   $('btnMerge').onclick = () => startXfer('MERGE');
   async function doTransfer(t) {
-    const r = await api('/api/tables/transfer', {method:'POST', body:JSON.stringify({source_table_id:S.tableId, target_table_id:t.table_id, mode:S.xfer})});
+    const mode = S.xfer;
     S.xfer = null; $('xferHint').textContent = '';
+    const requestedSelection = selection;
+    const r = await api('/api/tables/transfer', {method:'POST', body:JSON.stringify({
+      source_table_id:S.tableId, target_table_id:t.table_id, mode
+    })});
+    if (requestedSelection !== selection) {
+      if (r.ok) await loadTables();
+      return;
+    }
     if (!r.ok) return say(errText(r.body));
-    S.tableId = t.table_id; await loadTables();
-    const nt = S.tables.find(x => x.table_id === t.table_id); const d = nt && nt.open_orders.find(o => o.status === 'NEW');
-    S.orderId = null; S.cart = []; if (d) await loadOrder(d.order_id);
-    renderAll(); say('Đã ' + (r.body.mode === 'MOVE' ? 'chuyển' : 'gộp') + ' bàn.', false);
+    resetSale();
+    const destinationSelection = selection;
+    S.tableId = t.table_id;
+    S.orderType = 'DINE_IN';
+    renderAll();
+    await loadTables();
+    if (destinationSelection !== selection) return;
+    const destination = S.tables.find(table => table.table_id === t.table_id);
+    const draft = destination?.open_orders.find(order => order.status === 'NEW' && order.payment_status === 'UNPAID');
+    if (draft && !await loadOrder(draft.order_id)) return;
+    if (destinationSelection !== selection) return;
+    renderAll();
+    say('Đã ' + (r.body.mode === 'MOVE' ? 'chuyển' : 'gộp') + ' bàn.', false);
   }
   // ---------- menu ----------
   async function loadMenu() {
@@ -228,6 +276,7 @@
   }
   function addProduct(p) {
     if (saving || orderRequest) return;
+    if (mustReselect) return say('Hãy chọn lại bàn hoặc lượt mang về trước khi thêm món.');
     const defSize = (p.sizes && p.sizes.length) ? p.sizes[0] : 'S';
     const ex = S.cart.find(c => c.product_id === p.product_id && c.size_code === defSize && !c.toppings.length && c.sugar_level === '100%' && c.ice_level === '100%');
     if (ex) ex.quantity++; else S.cart.push({product_id:p.product_id, name:p.name, base:p.base_price, size_code:defSize, quantity:1, sugar_level:'100%', ice_level:'100%', toppings:[]});
@@ -275,6 +324,7 @@
     finally { saving = false; $('cart').inert = false; }
   }
   async function persistOrder() {
+    if (mustReselect) { say('Hãy chọn lại bàn hoặc lượt mang về trước khi lưu.'); return false; }
     if (!S.cart.length) { say(ERR.EMPTY_ORDER); return false; }
     if (!S.orderId && S.orderType === 'DINE_IN' && !S.tableId) { say(ERR.TABLE_REQUIRED); return false; }
     let r;
@@ -309,10 +359,20 @@
   $('btnCancel').onclick = () => { if (saving) return; $('cancelReason').value = ''; $('cancelDlg').showModal(); };
   $('cancelOk').onclick = async ev => {
     const reason = $('cancelReason').value.trim();
-    if (!reason) { ev.preventDefault(); return; }
-    const r = await api('/api/orders/' + S.orderId + '/cancel', {method:'POST', body:JSON.stringify({reason})});
+    if (!reason || !S.orderId || saving) { ev.preventDefault(); return; }
+    const requestedSelection = selection;
+    const orderId = S.orderId;
+    const r = await api('/api/orders/' + orderId + '/cancel', {method:'POST', body:JSON.stringify({reason})});
+    if (selection !== requestedSelection || S.orderId !== orderId) {
+      if (r.ok) await loadTables();
+      return;
+    }
     if (!r.ok) return say(errText(r.body));
-    S.orderId = null; S.cart = []; S.dirty = false; say('Đã hủy đơn.', false); await loadTables(); renderCart();
+    resetSale();
+    S.xfer = null; $('xferHint').textContent = '';
+    say('Đã hủy đơn.', false);
+    renderCart();
+    await loadTables();
   };
   // ---------- khách thành viên (UC-13, API của Sơn) ----------
   $('btnCust').onclick = async () => {

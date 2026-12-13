@@ -53,7 +53,7 @@ class PaymentRepository:
     def list_unpaid_orders(self) -> List[Dict[str, Any]]:
         return self._all(
             """
-            SELECT o.order_id, o.order_code, o.order_type, o.status, o.payment_status,
+            SELECT o.order_id, o.order_code, o.order_type, o.status, o.payment_status, o.version,
                    o.subtotal_amount, o.discount_amount, o.final_amount, o.created_at,
                    t.table_code, c.customer_code, c.full_name AS customer_name,
                    c.loyalty_points AS customer_points
@@ -148,8 +148,25 @@ class PaymentRepository:
                 (status, payment_id),
             )
 
-    def fail_pending_payment(self, payment_id: int) -> None:
-        self.conn.execute("UPDATE payments SET status='FAILED' WHERE payment_id=? AND status='PENDING'", (payment_id,))
+    def fail_pending_payment(self, payment_id: int) -> int:
+        return self.conn.execute(
+            "UPDATE payments SET status='FAILED' WHERE payment_id=? AND status='PENDING'", (payment_id,)
+        ).rowcount
+
+    def clear_failed_qr_preview(self, payment_id: int) -> None:
+        self.conn.execute(
+            """
+            UPDATE orders
+            SET promotion_id = NULL, discount_amount = 0, points_redeemed = 0,
+                final_amount = ROUND(subtotal_amount * (1 + vat_rate))
+            WHERE order_id = (SELECT order_id FROM payments WHERE payment_id = ?)
+              AND status = 'NEW' AND payment_status = 'UNPAID'
+              AND NOT EXISTS (
+                SELECT 1 FROM payments p WHERE p.order_id = orders.order_id AND p.status = 'PENDING'
+              )
+            """,
+            (payment_id,),
+        )
 
     def claim_pending_payment(self, payment_id: int, paid_at: str) -> int:
         cur = self.conn.execute(

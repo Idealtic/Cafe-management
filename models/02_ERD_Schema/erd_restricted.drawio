@@ -1,6 +1,6 @@
 <mxfile compressed="false" host="app.diagrams.net" agent="Draw.io">
   <diagram id="erd-restricted" name="ERD_Restricted_13Entities">
-    <mxGraphModel dx="1528" dy="745" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1528" dy="745" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1860" pageHeight="1200" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -26,10 +26,10 @@
           <mxGeometry height="165" width="290" x="640" y="380" as="geometry" />
         </mxCell>
         <mxCell id="r_payment" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;" value="&lt;b&gt;Payment&lt;/b&gt;&lt;hr&gt;&lt;u&gt;payment_id&lt;/u&gt;&lt;br&gt;order_id, method, amount,&lt;br&gt;status, gateway_ref, paid_at" vertex="1">
-          <mxGeometry height="90" width="215" x="1410" y="340" as="geometry" />
+          <mxGeometry height="90" width="238" x="1410" y="340" as="geometry" />
         </mxCell>
         <mxCell id="r_promo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;" value="&lt;b&gt;Promotion&lt;/b&gt;&lt;hr&gt;&lt;u&gt;promotion_id&lt;/u&gt;&lt;br&gt;voucher_code (UQ), name,&lt;br&gt;discount_type, discount_value,&lt;br&gt;min_order_amount, valid_from, valid_to, is_active,&lt;br&gt;max_usage, used_count" vertex="1">
-          <mxGeometry height="135" width="235" x="1410" y="520" as="geometry" />
+          <mxGeometry height="145" width="265" x="1410" y="520" as="geometry" />
         </mxCell>
         <mxCell id="r_orderitem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=6;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;" value="&lt;b&gt;OrderItem&lt;/b&gt;&lt;hr&gt;&lt;u&gt;order_item_id&lt;/u&gt;&lt;br&gt;order_id, product_id, parent_order_item_id,&lt;br&gt;quantity, size_code, sugar_level, ice_level,&lt;br&gt;unit_price_at_order, discount_rate_at_order,&lt;br&gt;item_status, note" vertex="1">
           <mxGeometry height="140" width="270" x="650" y="680" as="geometry" />
