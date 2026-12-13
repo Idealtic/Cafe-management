@@ -2,10 +2,11 @@
 
 Cung cấp:
 - get_db(): chia sẻ đúng 1 sqlite3.Connection trong suốt vòng đời 1 HTTP request (Register/Resolve/Dispose)
-- hash_password(), create_session_token(), decode_session_token()
+- hash_password(), verify_password(), create_session_token(), decode_session_token(), revoke_session_token()
 - get_current_user(), get_optional_user(), require_role(*roles)
 - Providers cho 4 Subsystems (IPaymentService, IInventoryService, INotificationService, IAIAssistantService)
-  và OrderCheckoutService thông qua Constructor Injection.
+  và toàn bộ Application Services (OrderCheckoutService, AuthShiftService, PosKdsService,
+  CatalogService, CustomerService, ReportService) thông qua Constructor Injection.
 """
 from __future__ import annotations
 
@@ -14,9 +15,13 @@ import hashlib
 import hmac
 import json
 import os
+import secrets
 import sqlite3
+import threading
+import time
 from decimal import Decimal
 from typing import Any, Callable, Dict, Generator, List, Optional
+from uuid import uuid4
 
 from fastapi import Depends, HTTPException, Request
 
@@ -35,23 +40,64 @@ from demo.services.interfaces import (
 )
 
 SESSION_COOKIE = "cafe_session"
-_SESSION_SECRET = os.environ.get("CAFE_SESSION_SECRET", "cafe-pos-mi3120-offline-secret-2026").encode("utf-8")
+SESSION_TTL_SECONDS = int(os.environ.get("CAFE_SESSION_TTL_SECONDS", "43200"))
+_PBKDF2_ITERATIONS = 200_000
+
+
+def _load_session_secret() -> bytes:
+    env_secret = os.environ.get("CAFE_SESSION_SECRET", "").strip()
+    if env_secret:
+        return env_secret.encode("utf-8")
+    return secrets.token_bytes(32)
+
+
+_SESSION_SECRET: bytes = _load_session_secret()
+_REVOKED_TOKENS: Dict[str, float] = {}
+_REVOKED_LOCK = threading.Lock()
 
 
 # =============================================================================
 # SECURITY & RBAC (NFR-02)
 # =============================================================================
-def hash_password(plain: str) -> str:
-    """Băm mật khẩu một chiều SHA-256 khớp database/seed_cafe.sql."""
-    return hashlib.sha256(plain.encode("utf-8")).hexdigest()
+def hash_password(
+    plain: str,
+    *,
+    salt: Optional[bytes] = None,
+    iterations: int = _PBKDF2_ITERATIONS,
+) -> str:
+    """Băm mật khẩu PBKDF2-HMAC-SHA256 kèm salt ngẫu nhiên 16 byte."""
+    salt_bytes = salt if salt is not None else secrets.token_bytes(16)
+    dk = hashlib.pbkdf2_hmac("sha256", plain.encode("utf-8"), salt_bytes, iterations)
+    return f"pbkdf2_sha256${iterations}${salt_bytes.hex()}${dk.hex()}"
 
 
 def verify_password(plain: str, password_hash: str) -> bool:
-    return hmac.compare_digest(hash_password(plain), password_hash)
+    try:
+        algo, iter_str, salt_hex, dk_hex = password_hash.split("$", 3)
+        if algo != "pbkdf2_sha256":
+            return False
+        iterations = int(iter_str)
+        salt_bytes = bytes.fromhex(salt_hex)
+        expected_dk = bytes.fromhex(dk_hex)
+    except Exception:
+        return False
+    actual_dk = hashlib.pbkdf2_hmac("sha256", plain.encode("utf-8"), salt_bytes, iterations)
+    return hmac.compare_digest(actual_dk, expected_dk)
 
 
-def create_session_token(payload: Dict[str, Any]) -> str:
-    raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+def _prune_revoked_locked(now: float) -> None:
+    expired = [jti for jti, exp in _REVOKED_TOKENS.items() if exp <= now]
+    for jti in expired:
+        _REVOKED_TOKENS.pop(jti, None)
+
+
+def create_session_token(payload: Dict[str, Any], ttl_seconds: int = SESSION_TTL_SECONDS) -> str:
+    now = time.time()
+    token_payload = dict(payload)
+    token_payload["iat"] = int(now)
+    token_payload["exp"] = int(now) + int(ttl_seconds)
+    token_payload["jti"] = uuid4().hex
+    raw = json.dumps(token_payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     b64 = base64.urlsafe_b64encode(raw).decode("ascii")
     sig = hmac.new(_SESSION_SECRET, b64.encode("ascii"), hashlib.sha256).hexdigest()
     return f"{b64}.{sig}"
@@ -67,9 +113,35 @@ def decode_session_token(token: Optional[str]) -> Optional[Dict[str, Any]]:
     try:
         raw = base64.urlsafe_b64decode(b64.encode("ascii"))
         data = json.loads(raw.decode("utf-8"))
-        return data if isinstance(data, dict) and "employee_id" in data else None
     except Exception:
         return None
+    if not isinstance(data, dict) or "employee_id" not in data or "exp" not in data or "jti" not in data:
+        return None
+    now = time.time()
+    try:
+        exp = float(data["exp"])
+    except (TypeError, ValueError):
+        return None
+    if exp <= now:
+        return None
+    with _REVOKED_LOCK:
+        _prune_revoked_locked(now)
+        if str(data["jti"]) in _REVOKED_TOKENS:
+            return None
+    return data
+
+
+def revoke_session_token(token: Optional[str]) -> None:
+    data = decode_session_token(token)
+    if not data:
+        return
+    with _REVOKED_LOCK:
+        _prune_revoked_locked(time.time())
+        _REVOKED_TOKENS[str(data["jti"])] = float(data["exp"])
+
+
+def extract_request_token(request: Request) -> Optional[str]:
+    return request.cookies.get(SESSION_COOKIE) or request.headers.get("X-Session-Token")
 
 
 # =============================================================================
@@ -84,14 +156,13 @@ def get_db() -> Generator[sqlite3.Connection, None, None]:
 
 
 def get_optional_user(request: Request, db: sqlite3.Connection = Depends(get_db)) -> Optional[Dict[str, Any]]:
-    token = request.cookies.get(SESSION_COOKIE) or request.headers.get("X-Session-Token")
+    from demo.repositories.shift_repo import ShiftRepository
+
+    token = extract_request_token(request)
     data = decode_session_token(token)
     if not data:
         return None
-    row = db.execute(
-        "SELECT employee_id, username, full_name, role, is_active FROM employees WHERE employee_id = ?",
-        (data["employee_id"],),
-    ).fetchone()
+    row = ShiftRepository(db).find_active_employee_by_id(int(data["employee_id"]))
     if row is None or not row["is_active"]:
         return None
     return {
@@ -134,6 +205,9 @@ class _NoOpNotificationService(INotificationService):
     def alertLowStock(self, alerts: List[LowStockAlertDTO]) -> None:
         return None
 
+    def feed(self, role: str, since: int = 0) -> Dict[str, Any]:
+        return {"events": [], "last_id": since}
+
 
 class _FallbackInventoryService(IInventoryService):
     def checkAvailability(self, items: List[OrderItemDTO]) -> AvailabilityResult:
@@ -143,9 +217,14 @@ class _FallbackInventoryService(IInventoryService):
         return []
 
     def restockIngredient(
-        self, ingredientId: int, qty: Decimal, employeeId: int, note: str
+        self,
+        ingredientId: int,
+        qty: Decimal,
+        employeeId: int,
+        note: str,
+        tx_type: str = "RESTOCK",
     ) -> InventoryTransaction:
-        return InventoryTransaction(None, ingredientId, "RESTOCK", qty, employeeId, note=note)
+        return InventoryTransaction(None, ingredientId, tx_type, qty, employeeId, note=note)
 
     def refundByVoidOrder(self, orderId: int, employeeId: int) -> List[InventoryTransaction]:
         return []
@@ -207,6 +286,64 @@ def get_checkout_service(
         inventory_svc=inventory_svc,
         notification_svc=notification_svc,
     )
+
+
+def get_auth_shift_service(db: sqlite3.Connection = Depends(get_db)):
+    from demo.repositories.shift_repo import ShiftRepository
+    from demo.services.auth_shift_service import AuthShiftService
+
+    return AuthShiftService(
+        conn=db,
+        repo=ShiftRepository(db),
+        password_verifier=verify_password,
+        token_creator=create_session_token,
+        token_revoker=revoke_session_token,
+    )
+
+
+def get_pos_kds_service(
+    db: sqlite3.Connection = Depends(get_db),
+    inventory_svc: IInventoryService = Depends(get_inventory_service),
+    notification_svc: INotificationService = Depends(get_notification_service),
+):
+    from demo.repositories.pos_kds_repo import PosKdsRepository
+    from demo.services.pos_kds_service import PosKdsService
+
+    return PosKdsService(
+        conn=db,
+        repo=PosKdsRepository(db),
+        inventory_svc=inventory_svc,
+        notification_svc=notification_svc,
+    )
+
+
+def get_catalog_service(
+    db: sqlite3.Connection = Depends(get_db),
+    inventory_svc: IInventoryService = Depends(get_inventory_service),
+    notification_svc: INotificationService = Depends(get_notification_service),
+):
+    from demo.repositories.inventory_repo import InventoryRepository
+    from demo.services.catalog_service import CatalogService
+
+    return CatalogService(
+        repo=InventoryRepository(db),
+        inventory_svc=inventory_svc,
+        notification_svc=notification_svc,
+    )
+
+
+def get_customer_service(db: sqlite3.Connection = Depends(get_db)):
+    from demo.repositories.customer_repo import CustomerRepository
+    from demo.services.customer_service import CustomerService
+
+    return CustomerService(repo=CustomerRepository(db))
+
+
+def get_report_service(db: sqlite3.Connection = Depends(get_db)):
+    from demo.repositories.report_repo import ReportRepository
+    from demo.services.report_service import ReportService
+
+    return ReportService(repo=ReportRepository(db))
 
 
 def get_ai_service() -> Generator[IAIAssistantService, None, None]:

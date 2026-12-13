@@ -1,6 +1,7 @@
 """SCR-04 — Thanh toán, Hóa đơn & Void (UC-06, UC-07, UC-08). Chủ quản: Hoàng."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Optional
 
@@ -9,10 +10,10 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
-from demo.dependencies import get_checkout_service, get_db, require_role
+from demo.dependencies import get_checkout_service, require_role
 from demo.domain.models import PaymentMethod
-from demo.repositories.payment_repo import PaymentRepository
 from demo.services.checkout_service import CheckoutError, OrderCheckoutService
+from demo.services.payment_service import VietQRGatewayAPI
 
 router = APIRouter()
 templates = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))
@@ -30,6 +31,10 @@ class CheckoutIn(BaseModel):
 class VietQRCallbackIn(BaseModel):
     transaction_ref: str = Field(..., min_length=1)
     signature: str = Field(..., min_length=1)
+
+
+class VietQRMockTriggerIn(BaseModel):
+    transaction_ref: str = Field(..., min_length=1)
 
 
 class VoidIn(BaseModel):
@@ -54,18 +59,28 @@ def payment_page(
 
 
 @router.get("/api/orders/unpaid")
-def list_unpaid_orders(db=Depends(get_db), user=Depends(require_role("CASHIER", "MANAGER"))):
-    return PaymentRepository(db).list_unpaid_orders()
+def list_unpaid_orders(
+    svc: OrderCheckoutService = Depends(get_checkout_service),
+    user=Depends(require_role("CASHIER", "MANAGER")),
+):
+    return svc.list_unpaid_orders()
 
 
 @router.get("/api/payments/promotions")
-def list_active_promotions(db=Depends(get_db), user=Depends(require_role("CASHIER", "MANAGER"))):
-    return PaymentRepository(db).list_active_promotions()
+def list_active_promotions(
+    svc: OrderCheckoutService = Depends(get_checkout_service),
+    user=Depends(require_role("CASHIER", "MANAGER")),
+):
+    return svc.list_active_promotions()
 
 
 @router.get("/api/orders/paid")
-def list_paid_orders(limit: int = 50, db=Depends(get_db), user=Depends(require_role("CASHIER", "MANAGER"))):
-    return PaymentRepository(db).list_paid_orders(limit=limit)
+def list_paid_orders(
+    limit: int = 50,
+    svc: OrderCheckoutService = Depends(get_checkout_service),
+    user=Depends(require_role("CASHIER", "MANAGER")),
+):
+    return svc.list_paid_orders(limit=limit)
 
 
 @router.post("/api/payments/checkout")
@@ -98,6 +113,26 @@ def api_vietqr_callback(
         return svc.handleVietQRCallback(
             transaction_ref=body.transaction_ref,
             signature=body.signature,
+            employeeId=int(user["employee_id"]),
+        )
+    except CheckoutError as exc:
+        return _err(exc)
+
+
+@router.post("/api/payments/vietqr/mock-callback")
+def api_vietqr_mock_callback(
+    body: VietQRMockTriggerIn,
+    svc: OrderCheckoutService = Depends(get_checkout_service),
+    user=Depends(require_role("CASHIER", "MANAGER")),
+):
+    """Trình giả lập webhook cổng VietQR phía server cho môi trường demo LAN offline (không lộ secret ra trình duyệt)."""
+    if os.environ.get("CAFE_ALLOW_MOCK_VIETQR", "1") != "1":
+        return JSONResponse({"error": "MOCK_DISABLED"}, status_code=404)
+    sig = VietQRGatewayAPI.simulateWebhookSignature(body.transaction_ref)
+    try:
+        return svc.handleVietQRCallback(
+            transaction_ref=body.transaction_ref,
+            signature=sig,
             employeeId=int(user["employee_id"]),
         )
     except CheckoutError as exc:

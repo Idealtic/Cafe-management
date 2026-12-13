@@ -196,9 +196,9 @@
 
   $('btnMockCallback').onclick = async () => {
     if (!pendingQR) return;
-    const r = await api('/api/payments/vietqr/callback', {
+    const r = await api('/api/payments/vietqr/mock-callback', {
       method: 'POST',
-      body: JSON.stringify({ transaction_ref: pendingQR.gateway_ref, signature: pendingQR.mock_signature })
+      body: JSON.stringify({ transaction_ref: pendingQR.gateway_ref })
     });
     if (!r.ok) {
       $('payMsg').className = 'msg-err';

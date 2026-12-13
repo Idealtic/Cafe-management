@@ -140,3 +140,54 @@ class InsufficientStockError(Exception):
     def __init__(self, missing_items: List[Dict[str, Any]], message: str = "INSUFFICIENT_STOCK"):
         super().__init__(message)
         self.missing_items = missing_items
+
+
+class DomainError(Exception):
+    """Lỗi nghiệp vụ chuẩn ở tầng Domain/Application Service."""
+
+    def __init__(self, code: str, http_status: int = 400, **extra: Any):
+        super().__init__(code)
+        self.code = code
+        self.status = http_status
+        self.extra = extra
+
+
+# =============================================================================
+# DOMAIN RULES & CONSTANTS (Tầng 3 Domain — tách khỏi Repository/Presentation)
+# =============================================================================
+SIZE_SURCHARGE: Dict[str, int] = {"S": 0, "STD": 0, "M": 5000, "L": 10000}
+VAT_RATE: float = 0.08
+OPEN_ORDER_STATUSES = ("NEW", "PENDING", "PREPARING", "READY")
+KDS_TRANSITIONS: Dict[str, str] = {
+    "PENDING": "PREPARING",
+    "PREPARING": "READY",
+    "READY": "SERVED",
+}
+
+
+def calculate_unit_price(base_price: float, size_code: str) -> float:
+    """Tính đơn giá đồ uống theo kích cỡ (phụ thu S/STD +0đ, M +5.000đ, L +10.000đ)."""
+    return float(base_price) + float(SIZE_SURCHARGE[size_code])
+
+
+def calculate_lines_subtotal(lines: List[Dict[str, Any]]) -> float:
+    """Tính tổng tiền hàng trước giảm giá và VAT từ danh sách dòng món đã định giá."""
+    return float(
+        sum(
+            line["quantity"] * (line["unit_price"] + sum(t["unit_price"] for t in line["toppings"]))
+            for line in lines
+        )
+    )
+
+
+def calculate_order_final_amount(subtotal: float, discount: float = 0.0, vat_rate: float = VAT_RATE) -> int:
+    """Tính tổng thanh toán sau giảm giá và thuế VAT (làm tròn đồng)."""
+    taxable = max(0.0, float(subtotal) - float(discount))
+    return int(round(taxable * (1.0 + float(vat_rate))))
+
+
+def compute_shift_reconciliation(opening_cash: float, cash_sales: float, actual_cash: float) -> Dict[str, float]:
+    """Tính quỹ tiền mặt lý thuyết và chênh lệch khi đóng ca (UC-11)."""
+    expected_cash = round(float(opening_cash) + float(cash_sales), 2)
+    variance = round(float(actual_cash) - expected_cash, 2)
+    return {"expected_cash": expected_cash, "variance": variance}

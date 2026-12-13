@@ -15,7 +15,7 @@
 {% if not user %}
 <div class="card-box login-wrap">
   <h2 style="margin-top:0">Đăng nhập Hệ thống Cafe POS (RBAC)</h2>
-  <p style="font-size:13px;color:#475569">Mật khẩu mặc định của tài khoản demo: <code>123456</code></p>
+  <p style="font-size:13px;color:#475569">Chọn nhanh tên tài khoản và nhập mật khẩu theo <code>README.md</code>.</p>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
     <button type="button" class="btn q-acc" data-u="manager01">Manager (manager01)</button>
     <button type="button" class="btn q-acc" data-u="cashier01">Cashier (cashier01)</button>
@@ -23,7 +23,7 @@
   </div>
   <form id="loginForm" style="display:flex;flex-direction:column;gap:8px">
     <input id="lUser" class="input-std" placeholder="Tên đăng nhập" required />
-    <input id="lPass" type="password" class="input-std" placeholder="Mật khẩu" value="123456" required />
+    <input id="lPass" type="password" class="input-std" placeholder="Mật khẩu" required />
     <button type="submit" class="btn btn-primary">Đăng nhập</button>
     <div id="loginMsg"></div>
   </form>
@@ -31,7 +31,7 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  document.querySelectorAll('.q-acc').forEach(b => b.onclick = () => { $('lUser').value = b.dataset.u; $('lPass').value = '123456'; });
+  document.querySelectorAll('.q-acc').forEach(b => b.onclick = () => { $('lUser').value = b.dataset.u; $('lPass').focus(); });
   $('loginForm').onsubmit = async ev => {
     ev.preventDefault();
     const r = await fetch('/api/auth/login', {
@@ -148,7 +148,7 @@
       });
       const d = await r.json();
       $('shiftMsg').className = r.ok ? 'msg-ok' : 'msg-err';
-      $('shiftMsg').textContent = r.ok ? `Đã mở ca #${d.shift_id}.` : `Lỗi: ${d.error || d.detail}`;
+      $('shiftMsg').textContent = r.ok ? `Đã mở ca #${d.shift_id}.` : `Lỗi: ${d.detail || d.error}`;
       if (r.ok) loadShifts();
     };
   }

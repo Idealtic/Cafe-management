@@ -92,6 +92,12 @@ class PaymentRepository:
             (voucher_code.strip(),),
         )
 
+    def get_promotion_by_id(self, promotion_id: int) -> Optional[Dict[str, Any]]:
+        return self._one(
+            "SELECT * FROM promotions WHERE promotion_id = ?",
+            (promotion_id,),
+        )
+
     def list_active_promotions(self) -> List[Dict[str, Any]]:
         return self._all(
             "SELECT promotion_id, voucher_code, name, discount_type, discount_value, min_order_amount "
@@ -142,6 +148,20 @@ class PaymentRepository:
                 (status, payment_id),
             )
 
+    def claim_pending_payment(self, payment_id: int, paid_at: str) -> int:
+        cur = self.conn.execute(
+            "UPDATE payments SET status = 'SUCCESS', paid_at = ? WHERE payment_id = ? AND status = 'PENDING'",
+            (paid_at, payment_id),
+        )
+        return int(cur.rowcount)
+
+    def invalidate_pending_payments(self, order_id: int) -> int:
+        cur = self.conn.execute(
+            "UPDATE payments SET status = 'FAILED' WHERE order_id = ? AND status = 'PENDING'",
+            (order_id,),
+        )
+        return int(cur.rowcount)
+
     def save_draft_discount_preview(
         self,
         order_id: int,
@@ -167,8 +187,8 @@ class PaymentRepository:
         points_redeemed: int,
         points_earned: int,
         final_amount: float,
-    ) -> None:
-        self.conn.execute(
+    ) -> int:
+        cur = self.conn.execute(
             """
             UPDATE orders
             SET payment_status = 'PAID',
@@ -179,18 +199,45 @@ class PaymentRepository:
                 points_earned = ?,
                 final_amount = ?,
                 updated_at = ?
-            WHERE order_id = ?
+            WHERE order_id = ? AND payment_status = 'UNPAID' AND status = 'NEW'
             """,
             (promotion_id, discount_amount, points_redeemed, points_earned, final_amount, _now(), order_id),
         )
+        return int(cur.rowcount)
 
-    def increment_promotion_usage(self, promotion_id: int) -> None:
-        self.conn.execute(
-            "UPDATE promotions SET used_count = used_count + 1 WHERE promotion_id = ?",
+    def increment_promotion_usage(self, promotion_id: int) -> int:
+        cur = self.conn.execute(
+            """
+            UPDATE promotions
+            SET used_count = used_count + 1
+            WHERE promotion_id = ? AND is_active = 1 AND (max_usage IS NULL OR used_count < max_usage)
+            """,
             (promotion_id,),
         )
+        return int(cur.rowcount)
+
+    def redeem_customer_points(self, customer_id: int, points: int) -> int:
+        if points <= 0:
+            return 1
+        cur = self.conn.execute(
+            "UPDATE customers SET loyalty_points = loyalty_points - ? WHERE customer_id = ? AND loyalty_points >= ?",
+            (points, customer_id, points),
+        )
+        return int(cur.rowcount)
+
+    def add_customer_points(self, customer_id: int, points: int) -> int:
+        if points <= 0:
+            row = self._one("SELECT loyalty_points FROM customers WHERE customer_id = ?", (customer_id,))
+            return int(row["loyalty_points"]) if row else 0
+        self.conn.execute(
+            "UPDATE customers SET loyalty_points = loyalty_points + ? WHERE customer_id = ?",
+            (points, customer_id),
+        )
+        row = self._one("SELECT loyalty_points FROM customers WHERE customer_id = ?", (customer_id,))
+        return int(row["loyalty_points"]) if row else 0
 
     def update_customer_points(self, customer_id: int, delta: int) -> int:
+        """Điều chỉnh điểm khi Void hóa đơn (có thể bị kẹp về 0 nếu khách đã tiêu điểm tích được)."""
         self.conn.execute(
             "UPDATE customers SET loyalty_points = MAX(0, loyalty_points + ?) WHERE customer_id = ?",
             (delta, customer_id),
@@ -198,18 +245,19 @@ class PaymentRepository:
         row = self._one("SELECT loyalty_points FROM customers WHERE customer_id = ?", (customer_id,))
         return int(row["loyalty_points"]) if row else 0
 
-    def mark_order_voided(self, order_id: int, reason: str) -> None:
-        self.conn.execute(
+    def mark_order_voided(self, order_id: int, reason: str) -> int:
+        cur = self.conn.execute(
             """
             UPDATE orders
             SET payment_status = 'REFUNDED',
                 status = 'VOIDED',
                 void_reason = ?,
                 updated_at = ?
-            WHERE order_id = ?
+            WHERE order_id = ? AND payment_status = 'PAID' AND status != 'VOIDED'
             """,
             (reason, _now(), order_id),
         )
+        return int(cur.rowcount)
 
     def release_table_if_idle(self, table_id: Optional[int], exclude_order: int) -> None:
         if table_id is None:

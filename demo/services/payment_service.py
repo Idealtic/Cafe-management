@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import os
+import secrets
 from abc import ABC, abstractmethod
 from datetime import datetime
 from decimal import Decimal
@@ -23,7 +24,14 @@ from demo.domain.models import PaymentMethod, PaymentResult, RefundResult
 from demo.repositories.payment_repo import PaymentRepository
 from demo.services.interfaces import IPaymentService
 
-_VIETQR_SECRET = os.environ.get("VIETQR_HMAC_SECRET", "vietqr-cafe-pos-demo-secret").encode("utf-8")
+def _load_vietqr_secret() -> bytes:
+    env_secret = os.environ.get("VIETQR_HMAC_SECRET", "").strip()
+    if env_secret:
+        return env_secret.encode("utf-8")
+    return secrets.token_bytes(32)
+
+
+_VIETQR_SECRET = _load_vietqr_secret()
 
 
 # =============================================================================
@@ -96,9 +104,13 @@ class VietQRGatewayAPI:
         if simulate_timeout:
             raise TimeoutError(f"VietQR Gateway timeout > {self.timeout_sec}s")
         ref = f"VQR-{order_id}-{uuid4().hex[:8].upper()}"
-        sig = self.sign_reference(ref)
         qr_payload = f"VIETQR|BANK=970436|ACC=CAFE-POS-MI3120|AMT={amount_vnd}|REF={ref}"
-        return {"gateway_ref": ref, "qr_payload": qr_payload, "mock_signature": sig}
+        return {"gateway_ref": ref, "qr_payload": qr_payload}
+
+    @classmethod
+    def simulateWebhookSignature(cls, transaction_ref: str) -> str:
+        """Chỉ dùng bởi trình giả lập cổng ngân hàng nội bộ (mock-callback), không trả về browser."""
+        return cls.sign_reference(transaction_ref)
 
     def checkHmacSignature(self, transaction_ref: str, signature: str) -> bool:
         expected = self.sign_reference(transaction_ref)
@@ -144,7 +156,6 @@ class VietQRPaymentAdapter(IPaymentProcessor):
                 status="PENDING",
                 gateway_ref=res["gateway_ref"],
                 qr_payload=res["qr_payload"],
-                mock_signature=res["mock_signature"],
                 message="Đã tạo mã VietQR động — chờ xác nhận callback.",
             )
         except TimeoutError as exc:

@@ -11,14 +11,14 @@ from pydantic import BaseModel, Field
 
 from demo.dependencies import (
     SESSION_COOKIE,
-    create_session_token,
+    extract_request_token,
+    get_auth_shift_service,
     get_current_user,
-    get_db,
     get_optional_user,
     require_role,
-    verify_password,
 )
-from demo.repositories.shift_repo import ShiftRepoError, ShiftRepository
+from demo.domain.models import DomainError
+from demo.services.auth_shift_service import AuthShiftService
 
 router = APIRouter()
 templates = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))
@@ -39,7 +39,7 @@ class CloseShiftIn(BaseModel):
     note: Optional[str] = None
 
 
-def _err(e: ShiftRepoError) -> JSONResponse:
+def _err(e: DomainError) -> JSONResponse:
     return JSONResponse({"error": e.code, **e.extra}, status_code=e.status)
 
 
@@ -49,25 +49,19 @@ def shifts_page(request: Request, user=Depends(get_optional_user)):
 
 
 @router.post("/api/auth/login")
-def api_login(body: LoginIn, db=Depends(get_db)):
-    repo = ShiftRepository(db)
-    emp = repo.find_employee_by_username(body.username)
-    if not emp or not emp["is_active"] or not verify_password(body.password, emp["password_hash"]):
-        return JSONResponse({"error": "INVALID_CREDENTIALS", "detail": "Sai tài khoản hoặc mật khẩu."}, status_code=401)
-    user_payload = {
-        "employee_id": int(emp["employee_id"]),
-        "username": emp["username"],
-        "full_name": emp["full_name"],
-        "role": emp["role"],
-    }
-    token = create_session_token(user_payload)
-    resp = JSONResponse({"user": user_payload, "token": token})
-    resp.set_cookie(key=SESSION_COOKIE, value=token, httponly=True, samesite="lax", path="/")
+def api_login(body: LoginIn, svc: AuthShiftService = Depends(get_auth_shift_service)):
+    try:
+        res = svc.login(body.username, body.password)
+    except DomainError as exc:
+        return _err(exc)
+    resp = JSONResponse(res)
+    resp.set_cookie(key=SESSION_COOKIE, value=res["token"], httponly=True, samesite="lax", path="/")
     return resp
 
 
 @router.post("/api/auth/logout")
-def api_logout():
+def api_logout(request: Request, svc: AuthShiftService = Depends(get_auth_shift_service)):
+    svc.logout(extract_request_token(request))
     resp = JSONResponse({"status": "logged_out"})
     resp.delete_cookie(key=SESSION_COOKIE, path="/")
     return resp
@@ -79,25 +73,32 @@ def api_me(user=Depends(get_current_user)):
 
 
 @router.get("/api/shifts/current")
-def api_current_shift(db=Depends(get_db), user=Depends(require_role("CASHIER", "BARISTA", "MANAGER"))):
-    repo = ShiftRepository(db)
-    return {
-        "current_shift": repo.get_current_open_shift(),
-        "recent_shifts": repo.list_recent_shifts(limit=12),
-    }
+def api_current_shift(
+    svc: AuthShiftService = Depends(get_auth_shift_service),
+    user=Depends(require_role("CASHIER", "BARISTA", "MANAGER")),
+):
+    return svc.get_shift_dashboard(limit=12)
 
 
 @router.post("/api/shifts/open", status_code=201)
-def api_open_shift(body: OpenShiftIn, db=Depends(get_db), user=Depends(require_role("CASHIER", "MANAGER"))):
+def api_open_shift(
+    body: OpenShiftIn,
+    svc: AuthShiftService = Depends(get_auth_shift_service),
+    user=Depends(require_role("CASHIER", "MANAGER")),
+):
     try:
-        return ShiftRepository(db).open_shift(int(user["employee_id"]), body.opening_cash, body.note)
-    except ShiftRepoError as e:
-        return _err(e)
+        return svc.open_shift(int(user["employee_id"]), body.opening_cash, body.note)
+    except DomainError as exc:
+        return _err(exc)
 
 
 @router.post("/api/shifts/close")
-def api_close_shift(body: CloseShiftIn, db=Depends(get_db), user=Depends(require_role("CASHIER", "MANAGER"))):
+def api_close_shift(
+    body: CloseShiftIn,
+    svc: AuthShiftService = Depends(get_auth_shift_service),
+    user=Depends(require_role("CASHIER", "MANAGER")),
+):
     try:
-        return ShiftRepository(db).close_shift(int(user["employee_id"]), body.actual_cash, body.note)
-    except ShiftRepoError as e:
-        return _err(e)
+        return svc.close_shift(int(user["employee_id"]), body.actual_cash, body.note)
+    except DomainError as exc:
+        return _err(exc)

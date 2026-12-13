@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from decimal import Decimal
-from typing import List
+from typing import Any, Dict, List
 
 from demo.domain.models import (
     AIAnswerDTO,
@@ -23,7 +23,12 @@ class IPaymentService(ABC):
     """Giao diện PaymentSubsystem (Hoàng)."""
 
     @abstractmethod
-    def createPayment(self, orderId: int, method: PaymentMethod, amount: Decimal) -> PaymentResult: ...
+    def calculateDiscount(self, promo_type: str, subtotal: Decimal, value: Decimal) -> Decimal: ...
+
+    @abstractmethod
+    def createPayment(
+        self, orderId: int, method: PaymentMethod, amount: Decimal, simulate_timeout: bool = False
+    ) -> PaymentResult: ...
 
     @abstractmethod
     def verifyCallback(self, transactionRef: str, signature: str) -> bool: ...
@@ -43,7 +48,12 @@ class IInventoryService(ABC):
 
     @abstractmethod
     def restockIngredient(
-        self, ingredientId: int, qty: Decimal, employeeId: int, note: str
+        self,
+        ingredientId: int,
+        qty: Decimal,
+        employeeId: int,
+        note: str,
+        tx_type: str = "RESTOCK",
     ) -> InventoryTransaction: ...
 
     @abstractmethod
@@ -64,6 +74,9 @@ class INotificationService(ABC):
 
     @abstractmethod
     def alertLowStock(self, alerts: List[LowStockAlertDTO]) -> None: ...
+
+    @abstractmethod
+    def feed(self, role: str, since: int = 0) -> Dict[str, Any]: ...
 
 
 class IAIAssistantService(ABC):

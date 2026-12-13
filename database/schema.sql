@@ -44,6 +44,9 @@ CREATE TABLE shifts (
     FOREIGN KEY (closed_by) REFERENCES employees(employee_id) ON DELETE RESTRICT
 );
 
+-- Đảm bảo duy nhất tối đa 1 ca OPEN tại mọi thời điểm (chống race condition mở 2 ca song song)
+CREATE UNIQUE INDEX idx_shifts_single_open ON shifts(status) WHERE status = 'OPEN';
+
 -- 3. Customers (Mặc định customer_id = 1, customer_code = 'C00' Khách Vãng Lai)
 CREATE TABLE customers (
     customer_id    INTEGER PRIMARY KEY AUTOINCREMENT,
