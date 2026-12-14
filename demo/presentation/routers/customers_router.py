@@ -7,8 +7,9 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from demo.dependencies import get_db, require_role
-from demo.repositories.customer_repo import CustomerRepoError, CustomerRepository
+from demo.dependencies import get_customer_service, require_role
+from demo.domain.models import DomainError
+from demo.services.customer_service import CustomerService
 
 router = APIRouter()
 
@@ -21,19 +22,19 @@ class CustomerCreateIn(BaseModel):
 @router.get("/api/customers")
 def api_search_customers(
     phone: Optional[str] = None,
-    db=Depends(get_db),
+    svc: CustomerService = Depends(get_customer_service),
     user=Depends(require_role("CASHIER", "MANAGER")),
 ):
-    return CustomerRepository(db).search(phone)
+    return svc.search(phone)
 
 
 @router.post("/api/customers", status_code=201)
 def api_create_customer(
     body: CustomerCreateIn,
-    db=Depends(get_db),
+    svc: CustomerService = Depends(get_customer_service),
     user=Depends(require_role("CASHIER", "MANAGER")),
 ):
     try:
-        return CustomerRepository(db).create_member(body.full_name, body.phone)
-    except CustomerRepoError as e:
+        return svc.create_member(body.full_name, body.phone)
+    except DomainError as e:
         return JSONResponse({"error": e.code, **e.extra}, status_code=e.status)

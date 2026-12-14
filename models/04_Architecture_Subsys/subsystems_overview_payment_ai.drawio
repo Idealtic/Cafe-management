@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" compressed="false">
   <diagram id="subsystems_overview_payment_ai" name="subsystems_overview_payment_ai">
-    <mxGraphModel dx="1200" dy="890" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="890" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="890" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="975" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="FRAME" value="Tổng quan 4 Subsystems &amp;amp; Chi tiết PaymentSubsystem / AIAssistantSubsystem" style="shape=umlFrame;whiteSpace=wrap;html=1;width=590;height=30;boundedLbl=1;fontFamily=Arial;fontSize=13;fontStyle=1;fillColor=#FFFFFF;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="10" y="10" width="1180" height="860" as="geometry" />
+          <mxGeometry x="10" y="10" width="1180" height="950" as="geometry" />
         </mxCell>
         <mxCell id="CALL_CHK" value="&lt;b&gt;«service» OrderCheckoutService&lt;/b&gt;&lt;br&gt;(Điều phối UC-06 Thanh toán &amp;amp; UC-08 Void)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="30" y="50" width="320" height="60" as="geometry" />
@@ -90,7 +90,7 @@
         <mxCell id="PAY_CASH" value="&lt;b&gt;CashPaymentProcessor&lt;/b&gt;&lt;br&gt;&lt;i&gt;realizes IPaymentProcessor&lt;/i&gt;&lt;br&gt;(Tiền mặt nội bộ LAN)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="50" y="640" width="230" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="PAY_QR" value="&lt;b&gt;VietQRPaymentAdapter&lt;/b&gt;&lt;br&gt;&lt;i&gt;realizes IPaymentProcessor&lt;/i&gt;&lt;br&gt;(Mock QR + Callback ≤ 5s)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="PAY_QR" value="&lt;b&gt;VietQRPaymentAdapter&lt;/b&gt;&lt;br&gt;Mock nội bộ qua VietQRGatewayAPI&lt;br&gt;5 giây chỉ khi tạo mã, chờ PENDING" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="310" y="640" width="250" height="60" as="geometry" />
         </mxCell>
         <mxCell id="e5" value="«realize»" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=block;endFill=0;endSize=11;exitX=0.82;exitY=0.0;exitDx=0;exitDy=0;entryX=0.796;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_PAY" target="I_PAY">
@@ -184,7 +184,7 @@
         <mxCell id="REPO_PAY" value="&lt;b&gt;«repository» PaymentRepository&lt;/b&gt;&lt;br&gt;SQLite ACID (payments, orders, promotions)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FFFFFF;strokeColor=#334155;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="30" y="780" width="270" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="EXT_PAY" value="&lt;b&gt;«external system» PaymentGateway&lt;/b&gt;&lt;br&gt;VietQR Payment API (HTTPS ≤ 5s)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+        <mxCell id="EXT_PAY" value="&lt;b&gt;PaymentGateway thật&lt;/b&gt;&lt;br&gt;Tích hợp tương lai, ngoài demo&lt;br&gt;Đối soát nếu kết quả chưa rõ" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="330" y="780" width="250" height="70" as="geometry" />
         </mxCell>
         <mxCell id="EXT_LLM" value="&lt;b&gt;«external system» LLMProviderAPI&lt;/b&gt;&lt;br&gt;Google Gemini API (HTTPS ≤ 5s)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
@@ -193,12 +193,16 @@
         <mxCell id="REPO_RO" value="&lt;b&gt;«repository» ReadOnlyAnalyticsRepository&lt;/b&gt;&lt;br&gt;SQLite &lt;b&gt;SELECT-only&lt;/b&gt; (NFR-02)" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#EFF6FF;strokeColor=#1D4ED8;fontColor=#0F172A;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
           <mxGeometry x="900" y="780" width="270" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="e15" value="SQL ACID" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PAY_CASH" target="REPO_PAY">
+        <mxCell id="e15" value="Ghi qua proxy" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P_PAY" target="REPO_PAY">
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" x="34" y="0" />
+            <Array as="points">
+              <mxPoint x="17" y="472" />
+              <mxPoint x="17" y="815" />
+            </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e16" value="HTTPS / REST" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.55;exitY=1.0;exitDx=0;exitDy=0;entryX=0.47;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PAY_QR" target="EXT_PAY">
+        <mxCell id="e16" value="Tương lai" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;strokeColor=#B91C1C;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;endFill=0;endSize=9;exitX=0.55;exitY=1.0;exitDx=0;exitDy=0;entryX=0.47;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="PAY_QR" target="EXT_PAY">
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" x="46" y="0" />
           </mxGeometry>
@@ -217,6 +221,9 @@
               <mxPoint x="1140" y="760" />
             </Array>
           </mxGeometry>
+        </mxCell>
+        <mxCell id="qr_contract" value="&lt;b&gt;VietQR trong demo&lt;/b&gt; · Checkout nhận mã PENDING. Chỉ chốt nội bộ khi nhận và xác thực xác nhận mô phỏng.&lt;br&gt;Khi tích hợp cổng thật, chờ callback hợp lệ. Nếu trạng thái chưa rõ, đối soát trước khi yêu cầu thu lại." style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=11;fillColor=#FEF2F2;strokeColor=#B91C1C;fontColor=#7F1D1D;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="875" width="1140" height="62" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

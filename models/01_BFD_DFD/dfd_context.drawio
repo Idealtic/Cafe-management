@@ -117,12 +117,12 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e15" value="Tình trạng kho &amp; cảnh báo tồn thấp" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.7575;exitY=0.0714;exitDx=0;exitDy=0;entryX=0;entryY=0.4828;entryDx=0;entryDy=0;" edge="1" parent="1" source="P0" target="E_MANAGER">
+        <mxCell id="e15" value="Thực đơn, xác nhận&lt;br&gt;BOM, tồn và cảnh báo" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.7575;exitY=0.0714;exitDx=0;exitDy=0;entryX=0;entryY=0.4828;entryDx=0;entryDy=0;" edge="1" parent="1" source="P0" target="E_MANAGER">
           <mxGeometry relative="1" as="geometry" x="0.05">
             <mxPoint as="offset" x="0" y="-10" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e16" value="Báo cáo lệch quỹ ca" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.9103;exitY=0.2143;exitDx=0;exitDy=0;entryX=0;entryY=0.6207;entryDx=0;entryDy=0;" edge="1" parent="1" source="P0" target="E_MANAGER">
+        <mxCell id="e16" value="Biên bản lệch quỹ&lt;br&gt;và quyết định duyệt" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.9103;exitY=0.2143;exitDx=0;exitDy=0;entryX=0;entryY=0.6207;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="P0" target="E_MANAGER">
           <mxGeometry relative="1" as="geometry" x="0.05">
             <mxPoint as="offset" x="0" y="-10" />
           </mxGeometry>

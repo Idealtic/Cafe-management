@@ -163,8 +163,7 @@ class NotificationSubsystemProxy(INotificationService):
         self._subject.notify(OrderEvent(OrderEventType.ORDER_READY, orderId, tableCode))
 
     def alertLowStock(self, alerts: List[Any]) -> None:
-        if alerts:
-            self._subject.notify(OrderEvent(OrderEventType.LOW_STOCK, alerts=list(alerts)))
+        self._subject.notify(OrderEvent(OrderEventType.LOW_STOCK, alerts=list(alerts)))
 
     # ---- đọc feed cho giao diện (HTTP polling) ----
     def feed(self, role: str, since: int = 0) -> Dict[str, Any]:

@@ -49,7 +49,7 @@
         <mxCell id="l_shift_attr" edge="1" parent="1" source="attr_shift" style="endArrow=none;html=1;strokeColor=#6c8ebf;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="ent_shift">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="rel_emp_shift" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Mở / Đóng" vertex="1">
+        <mxCell id="rel_emp_shift" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Mở ca" vertex="1">
           <mxGeometry height="50" width="100" x="355" y="142" as="geometry" />
         </mxCell>
         <mxCell id="l_es1" edge="1" parent="1" source="ent_employee" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="rel_emp_shift" value="(1,1)">
@@ -76,7 +76,7 @@
         <mxCell id="l_table_attr" edge="1" parent="1" source="attr_table" style="endArrow=none;html=1;strokeColor=#6c8ebf;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="ent_table">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="attr_order" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=middle;spacing=6;fillColor=#f4fbf2;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="order_id (PK), order_code, order_type, payment_status, status, subtotal_amount, discount_amount, points_earned, points_redeemed, vat_rate, final_amount, void_reason, created_at" vertex="1">
+        <mxCell id="attr_order" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=middle;spacing=6;fillColor=#f4fbf2;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="order_id (PK), version, order_code, order_type, payment_status, status, subtotal_amount, discount_amount, points_earned, points_redeemed, vat_rate, final_amount, void_reason, created_at" vertex="1">
           <mxGeometry height="105" width="310" x="285" y="425" as="geometry" />
         </mxCell>
         <mxCell id="ent_order" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Order" vertex="1">
@@ -151,16 +151,16 @@
         <mxCell id="ent_promo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Promotion" vertex="1">
           <mxGeometry height="45" width="130" x="1165" y="507" as="geometry" />
         </mxCell>
-        <mxCell id="attr_promo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=middle;spacing=6;fillColor=#f4fbf2;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="promotion_id (PK), voucher_code, name, discount_type, discount_value, min_order_amount, valid_from, valid_to, is_active" vertex="1">
+        <mxCell id="attr_promo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=middle;spacing=6;fillColor=#f4fbf2;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="promotion_id (PK), voucher_code, name, discount_type, discount_value, min_order_amount, valid_from, valid_to, max_usage, used_count, is_active" vertex="1">
           <mxGeometry height="95" width="245" x="1325" y="482" as="geometry" />
         </mxCell>
         <mxCell id="l_promo_attr" edge="1" parent="1" source="attr_promo" style="endArrow=none;html=1;strokeColor=#82b366;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="ent_promo">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l_opr1" edge="1" parent="1" source="ent_order" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="rel_ord_promo" value="(0,1)">
+        <mxCell id="l_opr1" edge="1" parent="1" source="ent_order" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="rel_ord_promo" value="(0,N)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l_opr2" edge="1" parent="1" source="rel_ord_promo" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="ent_promo" value="(0,N)">
+        <mxCell id="l_opr2" edge="1" parent="1" source="rel_ord_promo" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="ent_promo" value="(0,1)">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_ord_prod" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Gồm món (N-N)&lt;div&gt;[quantity, size_code, sugar_level,ice_level, unit_price_at_order,discount_rate_at_order, item_status, note]&lt;/div&gt;" vertex="1">
@@ -244,6 +244,18 @@
         </mxCell>
         <mxCell id="l_itx2" edge="1" parent="1" source="rel_inv_tx" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" target="ent_ingredient" value="(0,N)">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_close" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;" value="Đóng ca" vertex="1">
+          <mxGeometry height="50" width="100" x="355" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="closed_by" edge="1" parent="1" source="ent_employee" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;exitX=1;exitY=0.9;entryX=0;entryY=0.5;" target="rel_close" value="(0,1)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="closed_shifts" edge="1" parent="1" source="rel_close" style="endArrow=none;html=1;fontSize=11;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;exitX=1;exitY=0.5;entryX=0;entryY=0.9;" target="ent_shift" value="(0,N)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical_scope" parent="1" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=Arial;fontSource=https%3A%2F%2Ffonts.cdnfonts.com%2Fcss%2Farial;fillColor=#F0F9FF;strokeColor=#64748B;align=center;fontSize=12;fontStyle=0;" value="&lt;b&gt;Phạm vi&lt;/b&gt; · Mô hình nghiệp vụ. Lược đồ vật lý bổ sung order_requests cho thao tác gửi lại và shift_close_counts cho lần kiểm đếm cuối mỗi ca." vertex="1">
+          <mxGeometry height="38" width="1400" x="100" y="958" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

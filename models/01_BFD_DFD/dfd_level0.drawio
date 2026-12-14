@@ -143,12 +143,12 @@
             <mxPoint as="offset" x="0" y="-22" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e15" value="Tình trạng kho &amp;&lt;br&gt;cảnh báo tồn thấp" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.98;exitY=0.77;exitDx=0;exitDy=0;entryX=0;entryY=0.14;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="E_MANAGER">
+        <mxCell id="e15" value="Thực đơn, xác nhận&lt;br&gt;BOM, tồn và cảnh báo" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.98;exitY=0.77;exitDx=0;exitDy=0;entryX=0;entryY=0.14;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="E_MANAGER">
           <mxGeometry relative="1" as="geometry" x="0.0">
             <mxPoint as="offset" x="0" y="22" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e16" value="Báo cáo lệch quỹ ca" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P5" target="E_MANAGER">
+        <mxCell id="e16" value="Biên bản lệch quỹ&lt;br&gt;và quyết định duyệt" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="P5" target="E_MANAGER">
           <mxGeometry relative="1" as="geometry" x="0.1">
             <mxPoint as="offset" x="0" y="-10" />
             <Array as="points">
@@ -195,7 +195,7 @@
             <mxPoint as="offset" x="0" y="-10" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e23" value="Yêu cầu tích / đổi /&lt;br&gt;hoàn điểm" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P1" target="P4">
+        <mxCell id="e23" value="Số dư, tích / đổi&lt;br&gt;và hoàn điểm" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="P1" target="P4">
           <mxGeometry relative="1" as="geometry" x="0.15">
             <mxPoint as="offset" x="24" y="0" />
           </mxGeometry>
@@ -219,7 +219,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e26" value="Thực đơn" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=0.76;entryY=0.96;entryDx=0;entryDy=0;" edge="1" parent="1" source="D1" target="P1">
+        <mxCell id="e26" value="Thực đơn, bàn trống&lt;br&gt;và bàn đang phục vụ" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=0.76;entryY=0.96;entryDx=0;entryDy=0;" edge="1" parent="1" source="D1" target="P1">
           <mxGeometry relative="1" as="geometry" x="0.35">
             <mxPoint as="offset" x="-12" y="-10" />
             <Array as="points">
@@ -227,7 +227,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e27" value="Cập nhật thực đơn" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.12;exitY=0.88;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="D1">
+        <mxCell id="e27" value="Đọc / ghi&lt;br&gt;thực đơn" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.12;exitY=0.88;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="P3" target="D1">
           <mxGeometry relative="1" as="geometry" x="0.35">
             <mxPoint as="offset" x="-10" y="-10" />
             <Array as="points">
@@ -236,8 +236,8 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e28" value="Khóa món hết" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.75;exitY=0.08;exitDx=0;exitDy=0;entryX=0.18;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="P2" target="D1">
-          <mxGeometry relative="1" as="geometry" x="0.78">
-            <mxPoint as="offset" x="20" y="12" />
+          <mxGeometry relative="1" as="geometry" x="-0.28">
+            <mxPoint as="offset" x="-52" y="-6" />
             <Array as="points">
               <mxPoint x="430" y="870" />
               <mxPoint x="540" y="870" />
@@ -256,7 +256,7 @@
             <mxPoint as="offset" x="0" y="12" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e31" value="Đọc KM / ghi thanh toán" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=0.95;exitY=0.78;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P1" target="D3">
+        <mxCell id="e31" value="Tra cứu / áp mã,&lt;br&gt;ghi và hoàn tiền" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.95;exitY=0.78;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="P1" target="D3">
           <mxGeometry relative="1" as="geometry" x="0.82">
             <mxPoint as="offset" x="24" y="-10" />
             <Array as="points">
@@ -308,7 +308,7 @@
             <mxPoint as="offset" x="0" y="-18" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e38" value="Ghi / hủy / Void đơn" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.98;exitY=0.73;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P1" target="D2">
+        <mxCell id="e38" value="Đọc / ghi đơn,&lt;br&gt;hủy và Void" style="edgeStyle=orthogonalEdgeStyle;jumpStyle=arc;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Arial;fontSize=11;fontColor=#0F172A;strokeColor=#1E293B;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.98;exitY=0.73;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;startArrow=block;startFill=1;" edge="1" parent="1" source="P1" target="D2">
           <mxGeometry relative="1" as="geometry" x="0.84">
             <mxPoint as="offset" x="22" y="-10" />
             <Array as="points">

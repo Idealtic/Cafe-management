@@ -25,6 +25,7 @@
   </div>
   <div class="card-box">
     <h3 style="margin-top:0">Chi tiết thanh toán ACID</h3>
+    <div id="payMsg" aria-live="polite"></div>
     <div id="checkoutEmpty" style="color:#64748B">Chọn 1 đơn nháp bên trái (hoặc bấm Thanh toán từ màn POS SCR-02).</div>
     <div id="checkoutForm" style="display:none">
       <div id="orderHeader" style="font-size:14px;margin-bottom:8px"></div>
@@ -46,13 +47,13 @@
       </div>
       <div class="form-row" id="cashRow">
         <label>Tiền khách đưa (đ):</label>
-        <input id="cashReceived" type="number" min="0" step="1000" class="input-std" style="width:160px" />
+        <input id="cashReceived" type="number" min="0" step="1" class="input-std" style="width:160px" />
       </div>
       <div class="form-row">
         <button class="btn btn-primary" id="btnCheckout" type="button">Xác nhận Thanh toán (ACID)</button>
         <button class="btn btn-danger" id="btnSimTimeout" type="button" style="display:none">Mô phỏng Timeout &gt; 5s (NFR-03)</button>
       </div>
-      <div id="payMsg"></div>
+      <div id="quoteAmount" aria-live="polite"></div>
       <div id="qrBox" class="qr-box">
         <div><strong>Mã VietQR động đã tạo (PENDING — chưa trừ kho)</strong></div>
         <div id="qrPayload" style="font-family:monospace;font-size:12px;margin:6px 0;word-break:break-all"></div>
@@ -85,6 +86,10 @@
   let selected = null;
   let unpaid = [];
   let pendingQR = null;
+  let quoteRequest = null;
+  let operation = null;
+  let checkoutRequest = null;
+  let useInitialOrder = true;
 
   async function api(url, opt) {
     const r = await fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opt));
@@ -103,12 +108,55 @@
   $('tabCheckoutBtn').onclick = () => showTab('checkout');
   $('tabHistoryBtn').onclick = () => showTab('history');
 
-  $('payMethod').onchange = () => {
+  function renderMethod() {
     const isQR = $('payMethod').value === 'VIETQR';
     $('cashRow').style.display = isQR ? 'none' : 'flex';
     $('btnSimTimeout').style.display = isQR ? 'inline-block' : 'none';
-    $('qrBox').style.display = 'none';
+    $('qrBox').style.display = isQR && pendingQR ? 'block' : 'none';
+  }
+
+  function pricingInputs() {
+    return {
+      order_id: selected.order_id,
+      version: selected.version,
+      voucher_code: $('voucherCode').value || null,
+      redeem_points: Number($('redeemPoints').value || 0),
+    };
+  }
+
+  async function refreshQuote() {
+    if (!selected) return;
+    const request = Symbol();
+    const payload = pricingInputs();
+    quoteRequest = request;
+    $('quoteAmount').textContent = 'Đang tính số tiền phải thu…';
+    try {
+      const r = await api('/api/payments/quote', { method: 'POST', body: JSON.stringify(payload) });
+      if (quoteRequest !== request) return;
+      if (r.body?.error === 'ORDER_VERSION_CONFLICT') {
+        handleStaleOrder(r.body);
+        return;
+      }
+      $('quoteAmount').textContent = r.ok
+        ? 'Số tiền phải thu theo ưu đãi hiện tại: ' + fmt(r.body.final_amount) + 'đ'
+        : (r.body?.detail || 'Chưa tính được số tiền phải thu.');
+    } catch {
+      if (quoteRequest === request) $('quoteAmount').textContent = 'Không tải được số tiền phải thu.';
+    }
+  }
+
+  $('payMethod').onchange = () => {
+    renderMethod();
+    refreshQuote();
   };
+  function onPricingChanged() {
+    pendingQR = null;
+    renderMethod();
+    refreshQuote();
+  }
+  $('voucherCode').onchange = onPricingChanged;
+  $('redeemPoints').oninput = onPricingChanged;
+
 
   async function loadPromos() {
     const r = await api('/api/payments/promotions');
@@ -133,12 +181,13 @@
       const d = document.createElement('div');
       d.className = 'order-card' + (selected && selected.order_id === o.order_id ? ' sel' : '');
       d.innerHTML = `<b>${esc(o.order_code)}</b> · ${esc(o.table_code || 'Mang về')}<br>
-        <small>Khách: ${esc(o.customer_name)} (${esc(o.customer_code)}) · Tạm tính: ${fmt(o.subtotal_amount)}đ · Dự kiến: <b>${fmt(o.final_amount)}đ</b></small>`;
+        <small>Khách: ${esc(o.customer_name)} (${esc(o.customer_code)}) · Tạm tính: ${fmt(o.subtotal_amount)}đ</small>`;
       d.onclick = () => selectOrder(o);
       box.appendChild(d);
     });
     const initId = {{ initial_order_id if initial_order_id else 'null' }};
-    if (!selected && initId) {
+    if (useInitialOrder && !selected && initId) {
+      useInitialOrder = false;
       const found = unpaid.find(x => x.order_id === initId);
       if (found) selectOrder(found);
     }
@@ -146,47 +195,81 @@
 
   function selectOrder(o) {
     selected = o;
-    pendingQR = null;
+    useInitialOrder = false;
+    pendingQR = quoteRequest = operation = checkoutRequest = null;
+    $('voucherCode').value = '';
+    $('payMethod').value = 'CASH';
     $('qrBox').style.display = 'none';
     $('payMsg').textContent = '';
     $('checkoutEmpty').style.display = 'none';
     $('checkoutForm').style.display = 'block';
-    $('orderHeader').innerHTML = `Đơn <b>${esc(o.order_code)}</b> · ${esc(o.table_code || 'Mang về')} · Khách: <b>${esc(o.customer_name)} (${esc(o.customer_code)})</b><br>Tạm tính: ${fmt(o.subtotal_amount)}đ · VAT 8% dự kiến: <b>${fmt(o.final_amount)}đ</b>`;
+    $('orderHeader').innerHTML = `Đơn <b>${esc(o.order_code)}</b> · ${esc(o.table_code || 'Mang về')} · Khách: <b>${esc(o.customer_name)} (${esc(o.customer_code)})</b><br>Tạm tính: ${fmt(o.subtotal_amount)}đ · Chưa gồm VAT và ưu đãi`;
     $('pointsAvail').textContent = o.customer_code === 'C00' ? '(Khách vãng lai không đổi điểm)' : `(Hiện có ${o.customer_points} điểm)`;
     $('redeemPoints').value = 0;
     $('redeemPoints').disabled = o.customer_code === 'C00';
-    $('cashReceived').value = Math.ceil(o.final_amount / 1000) * 1000;
+    $('cashReceived').value = '';
+    renderMethod();
+    refreshQuote();
     loadUnpaid();
   }
 
   async function submitCheckout(simulateTimeout = false) {
-    if (!selected) return;
+    if (!selected || operation) return;
+    const isCash = $('payMethod').value === 'CASH';
+    const cash = $('cashReceived').value;
+    if (isCash && cash.trim() === '') {
+      $('payMsg').className = 'msg-err';
+      $('payMsg').textContent = 'Nhập số tiền khách thực đưa.';
+      return;
+    }
+    const request = Symbol();
+    operation = checkoutRequest = request;
     $('payMsg').className = '';
     $('payMsg').textContent = 'Đang xử lý giao dịch ACID...';
+    const input = pricingInputs();
     const body = {
-      order_id: selected.order_id,
+      ...input,
       method: $('payMethod').value,
-      voucher_code: $('voucherCode').value || null,
-      redeem_points: Number($('redeemPoints').value || 0),
-      cash_received: $('payMethod').value === 'CASH' ? Number($('cashReceived').value || 0) : null,
+      cash_received: isCash ? Number(cash) : null,
       simulate_timeout: simulateTimeout
     };
-    const r = await api('/api/payments/checkout', { method: 'POST', body: JSON.stringify(body) });
+    let r;
+    try {
+      r = await api('/api/payments/checkout', { method: 'POST', body: JSON.stringify(body) });
+    } catch {
+      if (operation === request) $('payMsg').textContent = 'Không nhận được kết quả. Kiểm tra trạng thái đơn trước khi thử lại.';
+      return;
+    } finally {
+      if (operation === request) operation = null;
+    }
+    if (selected?.order_id !== input.order_id || request !== checkoutRequest) return;
+    if (r.body?.error === 'ORDER_VERSION_CONFLICT') {
+      handleStaleOrder(r.body);
+      return;
+    }
     if (!r.ok) {
       $('payMsg').className = 'msg-err';
       $('payMsg').textContent = `Lỗi (${r.status}): ${r.body?.error || 'FAILED'} ${r.body?.detail ? '— ' + r.body.detail : ''}`;
+      refreshQuote();
       return;
     }
     if (r.body.payment_status === 'PENDING') {
+      const current = pricingInputs();
+      if (current.voucher_code !== input.voucher_code || current.redeem_points !== input.redeem_points) {
+        pendingQR = null;
+        renderMethod();
+        $('payMsg').textContent = 'Ưu đãi đã đổi. Tạo mã QR theo ưu đãi mới trước khi xác nhận.';
+        return;
+      }
       pendingQR = r.body;
-      $('qrBox').style.display = 'block';
+      renderMethod();
       $('qrPayload').textContent = `Payload: ${r.body.qr_payload} | Ref: ${r.body.gateway_ref}`;
       $('payMsg').className = 'msg-ok';
       $('payMsg').textContent = `Đã tạo QR (${fmt(r.body.final_amount)}đ). Nhấn nút xanh bên dưới để mô phỏng Callback.`;
     } else {
       $('payMsg').className = 'msg-ok';
       $('payMsg').textContent = `Thanh toán thành công ${r.body.order_code}! Thu: ${fmt(r.body.final_amount)}đ · Tiền thừa: ${fmt(r.body.change)}đ · Tích ${r.body.points_earned} điểm → Đã đẩy phiếu sang KDS.`;
-      selected = null;
+      clearCheckout();
       await loadUnpaid();
     }
   }
@@ -194,13 +277,46 @@
   $('btnCheckout').onclick = () => submitCheckout(false);
   $('btnSimTimeout').onclick = () => submitCheckout(true);
 
+  function handleStaleOrder(body) {
+    clearCheckout();
+    $('payMsg').className = 'msg-err';
+    $('payMsg').textContent = body.detail || 'Đơn đã thay đổi. Chọn lại đơn để kiểm tra thông tin.';
+    loadUnpaid();
+  }
+
+  function clearCheckout() {
+    selected = pendingQR = quoteRequest = checkoutRequest = operation = null;
+    $('qrBox').style.display = 'none';
+    $('checkoutForm').style.display = 'none';
+    $('checkoutEmpty').style.display = '';
+    $('quoteAmount').textContent = '';
+  }
+
   $('btnMockCallback').onclick = async () => {
-    if (!pendingQR) return;
-    const r = await api('/api/payments/vietqr/callback', {
-      method: 'POST',
-      body: JSON.stringify({ transaction_ref: pendingQR.gateway_ref, signature: pendingQR.mock_signature })
-    });
+    if (!pendingQR || operation) return;
+    const qr = pendingQR;
+    const order = selected;
+    const request = Symbol();
+    operation = request;
+    let r;
+    try {
+      r = await api('/api/payments/vietqr/mock-callback', {
+        method: 'POST',
+        body: JSON.stringify({ transaction_ref: qr.gateway_ref })
+      });
+    } catch {
+      if (pendingQR === qr) $('payMsg').textContent = 'Không nhận được kết quả. Có thể thử xác nhận lại mã này.';
+      return;
+    } finally {
+      if (operation === request) operation = null;
+    }
+    if (selected !== order || pendingQR !== qr) return;
     if (!r.ok) {
+      if (r.status === 409 || r.status === 404) {
+        pendingQR = null;
+        renderMethod();
+      }
+      refreshQuote();
       $('payMsg').className = 'msg-err';
       $('payMsg').textContent = `Callback lỗi (${r.status}): ${r.body?.error || ''} ${r.body?.detail || ''}`;
       return;
@@ -208,7 +324,7 @@
     $('qrBox').style.display = 'none';
     $('payMsg').className = 'msg-ok';
     $('payMsg').textContent = `VietQR Callback hợp lệ! Đơn ${r.body.order_code} đã PAID & trừ kho ACID → Đã đẩy sang KDS.`;
-    selected = null; pendingQR = null;
+    clearCheckout();
     await loadUnpaid();
   };
 

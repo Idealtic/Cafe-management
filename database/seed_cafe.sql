@@ -2,12 +2,12 @@ PRAGMA foreign_keys = ON;
 
 BEGIN TRANSACTION;
 
--- 1. Nhân viên 3 vai trò (mật khẩu demo: hash SHA-256 của '123456')
+-- 1. Nhân viên 3 vai trò (mật khẩu băm PBKDF2-HMAC-SHA256 kèm salt riêng từng tài khoản)
 INSERT INTO employees (employee_id, username, password_hash, full_name, role, is_active) VALUES
-(1, 'manager01', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Nguyễn Văn Hoàng (Quản lý)', 'MANAGER', 1),
-(2, 'cashier01', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Trần Thị Chi (Thu ngân)',   'CASHIER', 1),
-(3, 'barista01', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Lê Minh Phú (Pha chế)',     'BARISTA', 1),
-(4, 'cashier02', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Hoàng Minh Sơn (Thu ngân)', 'CASHIER', 1);
+(1, 'manager01', 'pbkdf2_sha256$200000$05cfdb30f78ddaa30f9b90c26014fc9d$2e4d2e6c18df411b2fdaba64cb2831b0f9138efcc51696ec0a30a2aa35d47c51', 'Nguyễn Văn Hoàng (Quản lý)', 'MANAGER', 1),
+(2, 'cashier01', 'pbkdf2_sha256$200000$4e2e811bc8d78dd6ce528ad7512a4930$1f51301265ed14adab5c6458dfa2425c0b4a427af463eba8841db0f51b993f31', 'Trần Thị Chi (Thu ngân)',   'CASHIER', 1),
+(3, 'barista01', 'pbkdf2_sha256$200000$227a196ee0a313d9519ad97b9286fba7$93273645d504aca3d006486caacd0708754c5a0c72e700d178cb7de4b8175bf2', 'Lê Minh Phú (Pha chế)',     'BARISTA', 1),
+(4, 'cashier02', 'pbkdf2_sha256$200000$8f260e7e0442199acc929b4ed5b83b88$72b2fa861f19c520694917da4a22fc2a9cef2da591bc1dc1f1b96405da7d4c26', 'Hoàng Minh Sơn (Thu ngân)', 'CASHIER', 1);
 
 -- 2. Khách hàng (Bắt buộc customer_id = 1 là C00 Khách Vãng Lai)
 INSERT INTO customers (customer_id, customer_code, full_name, phone, loyalty_points, customer_type) VALUES

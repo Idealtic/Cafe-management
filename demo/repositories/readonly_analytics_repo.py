@@ -8,6 +8,8 @@ from __future__ import annotations
 import sqlite3
 from typing import Any, Dict, List
 
+from demo.repositories import sales_queries
+
 
 class ReadOnlyAnalyticsRepository:
     def __init__(self, ro_conn: sqlite3.Connection):
@@ -16,51 +18,15 @@ class ReadOnlyAnalyticsRepository:
     def _all(self, sql: str, params: tuple = ()) -> List[Dict[str, Any]]:
         return [dict(r) for r in self.conn.execute(sql, params).fetchall()]
 
-    def _one(self, sql: str, params: tuple = ()) -> Dict[str, Any]:
-        row = self.conn.execute(sql, params).fetchone()
-        return dict(row) if row is not None else {}
-
     def get_revenue_summary(self, date_from: str, date_to: str) -> Dict[str, Any]:
         d_from = f"{date_from} 00:00:00"
         d_to = f"{date_to} 23:59:59"
-        row = self._one(
-            """
-            SELECT
-                COUNT(CASE WHEN payment_status = 'PAID' AND status != 'VOIDED' THEN 1 END) AS paid_orders,
-                COALESCE(SUM(CASE WHEN payment_status = 'PAID' AND status != 'VOIDED' THEN final_amount ELSE 0 END), 0) AS total_revenue,
-                COALESCE(SUM(CASE WHEN payment_status = 'PAID' AND status != 'VOIDED' THEN discount_amount ELSE 0 END), 0) AS total_discount,
-                COUNT(CASE WHEN status = 'VOIDED' THEN 1 END) AS voided_orders,
-                COUNT(CASE WHEN status = 'CANCELLED' THEN 1 END) AS cancelled_orders,
-                COUNT(CASE WHEN payment_status = 'UNPAID' AND status = 'NEW' THEN 1 END) AS open_draft_orders
-            FROM orders
-            WHERE created_at BETWEEN ? AND ?
-            """,
-            (d_from, d_to),
-        )
-        paid = int(row.get("paid_orders") or 0)
-        rev = float(row.get("total_revenue") or 0)
-        row["avg_order_value"] = round(rev / paid, 0) if paid > 0 else 0
-        return row
+        return sales_queries.revenue_summary(self.conn, d_from, d_to)
 
     def get_top_products(self, date_from: str, date_to: str, limit: int = 5) -> List[Dict[str, Any]]:
         d_from = f"{date_from} 00:00:00"
         d_to = f"{date_to} 23:59:59"
-        return self._all(
-            """
-            SELECT p.product_id, p.name, p.is_topping,
-                   SUM(oi.quantity) AS total_qty,
-                   SUM(oi.quantity * oi.unit_price_at_order) AS gross_sales
-            FROM order_items oi
-            JOIN orders o ON o.order_id = oi.order_id
-            JOIN products p ON p.product_id = oi.product_id
-            WHERE o.payment_status = 'PAID' AND o.status != 'VOIDED'
-              AND o.created_at BETWEEN ? AND ?
-            GROUP BY p.product_id, p.name, p.is_topping
-            ORDER BY total_qty DESC, gross_sales DESC
-            LIMIT ?
-            """,
-            (d_from, d_to, limit),
-        )
+        return sales_queries.top_products(self.conn, d_from, d_to, limit)
 
     def get_low_stock_ingredients(self) -> List[Dict[str, Any]]:
         return self._all(

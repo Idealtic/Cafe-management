@@ -1,6 +1,8 @@
 PRAGMA foreign_keys = ON;
 
 -- Xóa các bảng cũ theo thứ tự phụ thuộc khóa ngoại nếu chạy lại từ đầu
+DROP TABLE IF EXISTS shift_close_counts;
+DROP TABLE IF EXISTS order_requests;
 DROP TABLE IF EXISTS inventory_transactions;
 DROP TABLE IF EXISTS recipe_items;
 DROP TABLE IF EXISTS order_items;
@@ -42,6 +44,18 @@ CREATE TABLE shifts (
     created_at    TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),
     FOREIGN KEY (opened_by) REFERENCES employees(employee_id) ON DELETE RESTRICT,
     FOREIGN KEY (closed_by) REFERENCES employees(employee_id) ON DELETE RESTRICT
+);
+
+-- Đảm bảo duy nhất tối đa 1 ca OPEN tại mọi thời điểm (chống race condition mở 2 ca song song)
+CREATE UNIQUE INDEX idx_shifts_single_open ON shifts(status) WHERE status = 'OPEN';
+
+CREATE TABLE IF NOT EXISTS shift_close_counts (
+    shift_id INTEGER PRIMARY KEY REFERENCES shifts(shift_id),
+    count_id TEXT NOT NULL,
+    counted_by INTEGER NOT NULL REFERENCES employees(employee_id),
+    actual_cash REAL NOT NULL CHECK (actual_cash >= 0),
+    expected_cash REAL NOT NULL,
+    note TEXT NOT NULL
 );
 
 -- 3. Customers (Mặc định customer_id = 1, customer_code = 'C00' Khách Vãng Lai)
@@ -108,6 +122,7 @@ CREATE TABLE orders (
     customer_id     INTEGER NOT NULL DEFAULT 1,
     table_id        INTEGER NULL,
     promotion_id    INTEGER NULL,
+    version         INTEGER NOT NULL DEFAULT 1,
     order_code      TEXT    NOT NULL UNIQUE,
     order_type      TEXT    NOT NULL CHECK (order_type IN ('DINE_IN', 'TAKEAWAY')),
     payment_status  TEXT    NOT NULL DEFAULT 'UNPAID' CHECK (payment_status IN ('UNPAID', 'PAID', 'REFUNDED')),
@@ -126,6 +141,14 @@ CREATE TABLE orders (
     FOREIGN KEY (customer_id)  REFERENCES customers(customer_id)   ON DELETE RESTRICT,
     FOREIGN KEY (table_id)     REFERENCES cafe_tables(table_id)    ON DELETE RESTRICT,
     FOREIGN KEY (promotion_id) REFERENCES promotions(promotion_id) ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS order_requests (
+    employee_id INTEGER NOT NULL REFERENCES employees(employee_id),
+    request_id TEXT NOT NULL,
+    request_body TEXT NOT NULL,
+    response_body TEXT NOT NULL,
+    PRIMARY KEY (employee_id, request_id)
 );
 
 -- 9. Payments

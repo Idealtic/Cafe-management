@@ -15,7 +15,7 @@
 {% if not user %}
 <div class="card-box login-wrap">
   <h2 style="margin-top:0">Đăng nhập Hệ thống Cafe POS (RBAC)</h2>
-  <p style="font-size:13px;color:#475569">Mật khẩu mặc định của tài khoản demo: <code>123456</code></p>
+  <p style="font-size:13px;color:#475569">Chọn nhanh tên tài khoản và nhập mật khẩu theo <code>README.md</code>.</p>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
     <button type="button" class="btn q-acc" data-u="manager01">Manager (manager01)</button>
     <button type="button" class="btn q-acc" data-u="cashier01">Cashier (cashier01)</button>
@@ -23,7 +23,7 @@
   </div>
   <form id="loginForm" style="display:flex;flex-direction:column;gap:8px">
     <input id="lUser" class="input-std" placeholder="Tên đăng nhập" required />
-    <input id="lPass" type="password" class="input-std" placeholder="Mật khẩu" value="123456" required />
+    <input id="lPass" type="password" class="input-std" placeholder="Mật khẩu" required />
     <button type="submit" class="btn btn-primary">Đăng nhập</button>
     <div id="loginMsg"></div>
   </form>
@@ -31,7 +31,7 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  document.querySelectorAll('.q-acc').forEach(b => b.onclick = () => { $('lUser').value = b.dataset.u; $('lPass').value = '123456'; });
+  document.querySelectorAll('.q-acc').forEach(b => b.onclick = () => { $('lUser').value = b.dataset.u; $('lPass').focus(); });
   $('loginForm').onsubmit = async ev => {
     ev.preventDefault();
     const r = await fetch('/api/auth/login', {
@@ -49,11 +49,13 @@
   <div class="card-box">
     <h3 style="margin-top:0">Trạng thái Ca làm việc hiện tại (UC-11)</h3>
     <div id="curShiftInfo">Đang tải...</div>
+    {% if user.role in ('CASHIER', 'MANAGER') %}
     <div class="kpi-row" id="shiftKpis" style="display:none">
       <div class="kpi"><small>Quỹ đầu ca</small><b id="kOpen">0đ</b></div>
       <div class="kpi"><small>Doanh thu Tiền mặt</small><b id="kCash">0đ</b></div>
       <div class="kpi"><small>Quỹ lý thuyết</small><b id="kExp">0đ</b></div>
     </div>
+    {% endif %}
   </div>
   <div class="card-box">
     <h3 style="margin-top:0" id="actionTitle">Mở ca / Đóng ca đối soát quỹ</h3>
@@ -70,7 +72,11 @@
         <input id="actualCash" type="number" min="0" step="1000" class="input-std" placeholder="Tiền mặt thực tế kiểm đếm (đ)" />
         <div id="varPreview" style="font-size:13px;color:#475569"></div>
         <input id="closeNote" class="input-std" placeholder="Ghi chú / giải trình (bắt buộc nếu lệch quỹ)" />
-        <button class="btn btn-danger-solid" id="btnCloseShift" type="button">Đóng ca &amp; Khóa đơn ca này (Trigger)</button>
+        <button class="btn btn-danger-solid" id="btnCloseShift" type="button">Gửi đối soát ca</button>
+        <p id="pendingCount" hidden></p>
+        {% if user.role == 'MANAGER' %}
+        <button class="btn btn-primary" id="btnApproveClose" type="button" hidden>Duyệt biên bản và đóng ca</button>
+        {% endif %}
       </div>
     </div>
     <div id="shiftMsg"></div>
@@ -80,6 +86,7 @@
   </div>
 </div>
 
+{% if user.role in ('CASHIER', 'MANAGER') %}
 <div class="card-box">
   <h3 style="margin-top:0">Lịch sử Ca làm việc &amp; Đối soát quỹ</h3>
   <table class="tbl-std">
@@ -89,12 +96,14 @@
     <tbody id="shiftHistBody"></tbody>
   </table>
 </div>
+{% endif %}
 
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const fmt = n => n === null || n === undefined ? '-' : Math.round(Number(n)).toLocaleString('vi-VN') + 'đ';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const showFin = {{ 'true' if user.role in ('CASHIER', 'MANAGER') else 'false' }};
   let curShift = null;
 
   async function loadShifts() {
@@ -103,38 +112,54 @@
     const d = await r.json();
     curShift = d.current_shift;
     if (curShift) {
-      $('curShiftInfo').innerHTML = `<span class="badge badge-ok">OPEN</span> Ca <b>#${curShift.shift_id}</b> · Mở bởi <b>${esc(curShift.opened_by_name)}</b> lúc ${esc(curShift.opened_at)} · Đơn PAID: <b>${curShift.paid_orders}</b> (VietQR: ${fmt(curShift.vietqr_sales)})`;
-      $('shiftKpis').style.display = 'grid';
-      $('kOpen').textContent = fmt(curShift.opening_cash);
-      $('kCash').textContent = fmt(curShift.cash_sales);
-      $('kExp').textContent = fmt(curShift.expected_cash);
+      if (showFin) {
+        $('curShiftInfo').innerHTML = `<span class="badge badge-ok">OPEN</span> Ca <b>#${curShift.shift_id}</b> · Mở bởi <b>${esc(curShift.opened_by_name)}</b> lúc ${esc(curShift.opened_at)} · Đơn PAID: <b>${curShift.paid_orders}</b> (VietQR: ${fmt(curShift.vietqr_sales)})`;
+      } else {
+        $('curShiftInfo').innerHTML = `<span class="badge badge-ok">OPEN</span> Ca <b>#${curShift.shift_id}</b> · Mở bởi <b>${esc(curShift.opened_by_name)}</b> lúc ${esc(curShift.opened_at)}`;
+      }
+      if ($('shiftKpis')) {
+        $('shiftKpis').style.display = 'grid';
+        $('kOpen').textContent = fmt(curShift.opening_cash);
+        $('kCash').textContent = fmt(curShift.cash_sales);
+        $('kExp').textContent = fmt(curShift.expected_cash);
+      }
       if ($('openBox')) $('openBox').style.display = 'none';
       if ($('closeBox')) {
         $('closeBox').style.display = 'block';
-        $('actualCash').value = Math.round(curShift.expected_cash);
+        $('actualCash').value = '';
+        $('closeNote').value = '';
+        const count = curShift.close_count;
+        $('pendingCount').hidden = !count;
+        if (count) $('pendingCount').textContent = `Chờ duyệt · Thực đếm ${fmt(count.actual_cash)} · Lý thuyết ${fmt(count.expected_cash)} · Người kiểm đếm #${count.counted_by} · ${count.note}`;
+        if ($('btnApproveClose')) $('btnApproveClose').hidden = !count;
         updateVarPreview();
       }
     } else {
       $('curShiftInfo').innerHTML = `<span class="badge badge-warn">CHƯA MỞ CA</span> Cần mở ca trước khi lập đơn trên POS.`;
-      $('shiftKpis').style.display = 'none';
+      if ($('shiftKpis')) $('shiftKpis').style.display = 'none';
       if ($('openBox')) $('openBox').style.display = 'block';
       if ($('closeBox')) $('closeBox').style.display = 'none';
     }
-    const tb = $('shiftHistBody'); tb.innerHTML = '';
-    (d.recent_shifts || []).forEach(s => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>#${s.shift_id}</td><td><span class="badge ${s.status === 'OPEN' ? 'badge-ok' : 'badge-info'}">${esc(s.status)}</span></td>
-        <td>${esc(s.opened_by_name)}</td><td><small>${esc(s.opened_at)}</small></td><td><small>${esc(s.closed_at || '-')}</small></td>
-        <td>${fmt(s.opening_cash)}</td><td>${fmt(s.expected_cash)}</td><td>${fmt(s.actual_cash)}</td>
-        <td style="font-weight:700;color:${s.variance && s.variance !== 0 ? '#B91C1C' : '#15803D'}">${fmt(s.variance)}</td>
-        <td><small>${esc(s.note || '')}</small></td>`;
-      tb.appendChild(tr);
-    });
+    const tb = $('shiftHistBody');
+    if (tb) {
+      tb.innerHTML = '';
+      (d.recent_shifts || []).forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>#${s.shift_id}</td><td><span class="badge ${s.status === 'OPEN' ? 'badge-ok' : 'badge-info'}">${esc(s.status)}</span></td>
+          <td>${esc(s.opened_by_name)}</td><td><small>${esc(s.opened_at)}</small></td><td><small>${esc(s.closed_at || '-')}</small></td>
+          <td>${fmt(s.opening_cash)}</td><td>${fmt(s.expected_cash)}</td><td>${fmt(s.actual_cash)}</td>
+          <td style="font-weight:700;color:${s.variance && s.variance !== 0 ? '#B91C1C' : '#15803D'}">${fmt(s.variance)}</td>
+          <td><small>${esc(s.note || '')}</small></td>`;
+        tb.appendChild(tr);
+      });
+    }
   }
 
   function updateVarPreview() {
     if (!curShift || !$('varPreview')) return;
-    const act = Number($('actualCash').value || 0);
+    const value = $('actualCash').value;
+    if (value === '') { $('varPreview').textContent = ''; return; }
+    const act = Number(value);
     const v = Math.round(act - curShift.expected_cash);
     $('varPreview').innerHTML = `Chênh lệch dự kiến: <b style="color:${v === 0 ? '#15803D' : '#B91C1C'}">${v >= 0 ? '+' : ''}${v.toLocaleString('vi-VN')}đ</b>`;
   }
@@ -148,24 +173,36 @@
       });
       const d = await r.json();
       $('shiftMsg').className = r.ok ? 'msg-ok' : 'msg-err';
-      $('shiftMsg').textContent = r.ok ? `Đã mở ca #${d.shift_id}.` : `Lỗi: ${d.error || d.detail}`;
+      $('shiftMsg').textContent = r.ok ? `Đã mở ca #${d.shift_id}.` : `Lỗi: ${d.detail || d.error}`;
       if (r.ok) loadShifts();
     };
   }
 
   if ($('btnCloseShift')) {
-    $('btnCloseShift').onclick = async () => {
-      const r = await fetch('/api/shifts/close', {
+    $('btnCloseShift').onclick = () => submitClose(false);
+    if ($('btnApproveClose')) $('btnApproveClose').onclick = () => submitClose(true);
+    async function submitClose(approve) {
+      if (!curShift) return;
+      const actualCash = $('actualCash').value;
+      if (!approve && (actualCash === '' || Number(actualCash) < 0)) {
+        $('shiftMsg').textContent = 'Nhập số tiền mặt thực tế kiểm đếm.';
+        return;
+      }
+      const data = approve
+        ? {shift_id: curShift.shift_id, count_id: curShift.close_count.count_id}
+        : {shift_id: curShift.shift_id, actual_cash: Number(actualCash), note: $('closeNote').value};
+      const r = await fetch(approve ? '/api/shifts/close/approve' : '/api/shifts/close', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ actual_cash: Number($('actualCash').value || 0), note: $('closeNote').value })
+        body: JSON.stringify(data)
       });
       const d = await r.json();
       $('shiftMsg').className = r.ok ? 'msg-ok' : 'msg-err';
       $('shiftMsg').textContent = r.ok
-        ? `Đã đóng ca #${d.shift_id} (Lệch quỹ: ${Math.round(d.variance).toLocaleString('vi-VN')}đ). Trigger khóa sửa đơn đã kích hoạt.`
+        ? d.status === 'AWAITING_APPROVAL' ? 'Đã gửi giải trình. Ca vẫn mở để chờ quản lý duyệt.'
+        : `Đã đóng ca #${d.shift_id} (Lệch quỹ: ${Math.round(d.variance).toLocaleString('vi-VN')}đ). Trigger khóa sửa đơn đã kích hoạt.`
         : `Lỗi: ${d.detail || d.error}`;
       if (r.ok) loadShifts();
-    };
+    }
   }
 
   loadShifts();

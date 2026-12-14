@@ -4,6 +4,8 @@ from __future__ import annotations
 import sqlite3
 from typing import Any, Dict, List
 
+from demo.repositories import sales_queries
+
 
 class ReportRepository:
     def __init__(self, conn: sqlite3.Connection):
@@ -20,53 +22,9 @@ class ReportRepository:
         d_from = f"{date_from} 00:00:00"
         d_to = f"{date_to} 23:59:59"
 
-        summary = self._one(
-            """
-            SELECT
-                COUNT(CASE WHEN payment_status = 'PAID' AND status != 'VOIDED' THEN 1 END) AS paid_orders,
-                COALESCE(SUM(CASE WHEN payment_status = 'PAID' AND status != 'VOIDED' THEN final_amount ELSE 0 END), 0) AS total_revenue,
-                COALESCE(SUM(CASE WHEN payment_status = 'PAID' AND status != 'VOIDED' THEN discount_amount ELSE 0 END), 0) AS total_discount,
-                COUNT(CASE WHEN status = 'VOIDED' THEN 1 END) AS voided_orders,
-                COUNT(CASE WHEN status = 'CANCELLED' THEN 1 END) AS cancelled_orders
-            FROM orders
-            WHERE created_at BETWEEN ? AND ?
-            """,
-            (d_from, d_to),
-        )
-        paid = int(summary.get("paid_orders") or 0)
-        rev = float(summary.get("total_revenue") or 0)
-        summary["avg_order_value"] = round(rev / paid, 0) if paid > 0 else 0
-
-        by_day = self._all(
-            """
-            SELECT substr(created_at, 1, 10) AS day,
-                   COUNT(*) AS orders_count,
-                   ROUND(SUM(final_amount), 0) AS revenue
-            FROM orders
-            WHERE payment_status = 'PAID' AND status != 'VOIDED'
-              AND created_at BETWEEN ? AND ?
-            GROUP BY substr(created_at, 1, 10)
-            ORDER BY day DESC
-            """,
-            (d_from, d_to),
-        )
-
-        top_products = self._all(
-            """
-            SELECT p.sku, p.name, p.is_topping,
-                   SUM(oi.quantity) AS total_qty,
-                   ROUND(SUM(oi.quantity * oi.unit_price_at_order), 0) AS gross_sales
-            FROM order_items oi
-            JOIN orders o ON o.order_id = oi.order_id
-            JOIN products p ON p.product_id = oi.product_id
-            WHERE o.payment_status = 'PAID' AND o.status != 'VOIDED'
-              AND o.created_at BETWEEN ? AND ?
-            GROUP BY p.product_id, p.sku, p.name, p.is_topping
-            ORDER BY total_qty DESC, gross_sales DESC
-            LIMIT 10
-            """,
-            (d_from, d_to),
-        )
+        summary = sales_queries.revenue_summary(self.conn, d_from, d_to)
+        by_day = sales_queries.revenue_by_day(self.conn, d_from, d_to)
+        top_products = sales_queries.top_products(self.conn, d_from, d_to, 10)
 
         ingredient_usage = self._all(
             """
