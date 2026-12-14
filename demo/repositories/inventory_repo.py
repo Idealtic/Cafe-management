@@ -7,6 +7,7 @@ Khớp models/04_Architecture_Subsys/subsys_inventory và models/06_Class_Patter
 """
 from __future__ import annotations
 
+import math
 import sqlite3
 from abc import ABC, abstractmethod
 from datetime import datetime
@@ -23,6 +24,31 @@ class InventoryRepoError(Exception):
         self.code = code
         self.status = status
         self.extra = extra
+
+
+def _require_finite_number(
+    value: Any, code: str, *, allow_zero: bool = True, allow_negative: bool = False
+) -> float:
+    if isinstance(value, bool):
+        raise InventoryRepoError(code, 422)
+    try:
+        num = float(value)
+    except (TypeError, ValueError) as exc:
+        raise InventoryRepoError(code, 422) from exc
+    if not math.isfinite(num):
+        raise InventoryRepoError(code, 422)
+    if not allow_negative and num < 0:
+        raise InventoryRepoError(code, 422)
+    if not allow_zero and num == 0:
+        raise InventoryRepoError(code, 422)
+    return num
+
+
+def _require_non_blank(value: Any, code: str) -> str:
+    text = str(value).strip() if value is not None else ""
+    if not text:
+        raise InventoryRepoError(code, 422)
+    return text
 
 
 class IInventoryRepository(ABC):
@@ -114,6 +140,7 @@ class InventoryRepository(IInventoryRepository):
 
     def atomic_deduct(self, ingredient_id: int, req_qty: float) -> int:
         """Trừ kho nguyên tử chống tồn kho âm (NFR-05): trả rowcount (1 = đủ, 0 = thiếu kho)."""
+        req_qty = _require_finite_number(req_qty, "INVALID_QTY", allow_zero=False)
         cur = self.conn.execute(
             """
             UPDATE ingredients
@@ -125,6 +152,7 @@ class InventoryRepository(IInventoryRepository):
         return int(cur.rowcount)
 
     def add_stock(self, ingredient_id: int, delta: float) -> int:
+        delta = _require_finite_number(delta, "INVALID_QTY", allow_zero=True, allow_negative=True)
         cur = self.conn.execute(
             """
             UPDATE ingredients
@@ -179,11 +207,12 @@ class InventoryRepository(IInventoryRepository):
         return self._all("SELECT category_id, name, display_order, is_active FROM categories ORDER BY display_order, category_id")
 
     def create_category(self, name: str, display_order: int = 0) -> Dict[str, Any]:
+        clean_name = _require_non_blank(name, "INVALID_CATEGORY_NAME")
         try:
             with self.conn:
                 cur = self.conn.execute(
                     "INSERT INTO categories (name, display_order, is_active) VALUES (?, ?, 1)",
-                    (name.strip(), display_order),
+                    (clean_name, display_order),
                 )
             return self._one("SELECT * FROM categories WHERE category_id = ?", (cur.lastrowid,))
         except sqlite3.IntegrityError:
@@ -224,6 +253,9 @@ class InventoryRepository(IInventoryRepository):
         is_topping: bool = False,
         is_available: bool = True,
     ) -> Dict[str, Any]:
+        clean_sku = _require_non_blank(sku, "INVALID_PRODUCT_SKU").upper()
+        clean_name = _require_non_blank(name, "INVALID_PRODUCT_NAME")
+        clean_price = _require_finite_number(base_price, "INVALID_BASE_PRICE", allow_zero=True)
         try:
             with self.conn:
                 cur = self.conn.execute(
@@ -233,9 +265,9 @@ class InventoryRepository(IInventoryRepository):
                     """,
                     (
                         category_id,
-                        sku.strip().upper(),
-                        name.strip(),
-                        base_price,
+                        clean_sku,
+                        clean_name,
+                        clean_price,
                         1 if is_topping else 0,
                         1 if is_available else 0,
                     ),
@@ -253,9 +285,11 @@ class InventoryRepository(IInventoryRepository):
                 if k in ("is_topping", "is_available", "is_active"):
                     val = 1 if val else 0
                 elif k == "sku":
-                    val = str(val).strip().upper()
+                    val = _require_non_blank(val, "INVALID_PRODUCT_SKU").upper()
                 elif k == "name":
-                    val = str(val).strip()
+                    val = _require_non_blank(val, "INVALID_PRODUCT_NAME")
+                elif k == "base_price":
+                    val = _require_finite_number(val, "INVALID_BASE_PRICE", allow_zero=True)
                 updates.append((k, val))
         if not updates:
             row = self._one("SELECT * FROM products WHERE product_id = ?", (product_id,))
@@ -277,22 +311,25 @@ class InventoryRepository(IInventoryRepository):
         prod = self._one("SELECT product_id FROM products WHERE product_id = ?", (product_id,))
         if not prod:
             raise InventoryRepoError("PRODUCT_NOT_FOUND", 404)
+        validated_items = [
+            (
+                int(it["ingredient_id"]),
+                str(it["size_code"]).upper(),
+                _require_finite_number(it["quantity_required"], "INVALID_BOM_ITEM", allow_zero=False),
+                it.get("note"),
+            )
+            for it in items
+        ]
         try:
             with self.conn:
                 self.conn.execute("DELETE FROM recipe_items WHERE product_id = ?", (product_id,))
-                for it in items:
+                for ingredient_id, size_code, qty_req, note in validated_items:
                     self.conn.execute(
                         """
                         INSERT INTO recipe_items (product_id, ingredient_id, size_code, quantity_required, note)
                         VALUES (?, ?, ?, ?, ?)
                         """,
-                        (
-                            product_id,
-                            int(it["ingredient_id"]),
-                            str(it["size_code"]).upper(),
-                            float(it["quantity_required"]),
-                            it.get("note"),
-                        ),
+                        (product_id, ingredient_id, size_code, qty_req, note),
                     )
         except sqlite3.IntegrityError as exc:
             raise InventoryRepoError("INVALID_BOM_ITEM", 422, detail=str(exc))
@@ -310,6 +347,10 @@ class InventoryRepository(IInventoryRepository):
         )
 
     def create_ingredient(self, code: str, name: str, unit: str, stock_qty: float, min_threshold: float) -> Dict[str, Any]:
+        clean_code = _require_non_blank(code, "INVALID_INGREDIENT_CODE").upper()
+        clean_name = _require_non_blank(name, "INVALID_INGREDIENT_NAME")
+        clean_stock = _require_finite_number(stock_qty, "INVALID_STOCK_QTY", allow_zero=True)
+        clean_threshold = _require_finite_number(min_threshold, "INVALID_MIN_THRESHOLD", allow_zero=True)
         try:
             with self.conn:
                 cur = self.conn.execute(
@@ -317,7 +358,7 @@ class InventoryRepository(IInventoryRepository):
                     INSERT INTO ingredients (code, name, unit, stock_qty, min_threshold, updated_at)
                     VALUES (?, ?, ?, ?, ?, ?)
                     """,
-                    (code.strip().upper(), name.strip(), unit, stock_qty, min_threshold, _now()),
+                    (clean_code, clean_name, unit, clean_stock, clean_threshold, _now()),
                 )
             return self._one("SELECT * FROM ingredients WHERE ingredient_id = ?", (cur.lastrowid,))
         except sqlite3.IntegrityError as exc:

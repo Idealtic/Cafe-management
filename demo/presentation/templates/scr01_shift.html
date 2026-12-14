@@ -49,11 +49,13 @@
   <div class="card-box">
     <h3 style="margin-top:0">Trạng thái Ca làm việc hiện tại (UC-11)</h3>
     <div id="curShiftInfo">Đang tải...</div>
+    {% if user.role in ('CASHIER', 'MANAGER') %}
     <div class="kpi-row" id="shiftKpis" style="display:none">
       <div class="kpi"><small>Quỹ đầu ca</small><b id="kOpen">0đ</b></div>
       <div class="kpi"><small>Doanh thu Tiền mặt</small><b id="kCash">0đ</b></div>
       <div class="kpi"><small>Quỹ lý thuyết</small><b id="kExp">0đ</b></div>
     </div>
+    {% endif %}
   </div>
   <div class="card-box">
     <h3 style="margin-top:0" id="actionTitle">Mở ca / Đóng ca đối soát quỹ</h3>
@@ -84,6 +86,7 @@
   </div>
 </div>
 
+{% if user.role in ('CASHIER', 'MANAGER') %}
 <div class="card-box">
   <h3 style="margin-top:0">Lịch sử Ca làm việc &amp; Đối soát quỹ</h3>
   <table class="tbl-std">
@@ -93,12 +96,14 @@
     <tbody id="shiftHistBody"></tbody>
   </table>
 </div>
+{% endif %}
 
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const fmt = n => n === null || n === undefined ? '-' : Math.round(Number(n)).toLocaleString('vi-VN') + 'đ';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const showFin = {{ 'true' if user.role in ('CASHIER', 'MANAGER') else 'false' }};
   let curShift = null;
 
   async function loadShifts() {
@@ -107,11 +112,17 @@
     const d = await r.json();
     curShift = d.current_shift;
     if (curShift) {
-      $('curShiftInfo').innerHTML = `<span class="badge badge-ok">OPEN</span> Ca <b>#${curShift.shift_id}</b> · Mở bởi <b>${esc(curShift.opened_by_name)}</b> lúc ${esc(curShift.opened_at)} · Đơn PAID: <b>${curShift.paid_orders}</b> (VietQR: ${fmt(curShift.vietqr_sales)})`;
-      $('shiftKpis').style.display = 'grid';
-      $('kOpen').textContent = fmt(curShift.opening_cash);
-      $('kCash').textContent = fmt(curShift.cash_sales);
-      $('kExp').textContent = fmt(curShift.expected_cash);
+      if (showFin) {
+        $('curShiftInfo').innerHTML = `<span class="badge badge-ok">OPEN</span> Ca <b>#${curShift.shift_id}</b> · Mở bởi <b>${esc(curShift.opened_by_name)}</b> lúc ${esc(curShift.opened_at)} · Đơn PAID: <b>${curShift.paid_orders}</b> (VietQR: ${fmt(curShift.vietqr_sales)})`;
+      } else {
+        $('curShiftInfo').innerHTML = `<span class="badge badge-ok">OPEN</span> Ca <b>#${curShift.shift_id}</b> · Mở bởi <b>${esc(curShift.opened_by_name)}</b> lúc ${esc(curShift.opened_at)}`;
+      }
+      if ($('shiftKpis')) {
+        $('shiftKpis').style.display = 'grid';
+        $('kOpen').textContent = fmt(curShift.opening_cash);
+        $('kCash').textContent = fmt(curShift.cash_sales);
+        $('kExp').textContent = fmt(curShift.expected_cash);
+      }
       if ($('openBox')) $('openBox').style.display = 'none';
       if ($('closeBox')) {
         $('closeBox').style.display = 'block';
@@ -125,20 +136,23 @@
       }
     } else {
       $('curShiftInfo').innerHTML = `<span class="badge badge-warn">CHƯA MỞ CA</span> Cần mở ca trước khi lập đơn trên POS.`;
-      $('shiftKpis').style.display = 'none';
+      if ($('shiftKpis')) $('shiftKpis').style.display = 'none';
       if ($('openBox')) $('openBox').style.display = 'block';
       if ($('closeBox')) $('closeBox').style.display = 'none';
     }
-    const tb = $('shiftHistBody'); tb.innerHTML = '';
-    (d.recent_shifts || []).forEach(s => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td>#${s.shift_id}</td><td><span class="badge ${s.status === 'OPEN' ? 'badge-ok' : 'badge-info'}">${esc(s.status)}</span></td>
-        <td>${esc(s.opened_by_name)}</td><td><small>${esc(s.opened_at)}</small></td><td><small>${esc(s.closed_at || '-')}</small></td>
-        <td>${fmt(s.opening_cash)}</td><td>${fmt(s.expected_cash)}</td><td>${fmt(s.actual_cash)}</td>
-        <td style="font-weight:700;color:${s.variance && s.variance !== 0 ? '#B91C1C' : '#15803D'}">${fmt(s.variance)}</td>
-        <td><small>${esc(s.note || '')}</small></td>`;
-      tb.appendChild(tr);
-    });
+    const tb = $('shiftHistBody');
+    if (tb) {
+      tb.innerHTML = '';
+      (d.recent_shifts || []).forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>#${s.shift_id}</td><td><span class="badge ${s.status === 'OPEN' ? 'badge-ok' : 'badge-info'}">${esc(s.status)}</span></td>
+          <td>${esc(s.opened_by_name)}</td><td><small>${esc(s.opened_at)}</small></td><td><small>${esc(s.closed_at || '-')}</small></td>
+          <td>${fmt(s.opening_cash)}</td><td>${fmt(s.expected_cash)}</td><td>${fmt(s.actual_cash)}</td>
+          <td style="font-weight:700;color:${s.variance && s.variance !== 0 ? '#B91C1C' : '#15803D'}">${fmt(s.variance)}</td>
+          <td><small>${esc(s.note || '')}</small></td>`;
+        tb.appendChild(tr);
+      });
+    }
   }
 
   function updateVarPreview() {

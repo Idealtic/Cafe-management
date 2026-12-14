@@ -1,4 +1,5 @@
 from contextlib import closing
+from decimal import Decimal
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -9,10 +10,14 @@ from fastapi.testclient import TestClient
 
 from demo.db.connection import _upgrade_existing_db, get_readonly_connection, init_db
 from demo.dependencies import get_ai_service, get_db, get_optional_user
-from demo.domain.models import AIAnswerDTO, PaymentResult, RefundResult
+from demo.domain.models import AIAnswerDTO, DomainError, PaymentResult, RefundResult
 from demo.main import app
+from demo.repositories.inventory_repo import InventoryRepoError, InventoryRepository
 from demo.repositories.readonly_analytics_repo import ReadOnlyAnalyticsRepository
 from demo.repositories.report_repo import ReportRepository
+from demo.repositories.shift_repo import ShiftRepository
+from demo.services.auth_shift_service import AuthShiftService
+from demo.services.inventory_service import InventorySubsystemProxy
 from demo.services.notification_service import NotificationSubsystemProxy
 from demo.services.payment_service import PaymentSubsystemProxy
 
@@ -188,6 +193,149 @@ class AuditRegressions(unittest.TestCase):
                 init_db(new)
             with closing(sqlite3.connect(new)) as conn:
                 self.assertTrue(conn.execute("SELECT password_hash FROM employees WHERE employee_id=1").fetchone()[0].startswith("pbkdf2_sha256$"))
+
+    def test_barista_shift_view_hides_cash_metrics_and_history(self):
+        self.db.execute("UPDATE orders SET status='CANCELLED' WHERE order_id=2")
+        self.db.commit()
+        close = self.client.post("/api/shifts/close", json={"shift_id": 2, "actual_cash": 100000, "note": "Lệch quỹ nội bộ"})
+        self.assertEqual(close.status_code, 200, close.text)
+
+        self.user.update(role="BARISTA", employee_id=3, username="barista01")
+        barista_api = self.client.get("/api/shifts/current")
+        self.assertEqual(barista_api.status_code, 200, barista_api.text)
+        payload = barista_api.json()
+        self.assertEqual(payload["recent_shifts"], [])
+        self.assertEqual(set(payload["current_shift"].keys()), {"shift_id", "status", "opened_at", "opened_by_name"})
+        for secret_key in ("opening_cash", "expected_cash", "actual_cash", "cash_sales", "vietqr_sales", "paid_orders", "variance", "note", "close_count"):
+            self.assertNotIn(secret_key, payload["current_shift"])
+
+        barista_html = self.client.get("/shifts")
+        self.assertEqual(barista_html.status_code, 200)
+        for hidden_fragment in ('id="shiftKpis"', 'id="shiftHistBody"', "Lịch sử Ca làm việc"):
+            self.assertNotIn(hidden_fragment, barista_html.text)
+
+        for role, emp_id in (("CASHIER", 2), ("MANAGER", 1)):
+            self.user.update(role=role, employee_id=emp_id)
+            staff_api = self.client.get("/api/shifts/current")
+            self.assertEqual(staff_api.status_code, 200, staff_api.text)
+            staff_payload = staff_api.json()
+            self.assertGreaterEqual(len(staff_payload["recent_shifts"]), 1)
+            self.assertIn("opening_cash", staff_payload["current_shift"])
+            self.assertIn("expected_cash", staff_payload["current_shift"])
+            self.assertIsNotNone(staff_payload["current_shift"]["close_count"])
+            staff_html = self.client.get("/shifts")
+            self.assertIn('id="shiftKpis"', staff_html.text)
+            self.assertIn('id="shiftHistBody"', staff_html.text)
+
+        count_id = staff_payload["current_shift"]["close_count"]["count_id"]
+        self.assertEqual(self.client.post("/api/shifts/close/approve", json={"shift_id": 2, "count_id": count_id}).status_code, 200)
+        self.user.update(role="BARISTA", employee_id=3)
+        closed_barista = self.client.get("/api/shifts/current").json()
+        self.assertEqual(closed_barista, {"current_shift": None, "recent_shifts": []})
+
+    def test_shift_and_inventory_apis_reject_non_finite_numbers(self):
+        self.db.execute("UPDATE orders SET status='CANCELLED' WHERE order_id=2")
+        self.db.commit()
+        self.user.update(role="MANAGER", employee_id=1)
+        headers = {"Content-Type": "application/json"}
+        bad_tokens = ("1e309", "-1e309", "NaN", "Infinity", '"Infinity"', '"NaN"', "true")
+
+        for token in bad_tokens:
+            res = self.client.post("/api/shifts/close", content=f'{{"shift_id": 2, "actual_cash": {token}}}', headers=headers)
+            self.assertEqual(res.status_code, 422, f"close {token}: {res.text}")
+            pay = self.client.post(
+                "/api/payments/checkout",
+                content=f'{{"order_id": 2, "version": 1, "method": "CASH", "cash_received": {token}}}',
+                headers=headers,
+            )
+            self.assertEqual(pay.status_code, 422, f"checkout {token}: {pay.text}")
+
+        expected_cash = self.client.get("/api/shifts/current").json()["current_shift"]["expected_cash"]
+        self.assertEqual(self.client.post("/api/shifts/close", json={"shift_id": 2, "actual_cash": expected_cash}).status_code, 200)
+
+        for token in bad_tokens:
+            res = self.client.post("/api/shifts/open", content=f'{{"opening_cash": {token}}}', headers=headers)
+            self.assertEqual(res.status_code, 422, f"open {token}: {res.text}")
+        self.assertEqual(self.client.get("/api/shifts/current").status_code, 200)
+
+        for token in bad_tokens:
+            p_create = self.client.post(
+                "/api/menu/products",
+                content=f'{{"category_id": 1, "sku": "INF-1", "name": "Inf", "base_price": {token}}}',
+                headers=headers,
+            )
+            self.assertEqual(p_create.status_code, 422, f"product create {token}: {p_create.text}")
+            p_update = self.client.put("/api/menu/products/1", content=f'{{"base_price": {token}}}', headers=headers)
+            self.assertEqual(p_update.status_code, 422, f"product update {token}: {p_update.text}")
+            bom = self.client.put(
+                "/api/menu/products/1/bom",
+                content=f'{{"items": [{{"ingredient_id": 1, "size_code": "S", "quantity_required": {token}}}]}}',
+                headers=headers,
+            )
+            self.assertEqual(bom.status_code, 422, f"bom {token}: {bom.text}")
+            ing_stock = self.client.post(
+                "/api/inventory/ingredients",
+                content=f'{{"code": "ING-INF", "name": "Inf", "unit": "g", "stock_qty": {token}, "min_threshold": 10}}',
+                headers=headers,
+            )
+            self.assertEqual(ing_stock.status_code, 422, f"ing stock {token}: {ing_stock.text}")
+            ing_min = self.client.post(
+                "/api/inventory/ingredients",
+                content=f'{{"code": "ING-INF", "name": "Inf", "unit": "g", "stock_qty": 10, "min_threshold": {token}}}',
+                headers=headers,
+            )
+            self.assertEqual(ing_min.status_code, 422, f"ing min {token}: {ing_min.text}")
+            for tx_type in ("RESTOCK", "ADJUST"):
+                restock = self.client.post(
+                    "/api/inventory/restock",
+                    content=f'{{"ingredient_id": 1, "tx_type": "{tx_type}", "qty": {token}}}',
+                    headers=headers,
+                )
+                self.assertEqual(restock.status_code, 422, f"restock {tx_type} {token}: {restock.text}")
+
+        self.assertEqual(self.client.post("/api/menu/categories", json={"name": "   "}).status_code, 422)
+        self.assertEqual(
+            self.client.post("/api/inventory/ingredients", json={"code": "   ", "name": "   ", "unit": "g"}).status_code,
+            422,
+        )
+        self.assertEqual(self.client.get("/api/menu/products").status_code, 200)
+        self.assertEqual(self.client.get("/api/inventory/ingredients").status_code, 200)
+
+    def test_shift_and_inventory_services_reject_non_finite_numbers(self):
+        shift_svc = AuthShiftService(
+            self.db, ShiftRepository(self.db), lambda a, b: False, lambda u: "", lambda t: None
+        )
+        inv_repo = InventoryRepository(self.db)
+        inv_svc = InventorySubsystemProxy(inv_repo)
+
+        for bad in (float("inf"), float("-inf"), float("nan"), True):
+            with self.assertRaises(DomainError) as open_err:
+                shift_svc.open_shift(1, bad)
+            self.assertEqual(open_err.exception.status, 422)
+            with self.assertRaises(DomainError) as close_err:
+                shift_svc.close_shift(1, 2, bad)
+            self.assertEqual(close_err.exception.status, 422)
+
+            with self.assertRaises(InventoryRepoError) as prod_err:
+                inv_repo.create_product(1, "INF-SKU", "Inf", bad)
+            self.assertEqual(prod_err.exception.status, 422)
+            with self.assertRaises(InventoryRepoError) as upd_err:
+                inv_repo.update_product(1, {"base_price": bad})
+            self.assertEqual(upd_err.exception.status, 422)
+            with self.assertRaises(InventoryRepoError) as bom_err:
+                inv_repo.replace_product_bom(1, [{"ingredient_id": 1, "size_code": "S", "quantity_required": bad}])
+            self.assertEqual(bom_err.exception.status, 422)
+            with self.assertRaises(InventoryRepoError) as ing_err:
+                inv_repo.create_ingredient("INF-I", "Inf", "g", bad, 0)
+            self.assertEqual(ing_err.exception.status, 422)
+            with self.assertRaises(InventoryRepoError) as add_err:
+                inv_repo.add_stock(1, bad)
+            self.assertEqual(add_err.exception.status, 422)
+
+        for bad_dec in (Decimal("Infinity"), Decimal("-Infinity"), Decimal("NaN"), Decimal("1e400")):
+            with self.assertRaises(InventoryRepoError) as restock_err:
+                inv_svc.restockIngredient(1, bad_dec, 1, "test", "RESTOCK")
+            self.assertEqual(restock_err.exception.status, 422)
 
     def test_low_stock_observer_accepts_empty_snapshot(self):
         notifications = NotificationSubsystemProxy()

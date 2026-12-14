@@ -5,6 +5,7 @@ chặn đóng ca khi còn đơn mở (NEW/PENDING/PREPARING/READY) và ngăn m�
 """
 from __future__ import annotations
 
+import math
 import sqlite3
 from uuid import uuid4
 from typing import Any, Callable, Dict, Optional
@@ -58,10 +59,17 @@ class AuthShiftService:
     def logout(self, token: Optional[str]) -> None:
         self._revoke_token(token)
 
-    def get_current_open_shift(self) -> Optional[Dict[str, Any]]:
+    def get_current_open_shift(self, include_financials: bool = True) -> Optional[Dict[str, Any]]:
         shift = self.repo.get_open_shift_raw()
         if not shift:
             return None
+        if not include_financials:
+            return {
+                "shift_id": shift["shift_id"],
+                "status": shift["status"],
+                "opened_at": shift["opened_at"],
+                "opened_by_name": shift["opened_by_name"],
+            }
         metrics = self.repo.get_shift_payment_metrics(int(shift["shift_id"]))
         recon = compute_shift_reconciliation(
             float(shift["opening_cash"]), metrics["cash_sales"], metrics["cash_sales"]
@@ -71,15 +79,25 @@ class AuthShiftService:
         shift["close_count"] = self.repo.get_close_count(int(shift["shift_id"]))
         return shift
 
-    def get_shift_dashboard(self, limit: int = 12) -> Dict[str, Any]:
+    def get_shift_dashboard(self, limit: int = 12, include_financials: bool = True) -> Dict[str, Any]:
+        if not include_financials:
+            return {
+                "current_shift": self.get_current_open_shift(include_financials=False),
+                "recent_shifts": [],
+            }
         return {
-            "current_shift": self.get_current_open_shift(),
+            "current_shift": self.get_current_open_shift(include_financials=True),
             "recent_shifts": self.repo.list_recent_shifts(limit=limit),
         }
 
     def open_shift(self, employee_id: int, opening_cash: float, note: Optional[str] = None) -> Dict[str, Any]:
-        if opening_cash < 0:
-            raise DomainError("INVALID_OPENING_CASH", 422, detail="Tiền quỹ đầu ca không được âm.")
+        if (
+            isinstance(opening_cash, bool)
+            or not isinstance(opening_cash, (int, float))
+            or not math.isfinite(opening_cash)
+            or opening_cash < 0
+        ):
+            raise DomainError("INVALID_OPENING_CASH", 422, detail="Tiền quỹ đầu ca phải là số hữu hạn không âm.")
         self._begin_immediate()
         try:
             existing = self.repo.get_open_shift_raw()
@@ -102,8 +120,14 @@ class AuthShiftService:
         self, employee_id: int, shift_id: int, actual_cash: Optional[float] = None,
         note: Optional[str] = None, approval_id: Optional[str] = None,
     ) -> Dict[str, Any]:
-        if approval_id is None and (actual_cash is None or actual_cash < 0):
-            raise DomainError("INVALID_ACTUAL_CASH", 422, detail="Phải nhập số tiền thực tế kiểm đếm.")
+        if approval_id is None and (
+            actual_cash is None
+            or isinstance(actual_cash, bool)
+            or not isinstance(actual_cash, (int, float))
+            or not math.isfinite(actual_cash)
+            or actual_cash < 0
+        ):
+            raise DomainError("INVALID_ACTUAL_CASH", 422, detail="Phải nhập số tiền thực tế kiểm đếm hữu hạn không âm.")
         self._begin_immediate()
         try:
             current = self.repo.get_open_shift_raw()
@@ -133,6 +157,8 @@ class AuthShiftService:
             )
             expected_cash = recon["expected_cash"]
             variance = recon["variance"]
+            if not math.isfinite(expected_cash) or not math.isfinite(variance):
+                raise DomainError("INVALID_ACTUAL_CASH", 422, detail="Giá trị đối soát quỹ không hợp lệ.")
             clean_note = (note or "").strip()
             if (variance != 0 or count) and not clean_note:
                 raise DomainError(

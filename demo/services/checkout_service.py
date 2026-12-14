@@ -10,6 +10,7 @@ Thực thi đúng giao dịch ACID Pay-first 7 bước (KE_HOACH_TONG.md Mục 2
 """
 from __future__ import annotations
 
+import math
 import sqlite3
 from datetime import datetime
 from decimal import Decimal
@@ -209,7 +210,13 @@ class OrderCheckoutService:
         try:
             # Bước 2: Đọc và kiểm tra trạng thái đơn, ca, voucher & điểm bên trong transaction
             order = self._get_checkout_order(orderId, version)
-            if method == PaymentMethod.CASH and cash_received is None:
+            if method == PaymentMethod.CASH and (
+                cash_received is None
+                or isinstance(cash_received, bool)
+                or not isinstance(cash_received, (int, float))
+                or not math.isfinite(cash_received)
+                or cash_received < 0
+            ):
                 raise CheckoutError("CASH_RECEIVED_REQUIRED", 422, detail="Nhập số tiền khách thực đưa.")
 
             promo_id, total_discount, pts, final_amount = self._compute_pricing(order, voucher_code, redeem_points)

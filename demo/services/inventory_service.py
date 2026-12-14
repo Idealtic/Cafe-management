@@ -8,6 +8,7 @@ models/05_Sequence_State/sd03_inventory_deduct_bom và models/06_Class_Patterns/
 """
 from __future__ import annotations
 
+import math
 from decimal import Decimal
 from typing import Dict, List, Optional, Tuple
 
@@ -164,12 +165,16 @@ class InventorySubsystemProxy(IInventoryService):
         tx_kind = tx_type.upper().strip()
         if tx_kind not in ("RESTOCK", "ADJUST"):
             raise InventoryRepoError("INVALID_TX_TYPE", 422)
+        if not isinstance(qty, Decimal) or not qty.is_finite():
+            raise InventoryRepoError("INVALID_QTY", 422)
         if tx_kind == "RESTOCK" and qty <= 0:
             raise InventoryRepoError("QTY_MUST_BE_POSITIVE", 422)
         if tx_kind == "ADJUST" and qty == 0:
             raise InventoryRepoError("QTY_CANNOT_BE_ZERO", 422)
 
         delta = float(qty)
+        if not math.isfinite(delta):
+            raise InventoryRepoError("INVALID_QTY", 422)
         conn = getattr(self.repo, "conn", None)
         if conn is not None and not conn.in_transaction:
             with conn:
@@ -188,6 +193,8 @@ class InventorySubsystemProxy(IInventoryService):
         existing = self.repo.get_ingredients_by_ids([ingredientId])
         if ingredientId not in existing:
             raise InventoryRepoError("INGREDIENT_NOT_FOUND", 404)
+        if not math.isfinite(float(existing[ingredientId]["stock_qty"]) + delta):
+            raise InventoryRepoError("INVALID_QTY", 422)
         updated = self.repo.add_stock(ingredientId, delta)
         if updated == 0:
             raise InventoryRepoError("STOCK_CANNOT_BE_NEGATIVE", 409)

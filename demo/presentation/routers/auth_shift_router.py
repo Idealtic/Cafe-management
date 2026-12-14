@@ -30,13 +30,13 @@ class LoginIn(BaseModel):
 
 
 class OpenShiftIn(BaseModel):
-    opening_cash: float = Field(..., ge=0)
+    opening_cash: float = Field(..., ge=0, strict=True, allow_inf_nan=False)
     note: Optional[str] = None
 
 
 class CloseShiftIn(BaseModel):
     shift_id: int = Field(..., ge=1)
-    actual_cash: float = Field(..., ge=0)
+    actual_cash: float = Field(..., ge=0, strict=True, allow_inf_nan=False)
     note: Optional[str] = None
 
 
@@ -80,10 +80,11 @@ def api_me(user=Depends(get_current_user)):
 
 @router.get("/api/shifts/current")
 def api_current_shift(
-    svc: AuthShiftService = Depends(get_auth_shift_service),
     user=Depends(require_role("CASHIER", "BARISTA", "MANAGER")),
+    svc: AuthShiftService = Depends(get_auth_shift_service),
 ):
-    return svc.get_shift_dashboard(limit=12)
+    include_financials = user["role"] in ("CASHIER", "MANAGER")
+    return svc.get_shift_dashboard(limit=12, include_financials=include_financials)
 
 
 @router.post("/api/shifts/open", status_code=201)

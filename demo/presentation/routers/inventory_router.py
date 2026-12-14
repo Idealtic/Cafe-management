@@ -18,19 +18,19 @@ router = APIRouter()
 templates = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / "templates"))
 
 
-class CategoryIn(BaseModel):
-    name: str = Field(..., min_length=1)
-    display_order: int = 0
-
-
 ProductText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+class CategoryIn(BaseModel):
+    name: ProductText
+    display_order: int = 0
 
 
 class ProductCreateIn(BaseModel):
     category_id: int
     sku: ProductText
     name: ProductText
-    base_price: float = Field(..., ge=0)
+    base_price: float = Field(..., ge=0, strict=True, allow_inf_nan=False)
     is_topping: bool = False
     is_available: bool = True
 
@@ -39,7 +39,7 @@ class ProductUpdateIn(BaseModel):
     category_id: Optional[int] = None
     sku: Optional[ProductText] = None
     name: Optional[ProductText] = None
-    base_price: Optional[float] = Field(default=None, ge=0)
+    base_price: Optional[float] = Field(default=None, ge=0, strict=True, allow_inf_nan=False)
     is_topping: Optional[bool] = None
     is_available: Optional[bool] = None
     is_active: Optional[bool] = None
@@ -48,7 +48,7 @@ class ProductUpdateIn(BaseModel):
 class BomLineIn(BaseModel):
     ingredient_id: int
     size_code: str = Field(..., pattern="^(S|M|L|STD)$")
-    quantity_required: float = Field(..., gt=0)
+    quantity_required: float = Field(..., gt=0, strict=True, allow_inf_nan=False)
     note: Optional[str] = None
 
 
@@ -57,17 +57,17 @@ class BomReplaceIn(BaseModel):
 
 
 class IngredientCreateIn(BaseModel):
-    code: str = Field(..., min_length=1)
-    name: str = Field(..., min_length=1)
+    code: ProductText
+    name: ProductText
     unit: str = Field(..., pattern="^(g|ml|pcs)$")
-    stock_qty: float = Field(0, ge=0)
-    min_threshold: float = Field(0, ge=0)
+    stock_qty: float = Field(0, ge=0, strict=True, allow_inf_nan=False)
+    min_threshold: float = Field(0, ge=0, strict=True, allow_inf_nan=False)
 
 
 class RestockIn(BaseModel):
     ingredient_id: int
     tx_type: str = Field("RESTOCK", pattern="^(RESTOCK|ADJUST)$")
-    qty: float
+    qty: float = Field(..., strict=True, allow_inf_nan=False)
     note: str = ""
 
 
